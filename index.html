@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Análise de Futebol — Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study, professional: a club analysis department's teaching board
+   IDEA the tactical board in the analysis room: one pitch per lesson that moves, you touch it and it answers
+   PICTURE a live pitch in every chapter (phases animated, xG by tapping, packing by passing, simulations)
+   COLOUR white ground, Inter red leads (team, accents), ink for the rival, pale grass tint for the pitch
+   TYPE Cormorant Garamond display + Source Sans 3 text and controls
+   LAYOUT chapter tabs; per chapter: modest title, pitch large on the left, short summary on the right; phone: title, pitch, controls, summary */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#130b0c);--ink:light-dark(#1a1415,#f3eaea);--soft:light-dark(#5f5556,#bcaeaf);
+--rule:light-dark(#ecdcde,#3a2426);--red:light-dark(#c8102e,#ff5b6b);--deep:light-dark(#7d0a1d,#ffb3bb);
+--card:light-dark(#ffffff,#1c1012);--tint:light-dark(#fbf1f2,#221315);
+--pitch:light-dark(#f2f5f0,#17201a);--line:light-dark(#b9c4b5,#3d4d41);--opp:light-dark(#ffffff,#0f1411)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;line-height:1.05;letter-spacing:-.01em;text-wrap:balance;margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+header.top{background:var(--red);color:#fff;padding:22px 0 20px}
+header.top .wrap{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 20px}
+header.top h1{font-size:clamp(30px,4.6vw,44px);color:#fff}
+header.top p{margin:2px 0 0;color:#ffe3e6;font-size:15px}
+header.top a{color:#fff;font-weight:600;font-size:15px}
+nav.ch{position:sticky;top:0;z-index:9;background:var(--bg);border-bottom:1px solid var(--rule)}
+nav.ch .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:10px;padding-bottom:10px}
+nav.ch a{flex:none;font-weight:600;font-size:15px;padding:9px 14px;border-radius:999px;text-decoration:none;border:1px solid var(--rule);color:var(--soft);white-space:nowrap}
+nav.ch a.on{background:var(--red);border-color:var(--red);color:var(--bg)}
+nav.ch a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--deep);outline-offset:2px}
+.view{display:none;padding:26px 0 48px}.view.on{display:block}
+.kick{color:var(--red);font-weight:700;font-size:14px;margin:0}
+h2{font-size:clamp(32px,4.2vw,44px);margin-top:4px}
+.lead{font-size:clamp(18px,2vw,20px);color:var(--soft);max-width:62ch;margin:8px 0 0}
+.lab{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:clamp(18px,3vw,36px);margin-top:22px;align-items:start}
+@media(max-width:920px){.lab{grid-template-columns:minmax(0,1fr)}}
+.stage{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:14px}
+.pitchbox{position:relative;width:100%;aspect-ratio:105/68}
+.pitchbox.v{aspect-ratio:68/55;max-width:620px;margin:0 auto}
+.pitchbox svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--rule);border-radius:999px;padding:3px;gap:2px;background:var(--tint)}
+.seg button{border:0;background:none;color:var(--soft);font:600 14px "Source Sans 3",sans-serif;min-height:40px;padding:0 13px;border-radius:999px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--red);color:var(--bg)}
+#stepSeg,#passSeg{border-radius:14px}
+.btn{font:600 15px "Source Sans 3",sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--red);background:var(--card);color:var(--red);cursor:pointer}
+.btn.solid{background:var(--red);color:var(--bg)}
+.btn:hover{filter:brightness(.97)}
+.lbl{font-weight:600;font-size:14px;color:var(--soft);margin-right:2px}
+.cap{margin-top:12px;border-left:4px solid var(--red);padding:4px 0 4px 14px}
+.cap b{display:block;font:700 24px "Cormorant Garamond",serif}
+.cap p{margin:4px 0 0;font-size:16px}
+.badge{display:inline-block;font-weight:700;font-size:14px;background:var(--red);color:var(--bg);border-radius:999px;padding:4px 12px;margin-top:8px;font-variant-numeric:tabular-nums}
+.badge.off{background:var(--tint);color:var(--deep)}
+aside.sum{border-top:3px solid var(--red);padding-top:12px}
+aside.sum h3{font-size:26px}
+aside.sum ul{margin:10px 0 0;padding:0;list-style:none}
+aside.sum li{padding:10px 0;border-bottom:1px solid var(--rule);font-size:16px}
+aside.sum li b{color:var(--red)}
+.kw{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.kw span{font-weight:600;font-size:13px;padding:5px 11px;border-radius:999px;background:var(--tint);color:var(--deep)}
+.src{font-size:13px;color:var(--soft);margin-top:10px}
+.tag{font-weight:700;font-size:12px;color:var(--deep);white-space:nowrap}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+.stats div{background:var(--tint);border-radius:10px;padding:10px 8px;text-align:center}
+.stats b{display:block;font:700 clamp(24px,3.4vw,32px)/1 "Cormorant Garamond",serif;color:var(--red);font-variant-numeric:tabular-nums}
+.stats small{font-size:13px;color:var(--soft)}
+@media(max-width:480px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.big{font:700 clamp(46px,7vw,64px)/1 "Cormorant Garamond",serif;color:var(--red);font-variant-numeric:tabular-nums}
+.shot{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin-top:10px}
+.shot span{font-size:15px;color:var(--soft)}
+.shot .res{font-weight:700;color:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--soft);margin-top:10px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin-right:6px}
+.legend i.r{background:var(--red)}.legend i.o{background:var(--opp);border:2px solid var(--ink)}.legend i.b{background:var(--ink);width:9px;height:9px}
+.legend i.z{border-radius:3px}
+input[type=text]{width:100%;font:16px "Source Sans 3",sans-serif;padding:10px 12px;min-height:44px;border:1px solid var(--rule);border-radius:8px;background:var(--card);color:var(--ink)}
+input[type=range]{width:100%;height:40px;accent-color:var(--red)}
+.res3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.res3 div{border:1px solid var(--rule);border-radius:10px;padding:10px;text-align:center}
+.res3 div.a{background:var(--red);border-color:var(--red)}.res3 div.a *{color:var(--bg)}
+.res3 b{display:block;font:700 clamp(28px,4vw,36px)/1 "Cormorant Garamond",serif;color:var(--red)}
+.res3 small{font-size:13px;color:var(--soft)}
+.hist{display:flex;align-items:flex-end;gap:4px;height:150px;margin-top:14px;border-bottom:1px solid var(--soft)}
+.hist div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%}
+.hist i{display:block;width:100%;background:color-mix(in srgb,var(--red) 30%,var(--bg));border-radius:3px 3px 0 0;transition:height .35s}
+.hist i.hot{background:var(--red)}.hist i.cold{background:var(--ink);opacity:.55}
+.hist span{font-weight:600;font-size:12px;color:var(--soft);white-space:nowrap}
+.hlab{display:flex;gap:4px}.hlab span{flex:1;text-align:center;font-weight:600;font-size:12px;color:var(--soft)}
+@media(max-width:520px){.hist span,.hlab span{font-size:10px}}
+.q5{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--rule)}
+.q5 b{font:700 21px "Cormorant Garamond",serif}
+.q5 small{display:block;font-size:14px;color:var(--soft)}
+.q5 button{font:600 14px "Source Sans 3",sans-serif;min-height:44px;min-width:100px;border-radius:999px;border:1px solid var(--rule);background:var(--tint);color:var(--soft);cursor:pointer}
+.q5 button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:var(--bg)}
+.verd{margin-top:12px;padding:12px 14px;border-radius:10px;background:var(--tint);font-weight:600}
+.verd b{color:var(--red)}
+table{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}
+th{font-weight:600;font-size:13px;color:var(--soft);text-align:left;border-bottom:2px solid var(--red);padding:8px}
+td{border-bottom:1px solid var(--rule);padding:9px 8px;vertical-align:top}
+td:first-child{font-weight:700;color:var(--red);white-space:nowrap}
+.deck{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 12px;margin-top:10px}
+.fc{flex:0 0 min(380px,84%);scroll-snap-align:center;perspective:1200px;border:0;background:none;padding:0;cursor:pointer;text-align:left;font:inherit;color:inherit}
+.fc .in{position:relative;min-height:220px;transition:transform .5s;transform-style:preserve-3d}
+.fc.flip .in{transform:rotateY(180deg)}
+.fc .f,.fc .b{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;padding:18px;display:flex;flex-direction:column;justify-content:space-between}
+.fc .f{background:var(--card);border:1px solid var(--rule);border-top:6px solid var(--red)}
+.fc .b{background:var(--red);color:var(--bg);transform:rotateY(180deg)}
+.fc .q{font:700 clamp(21px,2.6vw,25px)/1.15 "Cormorant Garamond",serif}
+.fc .h{font-weight:600;font-size:13px;opacity:.75}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,36px);margin-top:22px}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+footer{background:var(--tint);padding:24px 0;font-size:14px;color:var(--soft)}
+footer a{color:var(--red)}
+@media(prefers-reduced-motion:reduce){.fc .in,.hist i{transition:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div><h1>Laboratório de análise</h1><p>Aprender vendo: cada conceito do curso num campo que se mexe</p></div>
+  <a href="material.html">Material completo →</a>
+</div></header>
+
+<nav class="ch" aria-label="Capítulos"><div class="wrap">
+  <a href="#fases" data-v="fases">1 · As fases</a>
+  <a href="#pressao" data-v="pressao">2 · Pressão e PPDA</a>
+  <a href="#xg" data-v="xg">3 · xG na mão</a>
+  <a href="#linhas" data-v="linhas">4 · Quebrar linhas</a>
+  <a href="#radar" data-v="radar">5 · Radar</a>
+  <a href="#simular" data-v="simular">6 · Simular o jogo</a>
+  <a href="#sorte" data-v="sorte">7 · Amostra e sorte</a>
+  <a href="#inter" data-v="inter">8 · Caso Inter</a>
+  <a href="#confiar" data-v="confiar">9 · Antes de confiar</a>
+</div></nav>
+
+<!-- 1 FASES -->
+<section class="view" id="fases"><div class="wrap">
+  <p class="kick">Capítulo 1 · Módulo 2 do curso</p>
+  <h2>O jogo em cinco momentos</h2>
+  <p class="lead">Estilo se lê fase por fase. Avance pelos momentos e veja o que muda quando a bola troca de dono.</p>
+  <div class="lab">
+    <div class="stage">
+      <div class="seg" id="stepSeg" role="group" aria-label="Momento do jogo"></div>
+      <div class="pitchbox" style="margin-top:12px"><svg id="fp" viewBox="-2 -2 109 72" role="img" aria-label="Campo com os dois times na fase escolhida"></svg></div>
+      <div class="legend"><span><i class="r"></i>nosso time (ataca →)</span><span><i class="o"></i>adversário</span><span><i class="b"></i>bola</span></div>
+      <div class="ctl" id="subC" hidden><span class="lbl">Altura do bloco</span><div class="seg" id="blockSeg"><button type="button" data-b="alto">Alto</button><button type="button" data-b="medio" aria-pressed="true">Médio</button><button type="button" data-b="baixo">Baixo</button></div></div>
+      <div class="ctl" id="subD" hidden><span class="lbl">Onde recuperou</span><div class="seg" id="recSeg"><button type="button" data-r="alto" aria-pressed="true">Perto do gol rival</button><button type="button" data-r="baixo">Longe, no próprio campo</button></div></div>
+      <div class="cap"><b id="capT"></b><p id="capP"></p><span class="badge off" id="timer" hidden></span></div>
+      <div class="ctl"><button class="btn" id="prevS" type="button">Anterior</button><button class="btn solid" id="nextS" type="button">Próximo momento</button><button class="btn" id="autoS" type="button">Rodar sequência</button></div>
+    </div>
+    <aside class="sum">
+      <h3>Em resumo</h3>
+      <ul>
+        <li><b>Seis fases:</b> ataque e defesa organizados, as duas transições e a bola parada ofensiva e defensiva.</li>
+        <li><b>Transição defensiva:</b> cerca de 5 segundos para recuperar no lugar da perda; se falhar, recompor.</li>
+        <li><b>Contra-ataque ou ataque rápido:</b> a diferença é onde a bola foi recuperada.</li>
+        <li><b>Bloco:</b> alto pressiona a saída (PPDA baixo); baixo protege o gol e cede a bola.</li>
+        <li><b>Bola parada:</b> cerca de 1/3 dos gols e a fase mais treinável.</li>
+      </ul>
+      <div class="kw"><span>modelo &gt; estilo</span><span>contrapressão</span><span>recomposição</span><span>PPDA</span><span>1º pau · centro · 2º pau</span></div>
+      <p class="src">Slides 250–258, 315–317 · Plakias et al. 2024 · posições desenhadas para ensinar, não de um jogo real</p>
+    </aside>
+  </div>
+</div></section>
+
+<!-- 2 PRESSÃO -->
+<section class="view" id="pressao"><div class="wrap">
+  <p class="kick">Capítulo 2 · Módulos 2 e 4 do curso</p>
+  <h2>Pressão e PPDA</h2>
+  <p class="lead">PPDA conta quantos passes o rival troca, no campo dele, para cada ação defensiva sua. Escolha a altura do bloco e rode dois minutos de jogo.</p>
+  <div class="lab">
+    <div class="stage">
+      <div class="ctl" style="margin-top:0"><span class="lbl">Bloco</span><div class="seg" id="ppSeg"><button type="button" data-b="alto">Alto</button><button type="button" data-b="medio" aria-pressed="true">Médio</button><button type="button" data-b="baixo">Baixo</button></div></div>
+      <div class="pitchbox" style="margin-top:12px"><svg id="pp" viewBox="-2 -2 109 72" role="img" aria-label="Rival trocando passes no próprio campo enquanto nosso time pressiona"></svg></div>
+      <div class="legend"><span><i class="r"></i>nosso time</span><span><i class="o"></i>rival com a bola</span><span><i class="z" style="background:color-mix(in srgb,var(--red) 14%,transparent);border:1px dashed var(--red)"></i>zona onde o PPDA é contado</span></div>
+      <div class="stats" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div><b id="ppP">0</b><small>passes do rival</small></div><div><b id="ppA">0</b><small>ações defensivas</small></div><div><b id="ppV">–</b><small>PPDA</small></div></div>
+      <div class="ctl"><button class="btn solid" id="ppRun" type="button">Rodar 2 minutos</button><button class="btn" id="ppZero" type="button">Zerar</button><span class="src" id="ppMsg" style="margin:0"></span></div>
+    </div>
+    <aside class="sum">
+      <h3>Em resumo</h3>
+      <ul>
+        <li><b>Fórmula:</b> passes do rival ÷ suas ações defensivas (desarmes, interceptações, faltas) numa zona do campo dele.</li>
+        <li><b>Quanto menor, mais pressão:</b> o rival consegue trocar poucos passes antes de ser incomodado.</li>
+        <li><b>Bloco alto</b> gera PPDA baixo; <b>bloco baixo</b>, PPDA alto. Nenhum é certo em si: depende do modelo e do placar.</li>
+        <li><b>Complete com o local:</b> onde as pressões acontecem diz mais que o número sozinho.</li>
+      </ul>
+      <div class="kw"><span>PPDA</span><span>bloco alto</span><span>intensidade</span><span>zona de pressão</span></div>
+      <p class="src">Slide 325 · a zona exata varia por fornecedor; aqui, os 60% do campo do rival · simulação com probabilidades ilustrativas <span class="tag">[Inferência]</span></p>
+    </aside>
+  </div>
+</div></section>
+
+<!-- 2 xG -->
+<section class="view" id="xg"><div class="wrap">
+  <p class="kick">Capítulo 3 · Módulo 4 do curso</p>
+  <h2>xG na mão</h2>
+  <p class="lead">Toque no campo para chutar. O xG mostra a chance de um chute daquele lugar virar gol; o resultado é sorteado com essa chance.</p>
+  <div class="lab">
+    <div class="stage">
+      <div class="ctl" style="margin-top:0"><span class="lbl">Finalização</span><div class="seg" id="bodySeg"><button type="button" data-v="pe" aria-pressed="true">Pé</button><button type="button" data-v="cab">Cabeça</button></div>
+        <span class="lbl">Defensores na frente</span><div class="seg" id="pressSeg"><button type="button" data-v="0" aria-pressed="true">0</button><button type="button" data-v="1">1</button><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button></div></div>
+      <div class="pitchbox v" style="margin-top:12px"><svg id="xp" viewBox="-1 -3 70 57" role="img" aria-label="Meio-campo de ataque; toque para chutar" style="cursor:crosshair;touch-action:manipulation"></svg></div>
+      <div class="shot"><span>Último chute</span><span class="big" id="xLast">–</span><span id="xInfo">toque dentro do campo</span><span class="res" id="xRes"></span></div>
+      <div class="stats"><div><b id="sN">0</b><small>chutes</small></div><div><b id="sX">0,00</b><small>xG somado</small></div><div><b id="sG">0</b><small>gols</small></div><div><b id="sD">0,0</b><small>gols − xG</small></div></div>
+      <div class="ctl"><button class="btn" id="xClear" type="button">Limpar</button><button class="btn solid" id="xSend" type="button">Simular um jogo com estes chutes →</button></div>
+    </div>
+    <aside class="sum">
+      <h3>Em resumo</h3>
+      <ul>
+        <li><b>O que pesa:</b> distância, ângulo para o gol, parte do corpo e pressão defensiva.</li>
+        <li><b>Escala de 0 a 1:</b> 0,10 quer dizer que, de cada 10 chutes iguais, sai cerca de 1 gol.</li>
+        <li><b>Some muitos chutes:</b> um chute isolado é quase só sorte; a soma mostra a qualidade das chances.</li>
+        <li><b>Gols − xG:</b> muito acima ou abaixo tende a voltar com o tempo.</li>
+        <li><b>xA:</b> o passe que gerou o chute recebe o xG desse chute.</li>
+      </ul>
+      <div class="kw"><span>distância</span><span>ângulo</span><span>pé × cabeça</span><span>pressão</span><span>xA</span></div>
+      <p class="src">Modelo didático com os fatores do slide 291. Não é o modelo de nenhum fornecedor: os números servem para mostrar a forma, não para avaliar jogos reais. <span class="tag">[Inferência]</span></p>
+    </aside>
+  </div>
+</div></section>
+
+<!-- 3 LINHAS -->
+<section class="view" id="linhas"><div class="wrap">
+  <p class="kick">Capítulo 4 · Módulos 3 e 4 do curso</p>
+  <h2>Quebrar linhas</h2>
+  <p class="lead">O mesmo zagueiro, três passes possíveis. Packing conta quantos adversários a bola deixa para trás; xT mede quanto a jogada ficou mais perigosa.</p>
+  <div class="lab">
+    <div class="stage">
+      <div class="seg" id="passSeg" role="group" aria-label="Escolha o passe"><button type="button" data-p="0" aria-pressed="true">Lateral</button><button type="button" data-p="1">Entre linhas</button><button type="button" data-p="2">Nas costas da defesa</button></div>
+      <div class="pitchbox" style="margin-top:12px"><svg id="lp" viewBox="-2 -2 109 72" role="img" aria-label="Campo com bloco adversário 4-4-2 e o passe escolhido"></svg></div>
+      <div class="legend"><span><i class="r"></i>nosso time</span><span><i class="o"></i>adversário no lance</span><span><i class="o" style="opacity:.3"></i>adversário superado</span></div>
+      <div class="stats"><div><b id="pk">0</b><small>packing</small></div><div><b id="pl">0</b><small>linhas quebradas</small></div><div><b id="pt">+0,00</b><small>ganho de xT</small></div><div><b id="pz">–</b><small>zona de destino</small></div></div>
+    </div>
+    <aside class="sum">
+      <h3>Em resumo</h3>
+      <ul>
+        <li><b>Packing:</b> adversários deixados para trás pelo passe ou pela condução.</li>
+        <li><b>Linhas:</b> o bloco tem linhas (ataque, meio, defesa). Passar por elas desorganiza o rival.</li>
+        <li><b>xT:</b> cada zona tem um valor de ameaça; a ação vale a diferença entre a zona de chegada e a de saída.</li>
+        <li><b>Por que importa:</b> 95% de passes certos podem ser todos laterais. Packing e xT mostram valor, não só acerto.</li>
+      </ul>
+      <div class="kw"><span>packing</span><span>linhas</span><span>xT</span><span>passe certo ≠ qualidade</span></div>
+      <p class="src">Slides 267, 293–294, 367 · valores de xT por zona são ilustrativos <span class="tag">[Inferência]</span></p>
+    </aside>
+  </div>
+</div></section>
+
+<!-- 5 RADAR -->
+<section class="view" id="radar"><div class="wrap">
+  <p class="kick">Capítulo 5 · Módulo 4 do curso</p>
+  <h2>Radar e percentis</h2>
+  <p class="lead">Os números do jogador não mudam; o percentil muda conforme o grupo com que ele é comparado. Troque o grupo de pares e veja o desenho mudar.</p>
+  <div class="lab">
+    <div class="stage">
+      <div class="ctl" style="margin-top:0"><span class="lbl">Comparar com</span><div class="seg" id="peerSeg"><button type="button" data-p="A" aria-pressed="true">Meias da Série A</button><button type="button" data-p="B">Meias da Série B</button></div>
+        <span class="lbl">Mostrar</span><div class="seg" id="whoSeg"><button type="button" data-w="1" aria-pressed="true">Criador</button><button type="button" data-w="2">Recuperador</button><button type="button" data-w="3">Os dois</button></div></div>
+      <div id="rad" style="position:relative;min-height:380px;margin-top:8px" role="img" aria-label="Radar de percentis de dois meio-campistas fictícios"></div>
+      <div style="overflow-x:auto"><table id="radT"></table></div>
+    </div>
+    <aside class="sum">
+      <h3>Em resumo</h3>
+      <ul>
+        <li><b>Percentil:</b> a posição do jogador entre os pares. 80 quer dizer melhor que 80% deles.</li>
+        <li><b>Pares certos:</b> mesma posição e mesmo nível de liga. Contra a Série B, o mesmo jogador parece melhor.</li>
+        <li><b>Escala fixa:</b> 0 a 100, limites do 5º ao 95º percentil, eixos sempre na mesma ordem.</li>
+        <li><b>Armadilhas:</b> métricas parecidas inflam uma habilidade; área grande impressiona mais do que deveria.</li>
+        <li><b>Perfis, não notas:</b> o criador e o recuperador não são "melhor e pior", são funções diferentes.</li>
+      </ul>
+      <div class="kw"><span>percentil</span><span>grupo de pares</span><span>5º–95º</span><span>métricas correlacionadas</span></div>
+      <p class="src">Slides 301–303, 346 · jogadores e médias fictícios, só para mostrar a forma <span class="tag">[Inferência]</span></p>
+    </aside>
+  </div>
+</div></section>
+
+<!-- 4 SIMULAR -->
+<section class="view" id="simular"><div class="wrap">
+  <p class="kick">Capítulo 6 · Módulo 5 do curso</p>
+  <h2>Simular o jogo: xP e Monte Carlo</h2>
+  <p class="lead">Um placar é uma das muitas versões possíveis de um jogo. Simule 10.000 vezes os mesmos chutes e veja quantos pontos cada time mereceu.</p>
+  <div class="lab">
+    <div class="stage">
+      <label class="lbl" for="sa">Chutes do nosso time (xG de cada um)</label>
+      <input type="text" id="sa">
+      <p class="src" id="saN" style="margin-top:4px"></p>
+      <label class="lbl" for="sb">Chutes do adversário</label>
+      <input type="text" id="sb" value="0.30, 0.10, 0.05, 0.05">
+      <p class="src" id="sbN" style="margin-top:4px"></p>
+      <div class="ctl"><button class="btn solid" id="srun" type="button">Simular 10.000 jogos</button><button class="btn" id="sex" type="button">Usar exemplo</button></div>
+      <div class="res3"><div class="a"><b id="rw">–</b><small>vitória nossa</small></div><div><b id="rd">–</b><small>empate</small></div><div><b id="rl">–</b><small>vitória deles</small></div></div>
+      <div class="hist" id="hist" aria-label="Distribuição do saldo de gols"></div>
+      <div class="hlab" id="hlab"></div>
+      <div class="stats" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div><b id="xa">–</b><small>xP nosso</small></div><div><b id="xb">–</b><small>xP deles</small></div></div>
+    </div>
+    <aside class="sum">
+      <h3>Em resumo</h3>
+      <ul>
+        <li><b>Cada chute é uma moeda</b> que cai "gol" com a chance do seu xG.</li>
+        <li><b>xP = 3 × P(vitória) + 1 × P(empate).</b> Com 50%, 30% e 20%, dá 1,8.</li>
+        <li><b>A tabela mente:</b> pontos medem resultado; o xP mede o que o time produziu.</li>
+        <li><b>Para trás e para frente:</b> o xP olha o que passou; o Monte Carlo projeta o resto da temporada.</li>
+        <li><b>Limites:</b> trata os chutes como independentes e ignora o placar do momento.</li>
+      </ul>
+      <div class="kw"><span>xP</span><span>Monte Carlo</span><span>10.000 simulações</span><span>erro-padrão ∝ 1/√n</span></div>
+      <p class="src">Slides 311–321 · Akuzawa 2021 · Raychaudhuri 2008</p>
+    </aside>
+  </div>
+</div></section>
+
+<!-- 5 SORTE -->
+<section class="view" id="sorte"><div class="wrap">
+  <p class="kick">Capítulo 7 · Módulos 5 e 6 do curso</p>
+  <h2>Amostra e sorte</h2>
+  <p class="lead">Duzentos atacantes idênticos: mesmo número de chutes, mesma qualidade, nenhum melhor que o outro. Veja quantos parecem craques ou estão "em crise" só por acaso.</p>
+  <div class="lab">
+    <div class="stage">
+      <label class="lbl" for="nj">Jogos na amostra: <b id="njv" style="color:var(--red)">10</b></label>
+      <input type="range" id="nj" min="3" max="38" value="10">
+      <div class="ctl" style="margin-top:4px"><button class="btn solid" id="rerun" type="button">Sortear de novo</button><span class="src" style="margin:0">3 chutes por jogo, xG médio de 0,12 por chute</span></div>
+      <div class="hist" id="h2" aria-label="Distribuição de gols acima ou abaixo do xG entre 200 atacantes idênticos"></div>
+      <div class="hlab" id="h2l"></div>
+      <div class="stats" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div><b id="eHot">–</b><small>parecem elite (&gt; +15%)</small></div><div><b id="eMid">–</b><small>dentro de ±15%</small></div><div><b id="eCold">–</b><small>parecem em crise (&lt; −15%)</small></div></div>
+    </div>
+    <aside class="sum">
+      <h3>Em resumo</h3>
+      <ul>
+        <li><b>Futebol tem poucos eventos:</b> com 10 jogos, a sorte sozinha cria "artilheiros" e "pernas de pau".</li>
+        <li><b>Arraste para 38 jogos:</b> a faixa se estreita, mas nem uma temporada inteira elimina o acaso.</li>
+        <li><b>Regressão à média:</b> quem está muito acima ou abaixo do xG tende a voltar.</li>
+        <li><b>Estabilização:</b> passes informam em 3 a 5 jogos; gols pedem 20 ou mais.</li>
+        <li><b>Na base:</b> com amostras curtas, compare o atleta com ele mesmo ao longo do tempo.</li>
+      </ul>
+      <div class="kw"><span>amostra pequena</span><span>variância</span><span>regressão à média</span><span>+15%</span></div>
+      <p class="src">Slides 262, 306, 308, 369 · simulação própria, números ilustrativos</p>
+    </aside>
+  </div>
+</div></section>
+
+<!-- 8 INTER -->
+<section class="view" id="inter"><div class="wrap">
+  <p class="kick">Capítulo 8 · Módulo 7 do curso</p>
+  <h2>Caso Inter 2026: jogou de G4, pontuou de rebaixado</h2>
+  <p class="lead">Com 37 rodadas, o Inter tem o 4º melhor xP do Brasileirão e está em 17º. Nenhum time ficou tão abaixo do que produziu.</p>
+  <div class="lab">
+    <div class="stage">
+      <h3 style="font-size:24px">Pontos reais e pontos esperados</h3>
+      <div id="db" style="margin-top:10px"></div>
+      <div class="legend"><span><i class="r"></i>pontos reais</span><span><i class="o"></i>pontos esperados (xPts)</span></div>
+      <h3 style="font-size:24px;margin-top:22px">Onde a diferença apareceu</h3>
+      <div id="gap" style="margin-top:8px"></div>
+    </div>
+    <aside class="sum">
+      <h3>Seis hipóteses para testar</h3>
+      <ul id="hyp"></ul>
+      <p class="src">@DataFutebol, "Brasileirão em dados", 37 rodadas <span class="tag">[Verificado — imagem]</span> · modelo de xG e xPts da fonte não informado</p>
+    </aside>
+  </div>
+</div></section>
+
+<!-- 6 CONFIAR -->
+<section class="view" id="confiar"><div class="wrap">
+  <p class="kick">Capítulo 9 · Módulos 1 e 6 do curso</p>
+  <h2>Antes de confiar num número</h2>
+  <p class="lead">Informado por dados, não guiado por eles. Use as cinco perguntas antes de levar qualquer número à comissão.</p>
+  <div class="two">
+    <div class="stage">
+      <div id="chk">
+        <div class="q5"><div><b>Qual é a amostra?</b><small>Quantos jogos, minutos, eventos?</small></div><button type="button" aria-pressed="false">Conferir</button></div>
+        <div class="q5"><div><b>Qual é o contexto?</b><small>Placar, adversário, função, força do time</small></div><button type="button" aria-pressed="false">Conferir</button></div>
+        <div class="q5"><div><b>O efeito é grande?</b><small>Tamanho da diferença, não só o valor-p</small></div><button type="button" aria-pressed="false">Conferir</button></div>
+        <div class="q5"><div><b>O que contradiz isto?</b><small>Procure a evidência contrária</small></div><button type="button" aria-pressed="false">Conferir</button></div>
+        <div class="q5"><div><b>Quem escolheu a métrica?</b><small>E por quê? Inclusive você</small></div><button type="button" aria-pressed="false">Conferir</button></div>
+      </div>
+      <div class="verd" id="verd"></div>
+    </div>
+    <div>
+      <h3 style="font-size:28px">O método em seis perguntas</h3>
+      <table>
+        <thead><tr><th>Passo</th><th>Pergunta</th></tr></thead>
+        <tbody>
+          <tr><td>Decisão</td><td>Que decisão isto informa, e até quando?</td></tr>
+          <tr><td>Fase</td><td>Em que fase do jogo está o padrão?</td></tr>
+          <tr><td>Causa</td><td>Por que ele acontece?</td></tr>
+          <tr><td>Métrica</td><td>Que número mede esse trecho da jogada?</td></tr>
+          <tr><td>Rigor</td><td>A amostra basta? Está normalizado? Pode ser acaso?</td></tr>
+          <tr><td>Viés</td><td>O que contradiz a minha leitura?</td></tr>
+        </tbody>
+      </table>
+      <p class="src">Ver o jogador antes de ler a ficha; revisão por quem não recomendou · Byrd · slides 351–370</p>
+    </div>
+  </div>
+  <h3 style="font-size:28px;margin-top:30px">Revisão rápida</h3>
+  <div class="deck" id="deck" aria-label="Cartões de revisão"></div>
+  <p class="src">Toque para virar. Todos os 70 cartões estão no <a href="material.html" style="color:var(--red)">material completo</a>.</p>
+</div></section>
+
+<footer><div class="wrap">
+  Laboratório V2 · baseado no curso "Análisis de fútbol aplicado" (Real Madrid Graduate School / Universidad Europea) e nas fontes do material completo. Modelos de xG e xT e as simulações são didáticos: mostram a lógica, não substituem dados de fornecedor.
+</div></footer>
+
+<script>
+{
+const NS='http://www.w3.org/2000/svg';
+const $=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const f2=n=>n.toFixed(2).replace('.',',');
+const press=(seg,btn)=>{seg.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===btn?'true':'false'))};
+
+/* ---------- pitch drawing ---------- */
+const pitchLines=()=>`
+<rect x="0" y="0" width="105" height="68" fill="var(--pitch)" stroke="var(--line)" stroke-width=".45"/>
+<line x1="35" y1="0" x2="35" y2="68" stroke="var(--line)" stroke-width=".2" stroke-dasharray="1 1.2"/>
+<line x1="70" y1="0" x2="70" y2="68" stroke="var(--line)" stroke-width=".2" stroke-dasharray="1 1.2"/>
+<line x1="52.5" y1="0" x2="52.5" y2="68" stroke="var(--line)" stroke-width=".45"/>
+<circle cx="52.5" cy="34" r="9.15" fill="none" stroke="var(--line)" stroke-width=".45"/>
+<rect x="0" y="13.84" width="16.5" height="40.32" fill="none" stroke="var(--line)" stroke-width=".45"/>
+<rect x="88.5" y="13.84" width="16.5" height="40.32" fill="none" stroke="var(--line)" stroke-width=".45"/>
+<rect x="0" y="24.84" width="5.5" height="18.32" fill="none" stroke="var(--line)" stroke-width=".45"/>
+<rect x="99.5" y="24.84" width="5.5" height="18.32" fill="none" stroke="var(--line)" stroke-width=".45"/>
+<rect x="-1.6" y="30.34" width="1.6" height="7.32" fill="none" stroke="var(--line)" stroke-width=".45"/>
+<rect x="105" y="30.34" width="1.6" height="7.32" fill="none" stroke="var(--line)" stroke-width=".45"/>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--red)"/></marker>
+<marker id="ah2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--ink)"/></marker></defs>`;
+const mk=(tag,attrs)=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);return e};
+
+/* ---------- CHAPTER 1: phases ---------- */
+const fp=$('fp');fp.innerHTML=pitchLines()+'<g id="fov"></g><g id="fpl"></g>';
+const ov=fp.querySelector('#fov'),plg=fp.querySelector('#fpl');
+// order: GK, CB1, CB2, FB1(top), FB2(bottom), DM, CM1, CM2, W1(top), W2(bottom), ST
+const S={
+ A:{r:[[8,34],[42,24],[42,44],[62,7],[60,61],[54,34],[70,24],[72,44],[87,9],[86,59],[93,34]],
+    o:[[102,34],[90,28],[90,40],[88,15],[88,53],[82,34],[79,22],[79,46],[76,10],[76,58],[64,34]],b:[73.5,44]},
+ B:{r:[[10,34],[46,26],[46,42],[64,10],[66,56],[73,39],[77,33],[78,46],[84,14],[83,52],[86,39]],
+    o:[[102,34],[92,28],[92,40],[90,14],[90,54],[84,36],[80,26],[80,43],[70,10],[72,58],[60,34]],b:[81.5,43]},
+ C:{r:[[5,34],[29,27],[29,41],[28,12],[28,56],[36,34],[44,12],[45,26],[45,42],[44,56],[56,34]],
+    o:[[100,34],[90,25],[90,43],[80,8],[80,60],[74,34],[64,22],[64,46],[52,8],[52,60],[42,34]],b:[88.5,25]},
+ Dh:{r:[[12,34],[50,26],[50,42],[66,8],[64,58],[64,34],[76,30],[80,46],[90,12],[90,56],[94,32]],
+    o:[[102,34],[94,26],[92,44],[84,10],[70,60],[78,38],[70,24],[68,44],[60,10],[58,58],[50,34]],b:[77.5,30]},
+ Dl:{r:[[5,34],[24,28],[24,42],[30,10],[30,58],[30,36],[46,24],[48,46],[60,10],[60,58],[62,34]],
+    o:[[100,34],[66,26],[66,42],[52,8],[52,60],[48,34],[40,22],[40,46],[34,10],[34,58],[30,30]],b:[31.5,36]},
+ E:{r:[[8,34],[97,30],[96,38],[55,14],[104,67],[86,34],[99,40],[94,26],[100,27],[70,50],[99,34]],
+    o:[[103.2,34],[101,31],[101,37],[100,41],[98,27],[97,34],[94,30],[95,39],[88,30],[82,44],[72,30]],b:[104,66.2]}
+};
+const STEPS=[
+ {k:'A',n:'Ataque organizado',t:'Ataque organizado',p:'Com a bola instalada no campo rival: construção, criação e finalização. O adversário está em bloco baixo, com duas linhas de quatro perto da área.'},
+ {k:'B',n:'Perdeu a bola',t:'Transição defensiva',p:'A bola foi perdida. Os mais próximos fecham o portador para recuperar no lugar da perda: é a contrapressão. A janela é curta; se falhar, o time recompõe.'},
+ {k:'C',n:'Defesa organizada',t:'Defesa organizada',p:''},
+ {k:'D',n:'Recuperou',t:'Transição ofensiva',p:''},
+ {k:'E',n:'Bola parada',t:'Bola parada ofensiva',p:'Escanteio. Os atacantes se dividem entre o primeiro pau, o centro e o segundo pau, e alguém fica na entrada da área para o rebote. Cerca de 1/3 dos gols nascem em bola parada: é a fase mais treinável.'}
+];
+const CAP_C={alto:'Bloco alto: o time pressiona a saída do rival perto da área dele. O rival troca poucos passes por ação defensiva sua: PPDA baixo. Recupera perto do gol, mas deixa espaço nas costas.',medio:'Bloco médio: linhas compactas em torno do meio-campo, induzindo o rival para os lados. Equilíbrio entre pressionar e proteger o gol.',baixo:'Bloco baixo: o time recua perto da própria área e cede a bola. Protege o espaço nas costas; o rival troca muitos passes (PPDA alto). É o que muitos times fazem quando estão vencendo.'};
+const CAP_D={alto:'Recuperou perto do gol rival, depois de pressão alta: ataque rápido. Poucos passes, finalização em segundos, antes que o rival se organize.',baixo:'Recuperou no próprio campo, com o rival adiantado: contra-ataque. A bola percorre o campo em profundidade, explorando o espaço nas costas da defesa.'};
+let step=0,block='medio',rec='alto',cur=null,anim=null,tmr=null,auto=null;
+const reds=[],opps=[];
+for(let i=0;i<11;i++){opps.push(plg.appendChild(mk('circle',{r:1.55,fill:'var(--opp)',stroke:'var(--ink)','stroke-width':.45})))}
+for(let i=0;i<11;i++){reds.push(plg.appendChild(mk('circle',{r:1.55,fill:'var(--red)',stroke:'var(--bg)','stroke-width':.35})))}
+const ball=plg.appendChild(mk('circle',{r:.85,fill:'var(--ink)',stroke:'var(--bg)','stroke-width':.3}));
+const shift=(arr,dx,gk)=>arr.map((p,i)=>[i===0?p[0]+gk:Math.max(2,Math.min(103,p[0]+dx)),p[1]]);
+const target=()=>{const s=STEPS[step];
+  if(s.k==='C'){const d=block==='alto'?[24,10]:block==='baixo'?[-12,0]:[0,0];return{r:shift(S.C.r,d[0],d[1]),o:S.C.o,b:S.C.b}}
+  if(s.k==='D')return rec==='alto'?S.Dh:S.Dl;return S[s.k]};
+const flat=t=>[...t.r,...t.o,t.b];
+const place=pts=>{pts.slice(0,11).forEach((p,i)=>{reds[i].setAttribute('cx',p[0]);reds[i].setAttribute('cy',p[1])});
+  pts.slice(11,22).forEach((p,i)=>{opps[i].setAttribute('cx',p[0]);opps[i].setAttribute('cy',p[1])});
+  ball.setAttribute('cx',pts[22][0]);ball.setAttribute('cy',pts[22][1])};
+const overlay=()=>{const s=STEPS[step];let h='';
+  if(s.k==='A')h+=`<line x1="73.5" y1="44" x2="85" y2="57" stroke="var(--ink)" stroke-width=".45" stroke-dasharray="1.2 .9" marker-end="url(#ah2)"/><line x1="86" y1="59" x2="97" y2="44" stroke="var(--red)" stroke-width=".5" stroke-dasharray="1.2 .9" marker-end="url(#ah)"/>`;
+  if(s.k==='B')h+=`<circle cx="81" cy="43" r="8" fill="color-mix(in srgb,var(--red) 14%,transparent)" stroke="var(--red)" stroke-width=".4" stroke-dasharray="1 .8"/>`;
+  if(s.k==='C'){const t=target().r;const back=Math.min(...t.slice(1,5).map(p=>p[0])),front=t[10][0];h+=`<rect x="${back-1.5}" y="4" width="${front-back+3}" height="60" rx="2" fill="color-mix(in srgb,var(--red) 9%,transparent)" stroke="var(--red)" stroke-width=".3" stroke-dasharray="1 .8"/>`}
+  if(s.k==='D'){const b=target().b;if(rec==='alto')h+=`<line x1="${b[0]}" y1="${b[1]}" x2="101" y2="33" stroke="var(--red)" stroke-width=".7" marker-end="url(#ah)"/>`;
+    else h+=`<line x1="${b[0]}" y1="${b[1]}" x2="78" y2="20" stroke="var(--red)" stroke-width=".7" marker-end="url(#ah)"/><line x1="60" y1="10" x2="86" y2="20" stroke="var(--red)" stroke-width=".45" stroke-dasharray="1.2 .9" marker-end="url(#ah)"/><line x1="62" y1="34" x2="92" y2="34" stroke="var(--red)" stroke-width=".45" stroke-dasharray="1.2 .9" marker-end="url(#ah)"/>`}
+  if(s.k==='E')h+=`<rect x="94" y="37.66" width="11" height="6" fill="color-mix(in srgb,var(--red) 18%,transparent)"/><rect x="94" y="30.34" width="11" height="7.32" fill="color-mix(in srgb,var(--red) 30%,transparent)"/><rect x="94" y="24" width="11" height="6.34" fill="color-mix(in srgb,var(--red) 18%,transparent)"/><path d="M104,66.2 Q 92 52 98.6 39.5" fill="none" stroke="var(--red)" stroke-width=".5" stroke-dasharray="1.2 .9" marker-end="url(#ah)"/>`;
+  ov.innerHTML=h};
+const go=()=>{const s=STEPS[step];const tg=flat(target());
+  $('capT').textContent=s.t;$('capP').textContent=s.k==='C'?CAP_C[block]:s.k==='D'?CAP_D[rec]:s.p;
+  $('subC').hidden=s.k!=='C';$('subD').hidden=s.k!=='D';
+  press($('stepSeg'),$('stepSeg').children[step]);
+  overlay();
+  const from=cur||tg;cancelAnimationFrame(anim);
+  if(reduce||!cur){cur=tg;place(cur)}else{const t0=performance.now(),D=850;
+    const tick=now=>{let k=Math.min(1,(now-t0)/D);k=k<.5?2*k*k:1-((-2*k+2)**2)/2;
+      const p=from.map((a,i)=>[a[0]+(tg[i][0]-a[0])*k,a[1]+(tg[i][1]-a[1])*k]);place(p);
+      if(k<1)anim=requestAnimationFrame(tick);else cur=tg};anim=requestAnimationFrame(tick)}
+  clearInterval(tmr);const tb=$('timer');
+  if(s.k==='B'){let n=5;tb.hidden=false;tb.className='badge';tb.textContent='Contrapressão: '+n+' s';
+    tmr=setInterval(()=>{n--;if(n>0)tb.textContent='Contrapressão: '+n+' s';else{tb.className='badge off';tb.textContent='Não recuperou: recompor';clearInterval(tmr)}},1000)}
+  else tb.hidden=true;
+};
+$('stepSeg').innerHTML=STEPS.map((s,i)=>`<button type="button" data-i="${i}">${i+1} · ${s.n}</button>`).join('');
+$('stepSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;stopAuto();step=+b.dataset.i;go()});
+$('blockSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;block=b.dataset.b;press($('blockSeg'),b);go()});
+$('recSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;rec=b.dataset.r;press($('recSeg'),b);go()});
+$('prevS').addEventListener('click',()=>{stopAuto();step=(step+STEPS.length-1)%STEPS.length;go()});
+$('nextS').addEventListener('click',()=>{stopAuto();step=(step+1)%STEPS.length;go()});
+const stopAuto=()=>{clearInterval(auto);auto=null;$('autoS').textContent='Rodar sequência'};
+$('autoS').addEventListener('click',()=>{if(auto){stopAuto();return}$('autoS').textContent='Parar';step=0;go();auto=setInterval(()=>{step=(step+1)%STEPS.length;go()},6000)});
+go();
+
+/* ---------- CHAPTER 2: xG ---------- */
+const xp=$('xp');
+xp.innerHTML=`<rect x="0" y="0" width="68" height="52.5" fill="var(--pitch)" stroke="var(--line)" stroke-width=".45"/>
+<rect x="13.84" y="0" width="40.32" height="16.5" fill="none" stroke="var(--line)" stroke-width=".45"/>
+<rect x="24.84" y="0" width="18.32" height="5.5" fill="none" stroke="var(--line)" stroke-width=".45"/>
+<rect x="30.34" y="-2" width="7.32" height="2" fill="var(--card)" stroke="var(--ink)" stroke-width=".45"/>
+<circle cx="34" cy="11" r=".45" fill="var(--line)"/>
+<path d="M26.7,16.5 A9.15,9.15 0 0 0 41.3,16.5" fill="none" stroke="var(--line)" stroke-width=".45"/>
+<path d="M24.85,52.5 A9.15,9.15 0 0 1 43.15,52.5" fill="none" stroke="var(--line)" stroke-width=".45"/>
+<g id="xgHeat"></g><g id="xgShots"></g><g id="xgPrev"></g>`;
+let body='pe',pr=0;const shots=[];
+const model=(sx,sy)=>{const d=Math.hypot(sx-34,sy);const a1=[30.34-sx,-sy],a2=[37.66-sx,-sy];
+  const ang=Math.acos(Math.max(-1,Math.min(1,(a1[0]*a2[0]+a1[1]*a2[1])/(Math.hypot(...a1)*Math.hypot(...a2)))));
+  const z=-0.6+1.45*ang-0.14*d+(body==='cab'?-1.1:0)-0.35*pr;
+  return{x:Math.max(.01,Math.min(.95,1/(1+Math.exp(-z)))),d,ang}};
+const heat=()=>{let h='';for(let gx=0;gx<68;gx+=4)for(let gy=0;gy<32;gy+=4){const v=model(gx+2,gy+2).x;if(v<.04)continue;
+  h+=`<rect x="${gx}" y="${gy}" width="4" height="4" fill="var(--red)" opacity="${Math.min(.55,v*.9).toFixed(2)}"/>`}$('xgHeat').innerHTML=h};
+const pt=e=>{const p=xp.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(xp.getScreenCTM().inverse())};
+const drawShots=()=>{$('xgShots').innerHTML=shots.map(s=>`<circle cx="${s.sx}" cy="${s.sy}" r="${(0.7+3.2*s.x).toFixed(2)}" fill="${s.g?'var(--red)':'var(--card)'}" stroke="${s.g?'var(--bg)':'var(--ink)'}" stroke-width=".35" opacity=".92"/>`).join('');
+  const X=shots.reduce((a,s)=>a+s.x,0),G=shots.filter(s=>s.g).length;
+  $('sN').textContent=shots.length;$('sX').textContent=f2(X);$('sG').textContent=G;$('sD').textContent=((G-X)>=0?'+':'')+(G-X).toFixed(1).replace('.',',')};
+xp.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const p=pt(e);if(p.x<0||p.x>68||p.y<0||p.y>52.5){$('xgPrev').innerHTML='';return}
+  const m=model(p.x,p.y);$('xgPrev').innerHTML=`<circle cx="${p.x}" cy="${p.y}" r="${(0.7+3.2*m.x).toFixed(2)}" fill="none" stroke="var(--red)" stroke-width=".4" stroke-dasharray=".8 .6"/>`;
+  $('xLast').textContent=f2(m.x);$('xInfo').textContent=Math.round(m.d)+' m · ângulo '+Math.round(m.ang*180/Math.PI)+'° · clique para chutar';$('xRes').textContent=''});
+xp.addEventListener('pointerleave',()=>{$('xgPrev').innerHTML=''});
+xp.addEventListener('click',e=>{const p=pt(e);if(p.x<0||p.x>68||p.y<0||p.y>52.5)return;const m=model(p.x,p.y);const g=Math.random()<m.x;
+  shots.push({sx:p.x,sy:p.y,x:m.x,g});drawShots();
+  $('xLast').textContent=f2(m.x);$('xInfo').textContent=Math.round(m.d)+' m · ângulo '+Math.round(m.ang*180/Math.PI)+'° · '+(body==='cab'?'cabeça':'pé')+' · '+pr+' defensor'+(pr===1?'':'es');
+  $('xRes').textContent=g?'Gol!':'Não entrou';$('xRes').style.color=g?'var(--red)':'var(--soft)'});
+$('bodySeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;body=b.dataset.v;press($('bodySeg'),b);heat()});
+$('pressSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pr=+b.dataset.v;press($('pressSeg'),b);heat()});
+$('xClear').addEventListener('click',()=>{shots.length=0;drawShots();$('xLast').textContent='–';$('xInfo').textContent='toque dentro do campo';$('xRes').textContent=''});
+$('xSend').addEventListener('click',()=>{if(shots.length)$('sa').value=shots.map(s=>s.x.toFixed(2)).join(', ');location.hash='simular';setTimeout(runSim,50)});
+heat();drawShots();
+
+/* ---------- CHAPTER 3: packing ---------- */
+const lp=$('lp');lp.innerHTML=pitchLines()+'<g id="lz"></g><g id="lov"></g><g id="lpl"></g>';
+const OPP=[[102,34],[72,14],[73,27],[73,41],[72,54],[58,12],[59,26],[59,42],[58,56],[46,28],[46,40]];
+const OUR=[[6,34],[36,40],[36,24],[50,6],[48,62],[44,34],[66,32],[62,50],[80,8],[78,60],[86,30]];
+const XT=[.006,.009,.013,.02,.035,.07,.16];
+const xt=(x,y)=>{const c=Math.min(6,Math.floor(x/15));const central=Math.abs(y-34)<12?1.35:1;return XT[c]*(c>=5?central:1)};
+let zl='';for(let c=0;c<7;c++){zl+=`<rect x="${c*15}" y="0" width="15" height="68" fill="var(--red)" opacity="${(0.03+c*0.025).toFixed(3)}"/>`}
+lp.querySelector('#lz').innerHTML=zl;
+const lpl=lp.querySelector('#lpl'),lov=lp.querySelector('#lov');
+const oc=OPP.map(p=>lpl.appendChild(mk('circle',{cx:p[0],cy:p[1],r:1.55,fill:'var(--opp)',stroke:'var(--ink)','stroke-width':.45})));
+OUR.forEach(p=>lpl.appendChild(mk('circle',{cx:p[0],cy:p[1],r:1.55,fill:'var(--red)',stroke:'var(--bg)','stroke-width':.35})));
+const lball=lpl.appendChild(mk('circle',{cx:37.5,cy:40,r:.85,fill:'var(--ink)',stroke:'var(--bg)','stroke-width':.3}));
+const PASS=[{to:2,z:'1º terço'},{to:6,z:'entrelinhas'},{to:10,z:'último terço'}];
+const LINES=[46,58.5,72.5];
+let la=null;
+const doPass=i=>{const s=OUR[1],t=OUR[PASS[i].to];const e=[t[0]+1.2,t[1]];
+  const by=OPP.slice(1).filter(p=>p[0]>s[0]&&p[0]<t[0]).length;const lines=LINES.filter(l=>l>s[0]&&l<t[0]).length;
+  oc.forEach((c,k)=>c.setAttribute('opacity',k>0&&OPP[k][0]>s[0]&&OPP[k][0]<t[0]?'.28':'1'));
+  lov.innerHTML=`<line x1="${s[0]+1.5}" y1="${s[1]}" x2="${t[0]-.5}" y2="${t[1]}" stroke="var(--red)" stroke-width=".6" stroke-dasharray="1.4 1" marker-end="url(#ah)"/>`+LINES.map(l=>`<line x1="${l}" y1="3" x2="${l}" y2="65" stroke="var(--ink)" stroke-width=".25" stroke-dasharray=".6 1.2" opacity=".5"/>`).join('');
+  const g=xt(t[0],t[1])-xt(s[0],s[1]);
+  $('pk').textContent=by;$('pl').textContent=lines;$('pt').textContent='+'+g.toFixed(3).replace('.',',');$('pz').textContent=PASS[i].z;
+  cancelAnimationFrame(la);const t0=performance.now(),D=reduce?1:700,b0=[37.5,40];
+  const tick=now=>{const k=Math.min(1,(now-t0)/D);lball.setAttribute('cx',b0[0]+(e[0]-b0[0])*k);lball.setAttribute('cy',b0[1]+(e[1]-b0[1])*k);if(k<1)la=requestAnimationFrame(tick)};
+  lball.setAttribute('cx',b0[0]);lball.setAttribute('cy',b0[1]);la=requestAnimationFrame(tick)};
+$('passSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;press($('passSeg'),b);doPass(+b.dataset.p)});
+doPass(0);
+
+/* ---------- CHAPTER 4: simulate ---------- */
+const EX_A='0.45, 0.20, 0.12, 0.08, 0.06, 0.05, 0.04',EX_B='0.30, 0.10, 0.05, 0.05';
+$('sa').value=EX_A;
+const parseList=v=>v.split(/[\s;]+/).join(' ').split(/,\s+|\s+/).map(x=>parseFloat(x.replace(',','.'))).filter(x=>x>0&&x<=1);
+const runSim=()=>{const A=parseList($('sa').value),B=parseList($('sb').value);
+  $('saN').textContent=A.length+' chutes · xG '+f2(A.reduce((s,x)=>s+x,0));$('sbN').textContent=B.length+' chutes · xG '+f2(B.reduce((s,x)=>s+x,0));
+  const N=10000;let w=0,d=0,l=0;const H={};
+  for(let k=0;k<N;k++){let a=0,b=0;for(const x of A)if(Math.random()<x)a++;for(const x of B)if(Math.random()<x)b++;
+    const g=Math.max(-3,Math.min(3,a-b));H[g]=(H[g]||0)+1;if(a>b)w++;else if(a<b)l++;else d++}
+  const pc=x=>Math.round(x/N*100)+'%';$('rw').textContent=pc(w);$('rd').textContent=pc(d);$('rl').textContent=pc(l);
+  $('xa').textContent=f2((3*w+d)/N);$('xb').textContent=f2((3*l+d)/N);
+  const K=[-3,-2,-1,0,1,2,3],mx=Math.max(...K.map(k=>H[k]||0));
+  $('hist').innerHTML=K.map(k=>`<div><span>${Math.round((H[k]||0)/N*100)}%</span><i class="${k>0?'hot':''}" style="height:${((H[k]||0)/mx*100).toFixed(1)}%"></i></div>`).join('');
+  $('hlab').innerHTML=K.map(k=>`<span>${k===0?'empate':(k>0?'nós +':'eles +')+(Math.abs(k)===3?'3+':Math.abs(k))}</span>`).join('')};
+$('srun').addEventListener('click',runSim);
+$('sex').addEventListener('click',()=>{$('sa').value=EX_A;$('sb').value=EX_B;runSim()});
+runSim();
+
+/* ---------- CHAPTER 5: luck ---------- */
+const BK=[-60,-45,-30,-15,0,15,30,45,60];
+const luck=()=>{const n=+$('nj').value;$('njv').textContent=n;const sh=3*n,p=.12,xg=sh*p;const out=[];
+  for(let i=0;i<200;i++){let g=0;for(let k=0;k<sh;k++)if(Math.random()<p)g++;out.push((g-xg)/xg*100)}
+  const cnt=BK.map(()=>0);out.forEach(v=>{let i=Math.round(v/15)+4;i=Math.max(0,Math.min(8,i));cnt[i]++});
+  const mx=Math.max(...cnt);
+  $('h2').innerHTML=cnt.map((c,i)=>`<div><span>${c}</span><i class="${BK[i]>15?'hot':BK[i]<-15?'cold':''}" style="height:${(c/mx*100).toFixed(1)}%"></i></div>`).join('');
+  $('h2l').innerHTML=BK.map((b,i)=>`<span>${i===0?'≤−60%':i===8?'≥+60%':(b>0?'+':'')+b+'%'}</span>`).join('');
+  $('eHot').textContent=out.filter(v=>v>15).length;$('eCold').textContent=out.filter(v=>v<-15).length;$('eMid').textContent=out.filter(v=>v>=-15&&v<=15).length};
+$('nj').addEventListener('input',luck);$('rerun').addEventListener('click',luck);luck();
+
+/* ---------- CHAPTER 6: checklist + cards ---------- */
+const cb=[...document.querySelectorAll('#chk button')];
+const VER=['<b>Ainda não.</b> Trate o número como boato.','<b>Frágil.</b> Falta conferir quase tudo.','<b>Frágil.</b> Falta conferir boa parte.','<b>Quase.</b> Confira o que falta antes de levar à comissão.','<b>Quase.</b> Uma pergunta em aberto ainda pode virar a leitura.','<b>Pode usar,</b> com as limitações escritas ao lado.'];
+const cu=()=>{const n=cb.filter(b=>b.getAttribute('aria-pressed')==='true').length;$('verd').innerHTML=n+' de 5 · '+VER[n];cb.forEach(b=>b.textContent=b.getAttribute('aria-pressed')==='true'?'Conferido':'Conferir')};
+cb.forEach(b=>b.addEventListener('click',()=>{b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true');cu()}));cu();
+const CARDS=[
+["Qual é a tese do curso em uma frase?","A análise só vale se muda uma decisão, chega antes dela e fala a língua de quem decide."],
+["Quais são as seis fases do jogo?","Ataque e defesa organizados, transição ofensiva e defensiva, bola parada ofensiva e defensiva."],
+["Contra-ataque e ataque rápido: diferença?","O lugar da recuperação: longe do gol rival (contra-ataque) ou perto, após pressão alta (ataque rápido)."],
+["PPDA baixo significa o quê?","Mais pressão: o rival troca poucos passes para cada ação defensiva sua."],
+["O que pesa no xG de um chute?","Distância, ângulo, parte do corpo e pressão defensiva."],
+["Como se calcula o xA?","Pelo xG do chute que o passe gerou."],
+["Packing mede o quê?","Quantos adversários a bola deixa para trás com o passe ou a condução."],
+["Qual é a fórmula do xP?","3 × P(vitória) + 1 × P(empate). 50/30/20 dá 1,8."],
+["Por que rodar 10.000 simulações?","O erro-padrão cai com √n: mais sorteios, estimativa mais estável."],
+["10 gols com 5 de xG: o que esperar?","Regressão à média: superar o xG pelo dobro tende a não durar."],
+["Quantos jogos para passes e para gols?","Passes: 3 a 5. Gols e vermelhos: 20 ou mais."],
+["Por que usar frequência relativa no estilo?","Time forte faz mais de tudo; a proporção mede preferência, não força."],
+["Inter 2026: pontos e xPts?","41 contra 56,3: a pior diferença da liga, com o 4º melhor xP."],
+["Defesa contra o efeito de primazia?","Ver o jogador antes de ler relatório, nota ou valor de mercado."],
+["Data-driven ou data-informed?","Data-informed: dado como lente, não como lei."]];
+const esc=t=>t.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+$('deck').innerHTML=CARDS.map((c,i)=>`<button class="fc" type="button" aria-label="Cartão ${i+1}: ${esc(c[0])}"><div class="in"><div class="f"><span class="h">${i+1} de ${CARDS.length}</span><span class="q">${esc(c[0])}</span><span class="h">Toque para ver</span></div><div class="b"><span class="h">Resposta</span><span>${esc(c[1])}</span><span class="h">Toque para voltar</span></div></div></button>`).join('');
+$('deck').querySelectorAll('.fc').forEach(b=>b.addEventListener('click',()=>b.classList.toggle('flip')));
+
+/* ---------- CHAPTER 2: PPDA ---------- */
+const pp=$('pp');pp.innerHTML=pitchLines()+'<rect x="42" y="0" width="63" height="68" fill="color-mix(in srgb,var(--red) 8%,transparent)" stroke="var(--red)" stroke-width=".3" stroke-dasharray="1 .8"/><g id="ppov"></g><g id="ppl"></g>';
+const ppl=pp.querySelector('#ppl'),ppov=pp.querySelector('#ppov');
+const PB={alto:[24,10,.2],medio:[0,0,.1],baixo:[-12,0,.05]};
+let ppb='medio',ppTimer=null,ppN=0,ppDA=0,ppCur=1,ppLeft=0;
+const ppR=[],ppO=[];
+S.C.o.forEach(p=>ppO.push(ppl.appendChild(mk('circle',{cx:p[0],cy:p[1],r:1.55,fill:'var(--opp)',stroke:'var(--ink)','stroke-width':.45}))));
+S.C.r.forEach(p=>ppR.push(ppl.appendChild(mk('circle',{cx:p[0],cy:p[1],r:1.55,fill:'var(--red)',stroke:'var(--bg)','stroke-width':.35}))));
+const ppBall=ppl.appendChild(mk('circle',{cx:S.C.o[1][0]+1.4,cy:S.C.o[1][1],r:.85,fill:'var(--ink)',stroke:'var(--bg)','stroke-width':.3}));
+const ppPlace=()=>{shift(S.C.r,PB[ppb][0],PB[ppb][1]).forEach((p,i)=>{ppR[i].setAttribute('cx',p[0]);ppR[i].setAttribute('cy',p[1])})};
+const ppShow=()=>{$('ppP').textContent=ppN;$('ppA').textContent=ppDA;$('ppV').textContent=ppDA?(ppN/ppDA).toFixed(1).replace('.',','):'–'};
+const ppZero=()=>{clearInterval(ppTimer);ppTimer=null;ppN=0;ppDA=0;ppCur=1;ppov.innerHTML='';$('ppRun').textContent='Rodar 2 minutos';$('ppMsg').textContent='';
+  ppBall.setAttribute('cx',S.C.o[1][0]+1.4);ppBall.setAttribute('cy',S.C.o[1][1]);ppShow()};
+const ppStep=()=>{if(ppLeft--<=0){clearInterval(ppTimer);ppTimer=null;$('ppRun').textContent='Rodar mais 2 minutos';
+    const ex={alto:5,medio:10,baixo:20}[ppb];$('ppMsg').textContent=(ppDA?'PPDA '+(ppN/ppDA).toFixed(1).replace('.',','):'Nenhuma ação defensiva')+' · esperado neste bloco: cerca de '+ex+'. A diferença é a sorte de uma amostra curta.';return}
+  const cand=[...Array(11).keys()].filter(i=>i!==ppCur&&S.C.o[i][0]>=42&&Math.hypot(S.C.o[i][0]-S.C.o[ppCur][0],S.C.o[i][1]-S.C.o[ppCur][1])<34);
+  const nx=cand[Math.floor(Math.random()*cand.length)];const to=S.C.o[nx];
+  ppN++;ppBall.setAttribute('cx',to[0]+1.4);ppBall.setAttribute('cy',to[1]);ppCur=nx;
+  if(Math.random()<PB[ppb][2]){ppDA++;ppov.innerHTML=`<circle cx="${to[0]}" cy="${to[1]}" r="4" fill="none" stroke="var(--red)" stroke-width=".7"/>`;ppCur=1;
+    setTimeout(()=>{ppov.innerHTML='';ppBall.setAttribute('cx',S.C.o[1][0]+1.4);ppBall.setAttribute('cy',S.C.o[1][1])},380)}
+  ppShow()};
+$('ppRun').addEventListener('click',()=>{if(ppTimer){clearInterval(ppTimer);ppTimer=null;$('ppRun').textContent='Continuar';return}
+  ppLeft=60;$('ppRun').textContent='Pausar';$('ppMsg').textContent='';ppTimer=setInterval(ppStep,reduce?60:330)});
+$('ppZero').addEventListener('click',ppZero);
+$('ppSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ppb=b.dataset.b;press($('ppSeg'),b);ppPlace();ppZero()});
+ppPlace();ppShow();
+
+/* ---------- CHAPTER 5: radar ---------- */
+const RM=[["Passes progressivos","Prog."],["Passes que quebram linhas","Q. linha"],["xA","xA"],["Passes decisivos","Decis."],["Dribles certos","Dribles"],["Recuperações","Recup."],["Duelos ganhos","Duelos"],["xG","xG"]];
+const PEER={A:{m:[5.0,6.0,.15,1.3,1.2,6.0,5.0,.12],s:[1.6,2.0,.07,.5,.6,1.8,1.6,.08]},B:{m:[4.2,4.8,.12,1.1,1.1,6.4,5.6,.10],s:[1.5,1.9,.06,.45,.55,1.8,1.6,.07]}};
+const PL={1:{n:'Criador',v:[6.8,8.5,.24,2.1,1.5,4.8,4.2,.14]},2:{n:'Recuperador',v:[4.6,5.2,.08,.9,.7,8.6,7.4,.05]}};
+let peer='A',who='1';
+const erf=x=>{const t=1/(1+.3275911*Math.abs(x));const y=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-x*x);return x>=0?y:-y};
+const pct=(v,m,s)=>Math.max(5,Math.min(95,Math.round(50*(1+erf((v-m)/(s*Math.SQRT2))))));
+const rbox=$('rad');
+const drawR=()=>{const W=rbox.clientWidth,H=rbox.clientHeight;if(!W)return;const sm=W<440;const cx=W/2,cy=H/2,R=Math.min(W/2-(sm?70:110),H/2-30),n=RM.length;
+  const P=(i,v)=>{const a=-Math.PI/2+i*2*Math.PI/n;return[cx+Math.cos(a)*R*v/100,cy+Math.sin(a)*R*v/100]};
+  const pr=PEER[peer];const sets=(who==='3'?['1','2']:[who]).map(k=>({k,p:PL[k].v.map((v,i)=>pct(v,pr.m[i],pr.s[i]))}));
+  let s='';[25,50,75,100].forEach(r=>{s+=`<polygon points="${RM.map((_,i)=>P(i,r).join(',')).join(' ')}" fill="none" stroke="var(--rule)"/>`});
+  RM.forEach((_,i)=>{const[x,y]=P(i,100);s+=`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="var(--rule)"/>`});
+  sets.forEach(o=>{const c=o.k==='1'?'var(--red)':'var(--ink)';s+=`<polygon points="${o.p.map((v,i)=>P(i,v).join(',')).join(' ')}" fill="color-mix(in srgb,${c} ${o.k==='1'?22:14}%,transparent)" stroke="${c}" stroke-width="2"/>`;
+    o.p.forEach((v,i)=>{const[x,y]=P(i,v);s+=`<circle cx="${x}" cy="${y}" r="3.5" fill="${c}"/>`})});
+  RM.forEach((m,i)=>{const[lx,ly]=P(i,sm?110:118);const anc=Math.abs(lx-cx)<8?'middle':(lx>cx?'start':'end');const v=sets.length===1?` <tspan font-weight="700" fill="var(--red)">${sets[0].p[i]}</tspan>`:'';
+    s+=`<text x="${lx}" y="${ly+4}" text-anchor="${anc}" style="font:13px 'Source Sans 3',sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--card);stroke-width:4px">${sm?m[1]:m[0]}${v}</text>`});
+  rbox.innerHTML=`<svg viewBox="0 0 ${W} ${H}" style="position:absolute;inset:0;width:100%;height:100%">${s}</svg>`;
+  $('radT').innerHTML='<thead><tr><th>Métrica (por 90)</th>'+sets.map(o=>`<th>${PL[o.k].n}</th><th>Pct.</th>`).join('')+'</tr></thead><tbody>'+RM.map((m,i)=>`<tr><td>${m[0]}</td>${sets.map(o=>`<td style="color:var(--ink);font-weight:400">${String(PL[o.k].v[i]).replace('.',',')}</td><td style="color:var(--red);font-weight:700">${o.p[i]}</td>`).join('')}</tr>`).join('')+'</tbody>'};
+const rro=new ResizeObserver(drawR);rro.observe(rbox);
+$('peerSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;peer=b.dataset.p;press($('peerSeg'),b);drawR()});
+$('whoSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;who=b.dataset.w;press($('whoSeg'),b);drawR()});
+
+/* ---------- CHAPTER 8: Inter ---------- */
+const DBD=[["Flamengo",81,68.1],["Palmeiras",74,60.1],["Cruzeiro",69,54.8],["Vasco",50,59.3],["São Paulo",48,54.2],["Grêmio",41,40.8],["Internacional",41,56.3],["Chapecoense",24,37.0]].sort((a,b)=>(a[1]-a[2])-(b[1]-b[2]));
+const sc=v=>((v-15)/75*100).toFixed(2)+'%';
+$('db').innerHTML=DBD.map(([n,p,x])=>{const g=p-x,a=Math.min(p,x),b=Math.max(p,x);const hl=n==='Internacional';
+  return `<div style="display:grid;grid-template-columns:7.5em minmax(0,1fr) 5.2em;gap:10px;align-items:center;padding:7px ${hl?'6px':'0'};border-bottom:1px solid var(--rule);${hl?'background:var(--tint);border-radius:6px;':''}font-size:15px"><span style="${hl?'color:var(--red);font-weight:700':''}">${n}</span><div style="position:relative;height:22px"><span style="position:absolute;top:10px;height:3px;left:${sc(a)};width:calc(${sc(b)} - ${sc(a)});background:${g<0?'color-mix(in srgb,var(--red) 55%,transparent)':'var(--rule)'}"></span><span style="position:absolute;top:4px;left:${sc(x)};width:15px;height:15px;border-radius:50%;transform:translateX(-50%);background:var(--opp);border:3px solid var(--ink)"></span><span style="position:absolute;top:4px;left:${sc(p)};width:15px;height:15px;border-radius:50%;transform:translateX(-50%);background:var(--red)"></span></div><span style="text-align:right;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums;${g<0?'color:var(--red)':''}">${p} · ${(g>0?'+':'')+g.toFixed(1).replace('.',',')}</span></div>`}).join('');
+const GAP=[["Pontos",41,56.3,"−15,3"],["Gols feitos",42,51.0,"−9,0"],["Gols sofridos",49,41.6,"+7,4"]];
+$('gap').innerHTML=GAP.map(([n,r,e,d])=>`<div style="margin-top:10px"><div style="display:flex;justify-content:space-between;font-weight:600;font-size:15px"><span>${n}</span><span style="color:var(--red)">${d}</span></div>
+  <div style="display:grid;grid-template-columns:5.5em minmax(0,1fr) 3.5em;gap:8px;align-items:center;font-size:14px;margin-top:4px"><span>real</span><div style="height:14px;background:var(--tint);border-radius:3px"><i style="display:block;height:100%;width:${(r/60*100).toFixed(1)}%;background:var(--red);border-radius:3px"></i></div><span style="text-align:right;font-variant-numeric:tabular-nums">${r}</span>
+  <span>esperado</span><div style="height:14px;background:var(--tint);border-radius:3px"><i style="display:block;height:100%;width:${(e/60*100).toFixed(1)}%;background:var(--ink);opacity:.55;border-radius:3px"></i></div><span style="text-align:right;font-variant-numeric:tabular-nums">${String(e).replace('.',',')}</span></div></div>`).join('')+
+  '<p class="src">Faltaram cerca de 9 gols na frente e entraram cerca de 7 a mais atrás: o saldo real foi −7, o esperado +9,3. O Grêmio fez os mesmos 41 pontos com saldo de xG de −17,3.</p>';
+const HYP=[["Placar do jogo","Quem sai atrás chuta mais, muitas vezes contra bloco baixo. Separar o xG por placar (empatando, perdendo, vencendo)."],
+["Goleiro","Comparar o xG dos chutes que foram no gol com os gols sofridos. Separa goleiro de defesa."],
+["Finalizadores","Ver se a conversão abaixo do xG está concentrada em um ou dois jogadores ou espalhada."],
+["Distribuição","Olhar o xG jogo a jogo e o coeficiente de variação: média alta pode esconder poucas goleadas."],
+["Bola parada e erros","Gols que o xG de jogo corrido não captura bem."],
+["Períodos","Se houve troca de técnico ou de peças, separar a temporada em janelas."]];
+$('hyp').innerHTML=HYP.map((h,i)=>`<li><details><summary style="cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:10px;min-height:32px;align-items:center"><span><b>${i+1}. ${h[0]}</b></span><span style="color:var(--red);font-weight:700">+</span></summary><p style="margin:6px 0 0;font-size:15px">${h[1]}</p></details></li>`).join('')+
+  '<li><b>Decisão para 2027:</b> não desmontar tudo pela tabela, nem chamar tudo de azar sem investigar.</li>';
+
+/* ---------- routing ---------- */
+const V=['fases','pressao','xg','linhas','radar','simular','sorte','inter','confiar'];
+const show=()=>{const h=location.hash.slice(1),v=V.includes(h)?h:'fases';
+  document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id===v));
+  document.querySelectorAll('nav.ch a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));
+  if(v!=='fases')stopAuto();
+  if(v!=='pressao'&&ppTimer){clearInterval(ppTimer);ppTimer=null;$('ppRun').textContent='Continuar'}};
+addEventListener('hashchange',()=>{show();scrollTo({top:0})});
+show();
+}
+</script>
+</body>
+</html>

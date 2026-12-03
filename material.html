@@ -1,0 +1,1283 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Análise de Futebol — Bolso</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study, sober and editorial: a pocket notebook kept for years
+   IDEA a club match programme in Inter red and white: one module per tab, folding sections like a printed guide
+   PICTURE each module opens with its own diagram (decision chain; the six phases of play), always visible
+   COLOUR white ground, Inter red leads, deep red supports, ink for text; night version on near-black
+   TYPE Cormorant Garamond display + Source Serif 4 text, Source Sans 3 for labels and controls
+   LAYOUT tabs on top; per module: title, diagram, keywords, then collapsible groups; phone: one column */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#140b0c);--ink:light-dark(#1a1415,#f3eaea);--soft:light-dark(#5e5455,#bcaeaf);
+--rule:light-dark(#ead8da,#3a2426);--red:light-dark(#c8102e,#ff5b6b);--redbg:#c8102e;--deep:light-dark(#7d0a1d,#ffb3bb);
+--card:light-dark(#ffffff,#1d1112);--tint:light-dark(#fbf1f2,#221315)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Serif 4",Georgia,serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;line-height:1.05;letter-spacing:-.01em;text-wrap:balance;margin:0}
+.band{padding:clamp(22px,4vw,48px) max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+header.top{background:var(--redbg);color:#fff}
+header.top h1{font-size:clamp(30px,5vw,46px)}
+header.top p{margin:4px 0 0;color:#ffe3e6;font:15px "Source Sans 3",sans-serif}
+nav.mods{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);border-bottom:1px solid var(--rule);background:var(--bg);position:sticky;top:0;z-index:5}
+nav.mods a{flex:none;font:600 14px "Source Sans 3",sans-serif;padding:9px 13px;border-radius:999px;text-decoration:none;border:1px solid var(--rule);color:var(--soft);white-space:nowrap}
+nav.mods a.on{background:var(--red);border-color:var(--red);color:var(--bg)}
+nav.mods a.off{opacity:.45;pointer-events:none}
+.view{display:none}.view.on{display:block}
+.kicker{color:var(--red);font:700 14px "Source Sans 3",sans-serif;margin:0}
+h2{font-size:clamp(32px,4.4vw,46px);color:var(--ink);margin-top:4px}
+.lead{font:600 clamp(21px,2.6vw,27px)/1.22 "Cormorant Garamond",serif;max-width:38ch;margin:10px 0 0}
+.kw{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.kw span{font:600 14px "Source Sans 3",sans-serif;padding:6px 12px;border-radius:999px;background:var(--tint);color:var(--deep)}
+.tools{display:flex;justify-content:flex-end;gap:8px;margin:26px 0 8px}
+button.btn{font:600 15px "Source Sans 3",sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--red);background:var(--card);color:var(--red);cursor:pointer}
+button.btn:hover{background:var(--tint)}button.btn:focus-visible,summary:focus-visible,nav.mods a:focus-visible{outline:3px solid var(--deep);outline-offset:2px}
+/* groups */
+details.g{border-top:1px solid var(--rule)}
+details.g:last-of-type{border-bottom:1px solid var(--rule)}
+details.g>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;padding:16px 4px;min-height:44px}
+details.g>summary::-webkit-details-marker{display:none}
+summary h3{font-size:clamp(24px,2.8vw,29px);color:var(--red)}
+summary small{display:block;font:15px "Source Sans 3",sans-serif;color:var(--soft);margin-top:2px}
+summary .chev{width:34px;height:34px;border-radius:50%;border:1px solid var(--rule);display:grid;place-items:center;color:var(--red);font:700 18px "Source Sans 3",sans-serif;transition:transform .25s}
+details.g[open]>summary .chev{transform:rotate(45deg);background:var(--red);color:var(--bg);border-color:var(--red)}
+.gb{padding:0 4px 24px}
+.gb>p:first-child{margin-top:0}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3.5vw,44px)}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+.pr{border-top:2px solid var(--red);padding-top:10px}
+.pr+.pr{margin-top:20px}
+.pr h4{font:700 22px "Cormorant Garamond",serif;margin:0}
+.pr p{margin:4px 0 0}
+.src{font:13px "Source Sans 3",sans-serif;color:var(--soft)}
+.tag{font:700 12px "Source Sans 3",sans-serif;color:var(--deep);white-space:nowrap}
+.cp{background:var(--tint);border-radius:10px;padding:16px 18px}
+.cp p{margin:0}.cp p+p{margin-top:12px}.cp b{color:var(--red)}
+/* M1 chain */
+.chain{display:grid;grid-template-columns:repeat(9,auto);align-items:center;justify-content:space-between;gap:8px;margin-top:26px}
+.st{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:13px 12px 11px;min-width:112px;text-align:center}
+.st b{display:block;font:700 23px "Cormorant Garamond",serif;color:var(--red)}
+.st small{display:block;font:14px "Source Sans 3",sans-serif;color:var(--soft);line-height:1.3}
+.st.end{background:var(--red);border-color:var(--red)}.st.end b,.st.end small{color:var(--bg)}
+.gate{display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--deep);font:600 13px "Source Sans 3",sans-serif;text-align:center;max-width:108px}
+.gate i{font-style:normal;font-size:22px;line-height:1;color:var(--red)}
+@media(max-width:820px){.chain{grid-template-columns:minmax(0,1fr)}.gate{flex-direction:row;max-width:none;justify-content:center}.gate i{transform:rotate(90deg)}}
+/* M1 week */
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin-top:16px;border:1px solid var(--rule);border-radius:10px;overflow:hidden}
+.day{padding:12px 11px;border-right:1px solid var(--rule)}.day:last-child{border-right:0}
+.day .d{font:700 21px "Cormorant Garamond",serif;color:var(--red)}
+.day .w{font:600 13px "Source Sans 3",sans-serif;color:var(--soft)}
+.day p{margin:6px 0 0;font-size:15px;line-height:1.4}
+.day.key{background:var(--tint)}.day.match{background:var(--red)}.day.match *{color:var(--bg)}
+@media(max-width:760px){.week{grid-template-columns:minmax(0,1fr)}.day{border-right:0;border-bottom:1px solid var(--rule);display:grid;grid-template-columns:5.5em minmax(0,1fr);column-gap:12px}.day p{margin:0;grid-column:2;grid-row:1 / span 2}.day:last-child{border-bottom:0}}
+/* tables */
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{font:600 13px "Source Sans 3",sans-serif;color:var(--soft);text-align:left;border-bottom:2px solid var(--red);padding:8px 10px}
+td{border-bottom:1px solid var(--rule);padding:10px;vertical-align:top}
+td:first-child{font-weight:600;color:var(--red)}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{border:0;padding:3px 0;display:grid;grid-template-columns:7em minmax(0,1fr);gap:8px}.stack td::before{content:attr(data-l);font:600 13px "Source Sans 3",sans-serif;color:var(--soft)}}
+/* M2 phases */
+.phases{display:grid;grid-template-columns:minmax(0,1fr) 64px minmax(0,1fr);grid-template-rows:auto 56px auto auto;gap:0;margin-top:26px;align-items:stretch}
+.ph{border-radius:12px;padding:16px 16px 14px;border:1px solid var(--rule);background:var(--card)}
+.ph b{display:block;font:700 24px "Cormorant Garamond",serif;line-height:1.05}
+.ph small{display:block;font:14px "Source Sans 3",sans-serif;color:var(--soft);margin-top:4px;line-height:1.35}
+.ph.with{background:var(--red);border-color:var(--red)}.ph.with b,.ph.with small{color:var(--bg)}
+.ph.tr{background:var(--tint)}.ph.tr b{color:var(--red)}
+.arw{display:grid;place-items:center;color:var(--red);font:700 26px "Source Sans 3",sans-serif}
+.side{display:flex;justify-content:space-between;font:700 13px "Source Sans 3",sans-serif;color:var(--soft);margin-top:10px;grid-column:1 / -1}
+.sp{grid-column:1 / -1;margin-top:12px;border:1px dashed var(--red);border-radius:12px;padding:12px 16px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;align-items:baseline}
+.sp b{font:700 22px "Cormorant Garamond",serif;color:var(--red)}
+.sp span{font:14px "Source Sans 3",sans-serif;color:var(--soft)}
+@media(max-width:620px){.phases{grid-template-columns:minmax(0,1fr) 36px minmax(0,1fr);grid-template-rows:auto 40px auto auto}.ph{padding:12px}.ph b{font-size:20px}.arw{font-size:20px}}
+/* ladder */
+.ladder{display:grid;gap:6px;margin-top:6px}
+.rung{display:grid;grid-template-columns:11em minmax(0,1fr);gap:14px;align-items:baseline;padding:9px 12px;border-radius:8px;background:var(--tint)}
+.rung b{font:700 20px "Cormorant Garamond",serif;color:var(--red)}
+.rung span{font-size:15px;line-height:1.4}
+@media(max-width:560px){.rung{grid-template-columns:minmax(0,1fr);gap:2px}}
+/* bars */
+.bars{display:grid;gap:10px;margin-top:10px}
+.bar{display:grid;grid-template-columns:9em minmax(0,1fr) 4.5em;gap:10px;align-items:center;font:15px "Source Sans 3",sans-serif}
+.bar .t{height:20px;background:var(--tint);border-radius:4px;overflow:hidden}
+.bar .t i{display:block;height:100%;background:var(--red)}
+.bar .t i.q{background:var(--soft)}
+.bar .v{text-align:right;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+/* M3 report sheet */
+.sheet{margin-top:26px;background:var(--card);border:1px solid var(--rule);border-radius:6px;box-shadow:0 1px 0 var(--rule),0 10px 24px -18px color-mix(in srgb,var(--ink) 40%,transparent);overflow:hidden}
+.sh-top{background:var(--red);color:var(--bg);padding:12px 18px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;align-items:baseline}
+.sh-top b{font:700 22px "Cormorant Garamond",serif}
+.sh-top span{font:600 13px "Source Sans 3",sans-serif;opacity:.9}
+.sh-sum{padding:14px 18px;border-bottom:1px solid var(--rule);font-size:16px}
+.sh-sum b{color:var(--red)}
+.sh-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.sh-cell{padding:12px 16px;border-right:1px solid var(--rule)}
+.sh-cell:last-child{border-right:0}
+.sh-cell h5{margin:0;font:700 13px "Source Sans 3",sans-serif;color:var(--red)}
+.sh-cell p{margin:4px 0 0;font-size:15px;line-height:1.4}
+.sh-foot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-top:1px solid var(--rule);background:var(--tint)}
+.sh-foot div{padding:12px 16px}
+.sh-foot div+div{border-left:1px solid var(--rule)}
+.sh-foot h5{margin:0;font:700 13px "Source Sans 3",sans-serif;color:var(--red)}
+.sh-foot p{margin:4px 0 0;font-size:15px;line-height:1.4}
+@media(max-width:760px){.sh-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.sh-cell:nth-child(2){border-right:0}.sh-cell:nth-child(-n+2){border-bottom:1px solid var(--rule)}}
+@media(max-width:480px){.sh-grid,.sh-foot{grid-template-columns:minmax(0,1fr)}.sh-cell{border-right:0;border-bottom:1px solid var(--rule)}.sh-foot div+div{border-left:0;border-top:1px solid var(--rule)}}
+.cyc{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px}
+.cyc span{font:600 14px "Source Sans 3",sans-serif;padding:8px 12px;border-radius:8px;background:var(--tint);color:var(--deep)}
+.cyc i{font-style:normal;color:var(--red);font-weight:700}
+/* M4 pitch chain */
+.pitch{position:relative;margin-top:26px;border:2px solid var(--red);border-radius:6px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--card);overflow:hidden}
+.pitch::before{content:"";position:absolute;top:0;bottom:0;left:50%;border-left:2px solid color-mix(in srgb,var(--red) 35%,transparent)}
+.pitch::after{content:"";position:absolute;right:-2px;top:22%;bottom:22%;width:13%;border:2px solid color-mix(in srgb,var(--red) 35%,transparent);border-right:0}
+.zone{position:relative;z-index:1;padding:16px 14px 18px}
+.zone .n{font:700 13px "Source Sans 3",sans-serif;color:var(--soft)}
+.zone b{display:block;font:700 23px "Cormorant Garamond",serif;color:var(--red);line-height:1.05;margin-top:2px}
+.zone p{margin:6px 0 0;font-size:15px;line-height:1.35}
+.dir{display:flex;justify-content:space-between;font:600 13px "Source Sans 3",sans-serif;color:var(--soft);margin-top:8px}
+.under{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:10px}
+.under div{border-radius:10px;padding:12px 14px;background:var(--tint)}
+.under div.hot{background:var(--red)}.under div.hot *{color:var(--bg)}
+.under b{font:700 21px "Cormorant Garamond",serif;color:var(--red)}
+.under p{margin:2px 0 0;font-size:15px;line-height:1.35}
+@media(max-width:700px){.pitch{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.pitch::before,.pitch::after{display:none}.zone{border-bottom:1px solid var(--rule)}.zone:nth-child(odd){border-right:1px solid var(--rule)}}
+@media(max-width:480px){.under{grid-template-columns:minmax(0,1fr)}}
+/* xP calc */
+.calc{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px;align-items:center;background:var(--tint);border-radius:12px;padding:18px}
+.calc label{display:block;font:600 15px "Source Sans 3",sans-serif;margin-top:10px}
+.calc label:first-child{margin-top:0}
+.calc output{float:right;font-variant-numeric:tabular-nums;color:var(--red)}
+.calc input[type=range]{width:100%;height:44px;accent-color:var(--red)}
+.xpres{text-align:center}
+.xpres .big{font:700 clamp(54px,9vw,80px)/1 "Cormorant Garamond",serif;color:var(--red)}
+.xpres small{display:block;font:14px "Source Sans 3",sans-serif;color:var(--soft)}
+.split{display:flex;height:16px;border-radius:4px;overflow:hidden;margin-top:12px}
+.split i{display:block;height:100%}
+.split .w{background:var(--red)}.split .d{background:color-mix(in srgb,var(--red) 40%,var(--bg))}.split .l{background:var(--rule)}
+@media(max-width:600px){.calc{grid-template-columns:minmax(0,1fr)}}
+/* radar */
+.radarfig{position:relative;min-height:360px}
+.radarfig svg{position:absolute;inset:0;width:100%;height:100%}
+.radarfig svg text{font:13px "Source Sans 3",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+/* M5 simulator */
+.sim{margin-top:26px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:18px;background:var(--tint);border-radius:12px;padding:18px}
+.sim label{display:block;font:600 15px "Source Sans 3",sans-serif;margin-top:12px}
+.sim label:first-child{margin-top:0}
+.sim input[type=text]{width:100%;font:16px "Source Sans 3",sans-serif;padding:10px 12px;min-height:44px;border:1px solid var(--rule);border-radius:8px;background:var(--card);color:var(--ink)}
+.sim input:focus-visible{outline:3px solid var(--deep);outline-offset:1px}
+.sim .sum{font:13px "Source Sans 3",sans-serif;color:var(--soft);margin-top:4px}
+.res3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.res3 div{background:var(--card);border-radius:10px;padding:10px;text-align:center;border:1px solid var(--rule)}
+.res3 div.a{background:var(--red);border-color:var(--red)}.res3 div.a *{color:var(--bg)}
+.res3 b{display:block;font:700 clamp(28px,4.4vw,38px)/1 "Cormorant Garamond",serif;color:var(--red)}
+.res3 small{font:13px "Source Sans 3",sans-serif;color:var(--soft)}
+.hist{display:flex;align-items:flex-end;gap:4px;height:140px;margin-top:14px;border-bottom:1px solid var(--soft)}
+.hist div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%}
+.hist i{display:block;width:100%;background:color-mix(in srgb,var(--red) 35%,var(--bg));border-radius:3px 3px 0 0}
+.hist i.pos{background:var(--red)}
+.hist span{font:600 12px "Source Sans 3",sans-serif;color:var(--soft);white-space:nowrap}
+.hlab{display:flex;gap:4px}.hlab span{flex:1;text-align:center;font:600 12px "Source Sans 3",sans-serif;color:var(--soft)}
+.xprow{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;margin-top:12px;font:600 15px "Source Sans 3",sans-serif}
+.xprow b{color:var(--red);font-variant-numeric:tabular-nums}
+@media(max-width:720px){.sim{grid-template-columns:minmax(0,1fr)}}
+.mini{display:flex;flex-wrap:wrap;gap:12px;align-items:end;background:var(--tint);border-radius:10px;padding:14px;margin-top:12px}
+.mini label{font:600 14px "Source Sans 3",sans-serif;display:grid;gap:4px}
+.mini input{width:7em;font:16px "Source Sans 3",sans-serif;padding:8px 10px;min-height:44px;border:1px solid var(--rule);border-radius:8px;background:var(--card);color:var(--ink)}
+.mini .out{font:700 30px "Cormorant Garamond",serif;color:var(--red)}
+/* M6 checklist */
+.chk{margin-top:26px;border:1px solid var(--rule);border-radius:12px;overflow:hidden;background:var(--card)}
+.chk-h{background:var(--red);color:var(--bg);padding:12px 18px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;align-items:baseline}
+.chk-h b{font:700 22px "Cormorant Garamond",serif}
+.chk-h span{font:600 14px "Source Sans 3",sans-serif}
+.q5{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 18px;border-top:1px solid var(--rule)}
+.q5 b{font:700 20px "Cormorant Garamond",serif;color:var(--ink)}
+.q5 small{display:block;font:14px "Source Sans 3",sans-serif;color:var(--soft)}
+.q5 button{font:600 14px "Source Sans 3",sans-serif;min-height:44px;min-width:92px;padding:0 14px;border-radius:999px;border:1px solid var(--rule);background:var(--tint);color:var(--soft);cursor:pointer}
+.q5 button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:var(--bg)}
+.q5 button:focus-visible{outline:3px solid var(--deep);outline-offset:2px}
+.verd{padding:14px 18px;border-top:2px solid var(--red);font:600 16px "Source Sans 3",sans-serif;background:var(--tint)}
+.verd b{color:var(--red)}
+/* truncated axis demo */
+.axd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:8px}
+.axd h5{margin:0 0 6px;font:700 14px "Source Sans 3",sans-serif;color:var(--soft)}
+@media(max-width:600px){.axd{grid-template-columns:minmax(0,1fr)}}
+/* M7 dumbbell */
+.db{margin-top:26px;display:grid;gap:2px}
+.dbr{display:grid;grid-template-columns:8.5em minmax(0,1fr) 6.5em;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--rule);font:15px "Source Sans 3",sans-serif}
+.dbr.hl{background:var(--tint);border-radius:6px;padding-inline:6px}
+.dbr.hl .nm{color:var(--red);font-weight:700}
+.dbt{position:relative;height:22px}
+.dbt .ln{position:absolute;top:10px;height:3px;background:var(--rule)}
+.dbt .ln.neg{background:color-mix(in srgb,var(--red) 55%,transparent)}
+.dbt .p,.dbt .x{position:absolute;top:4px;width:15px;height:15px;border-radius:50%;transform:translateX(-50%)}
+.dbt .p{background:var(--red)}
+.dbt .x{background:var(--bg);border:3px solid var(--ink)}
+.dbr .gp{text-align:right;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.dbr .gp.neg{color:var(--red)}
+.dbleg{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font:600 14px "Source Sans 3",sans-serif;color:var(--soft)}
+.dbleg i{display:inline-block;width:13px;height:13px;border-radius:50%;vertical-align:-2px;margin-right:6px}
+@media(max-width:520px){.dbr{grid-template-columns:6.5em minmax(0,1fr) 4.2em;font-size:14px}}
+.case{display:grid;grid-template-columns:8em minmax(0,1fr);gap:8px 16px;margin:0}
+.case dt{font:700 14px "Source Sans 3",sans-serif;color:var(--red);padding-top:3px}
+.case dd{margin:0;border-bottom:1px solid var(--rule);padding-bottom:10px}
+@media(max-width:560px){.case{grid-template-columns:minmax(0,1fr)}.case dt{padding-top:6px}}
+/* cards */
+.deckbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.deck{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 14px;margin-top:10px}
+.fc{flex:0 0 min(400px,86%);scroll-snap-align:center;perspective:1200px;border:0;background:none;padding:0;cursor:pointer;text-align:left;font:inherit;color:inherit}
+.fc .in{position:relative;min-height:240px;transition:transform .5s;transform-style:preserve-3d}
+.fc.flip .in{transform:rotateY(180deg)}
+.fc .f,.fc .b{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;padding:20px;display:flex;flex-direction:column;justify-content:space-between}
+.fc .f{background:var(--card);border:1px solid var(--rule);border-top:6px solid var(--red)}
+.fc .b{background:var(--red);color:var(--bg);transform:rotateY(180deg)}
+.fc .q{font:700 clamp(21px,2.8vw,26px)/1.15 "Cormorant Garamond",serif}
+.fc .a{font-size:16px;line-height:1.45}
+.fc .h{font:600 13px "Source Sans 3",sans-serif;opacity:.75}
+.fc:focus-visible{outline:3px solid var(--deep);outline-offset:4px;border-radius:14px}
+.cnt{font:600 15px "Source Sans 3",sans-serif;color:var(--soft)}
+footer{background:var(--tint)}
+footer p,footer li{font-size:15px;color:var(--soft)}
+footer ul{padding-left:18px;margin:8px 0 0}
+@media(prefers-reduced-motion:reduce){.fc .in,summary .chev{transition:none}}
+</style>
+</head>
+<body>
+<header class="top band"><div class="wrap">
+  <h1>Análise de futebol aplicada</h1>
+  <p>Material de bolso · Real Madrid Graduate School / Universidad Europea · <a href="index.html" style="color:#fff;font-weight:600">Laboratório interativo →</a></p>
+</div></header>
+
+<nav class="mods" aria-label="Módulos">
+  <a href="#m1" data-v="m1">1 · Decisão e prazo</a>
+  <a href="#m2" data-v="m2">2 · Fases e estilo</a>
+  <a href="#m3" data-v="m3">3 · Adversário e pós-jogo</a><a href="#m4" data-v="m4">4 · Métricas</a><a href="#m5" data-v="m5">5 · Rigor estatístico</a><a href="#m6" data-v="m6">6 · Vieses</a><a href="#m7" data-v="m7">7 · Casos</a>
+</nav>
+
+<!-- ================= MÓDULO 1 ================= -->
+<main class="view" id="m1">
+<section class="band"><div class="wrap">
+  <p class="kicker">Módulo 1</p>
+  <h2>Para que serve a análise</h2>
+  <p class="lead">Análise só tem valor se muda uma decisão, chega antes de ela ser tomada e fala a língua de quem decide.</p>
+  <div class="chain" role="img" aria-label="Cadeia: dado, informação, insight, decisão, ação, com filtros entre cada etapa">
+    <div class="st"><b>Dado</b><small>evento, tracking, vídeo</small></div>
+    <div class="gate"><i>→</i>tem contexto?</div>
+    <div class="st"><b>Informação</b><small>padrão por fase</small></div>
+    <div class="gate"><i>→</i>explica o porquê?</div>
+    <div class="st"><b>Insight</b><small>causa, não volume</small></div>
+    <div class="gate"><i>→</i>chega a tempo?<br>na língua do modelo?</div>
+    <div class="st"><b>Decisão</b><small>treino, escalação, contratação</small></div>
+    <div class="gate"><i>→</i>foi usado?</div>
+    <div class="st end"><b>Ação</b><small>no campo</small></div>
+  </div>
+  <div class="kw"><span>timing</span><span>linguagem comum</span><span>eficiência &gt; novidade</span><span>15–20 minutos</span><span>somar, não substituir</span><span>data-informed</span><span>lente, não lei</span><span>adoção</span></div>
+
+  <div class="tools"><button class="btn tog" type="button">Abrir tudo</button></div>
+
+  <details class="g"><summary><div><h3>Os seis princípios</h3><small>Timing, linguagem, eficiência, formato, papel e adoção</small></div><span class="chev">+</span></summary><div class="gb two">
+    <div>
+      <div class="pr"><h4>Timing</h4><p>Insight entregue depois que o plano do jogo fechou não serve para nada. A análise segue o calendário da comissão.</p><p class="src">Slide 247</p></div>
+      <div class="pr"><h4>Linguagem comum</h4><p>Usar os termos do modelo de jogo do clube: gatilhos de pressão, armadilhas, princípios.</p><p class="src">Slide 248</p></div>
+      <div class="pr"><h4>Eficiência antes de novidade</h4><p>Na maior parte do tempo a análise valida, contextualiza e entra na decisão. Métrica nova só quando responde a uma pergunta real.</p><p class="src">Slide 249</p></div>
+    </div>
+    <div>
+      <div class="pr"><h4>Digerível</h4><p>Relatório lido em 15 a 20 minutos, visual, sem excesso. Se o treinador não consome, não existe.</p><p class="src">Slide 259</p></div>
+      <div class="pr"><h4>Somar, não substituir</h4><p>Informado por dados, não guiado por eles: analista dentro da comissão, métricas do estilo do clube, dado como lente e não como lei.</p><p class="src">Slides 260, 357, 359, 365</p></div>
+      <div class="pr"><h4>Adoção decide</h4><p>A melhor ferramenta fracassa se não cabe no fluxo: celular, permissões por função, sem obrigar a comissão a mudar a rotina.</p><p class="src">Slides 288, 318</p></div>
+    </div>
+  </div></details>
+
+  <details class="g"><summary><div><h3>Quando cada entrega chega</h3><small>A semana típica com jogo no domingo</small></div><span class="chev">+</span></summary><div class="gb">
+    <p>O curso só diz "antes de o plano fechar". A distribuição pelos dias é um modelo meu para fixar a ideia. <span class="tag">[Inferência]</span></p>
+    <div class="week">
+      <div class="day match"><div class="d">Dom</div><div class="w">jogo</div><p>Anotações ao vivo, sem conclusão a quente.</p></div>
+      <div class="day key"><div class="d">Seg</div><div class="w">pós-jogo</div><p>Análise contextual: placar, adversário, amostra.</p></div>
+      <div class="day key"><div class="d">Ter</div><div class="w">adversário</div><p>Relatório de 15–20 min antes do planejamento tático.</p></div>
+      <div class="day"><div class="d">Qua</div><div class="w">tático</div><p>As fases viram exercícios.</p></div>
+      <div class="day"><div class="d">Qui</div><div class="w">bola parada</div><p>A parte mais treinável do jogo.</p></div>
+      <div class="day"><div class="d">Sex</div><div class="w">vídeo curto</div><p>Só o que muda comportamento.</p></div>
+      <div class="day"><div class="d">Sáb</div><div class="w">ativação</div><p>Nenhuma informação nova.</p></div>
+    </div>
+  </div></details>
+
+  <details class="g"><summary><div><h3>Quatro decisões, quatro prazos</h3><small>Qual decisão a análise vai alimentar?</small></div><span class="chev">+</span></summary><div class="gb">
+    <table class="stack">
+      <thead><tr><th>Decisão</th><th>Quem decide</th><th>Horizonte</th><th>Entregável</th><th>Slides</th></tr></thead>
+      <tbody>
+        <tr><td>Tática</td><td>Treinador</td><td>Dias</td><td>Relatório por fases, 15–20 min</td><td>247–259</td></tr>
+        <tr><td>Desenvolvimento</td><td>Coordenação e treinador da base</td><td>Semanas a meses</td><td>Evolução por princípio, com amostra suficiente</td><td>306–307</td></tr>
+        <tr><td>Recrutamento</td><td>Scouting e direção</td><td>Janela</td><td>Percentis contra pares, radar, vídeo, contexto</td><td>282–302</td></tr>
+        <tr><td>Estratégica</td><td>Direção</td><td>Temporada</td><td>xP e simulação de Monte Carlo</td><td>312–321</td></tr>
+      </tbody>
+    </table>
+    <p class="src">Organização minha a partir do curso. <span class="tag">[Inferência]</span></p>
+  </div></details>
+
+  <details class="g"><summary><div><h3>Contrapontos e sub-17/20</h3><small>Onde o princípio falha e como fica na base</small></div><span class="chev">+</span></summary><div class="gb two">
+    <div class="cp">
+      <p><b>Validar não é confirmar.</b> Se a análise "quase sempre valida", corre o risco de só procurar o que a comissão já pensa.</p>
+      <p><b>Só o distintivo engana.</b> Mostrar apenas o diferente pode esconder o básico que o rival faz bem.</p>
+      <p><b>Certo e inútil.</b> Uma conclusão correta que chega tarde não muda nada.</p>
+    </div>
+    <div>
+      <p style="margin-top:0">No sub-17/20 a decisão principal é de <b>desenvolvimento</b>: o atleta executa os princípios do modelo? O resultado do jogo vem depois. <span class="tag">[Inferência]</span></p>
+      <p>A amostra por atleta é pequena e de marcação manual. Por isso "qual decisão isto informa?" vem antes de "o que dá para medir?".</p>
+    </div>
+  </div></details>
+
+  <details class="g" open><summary><div><h3>Cartões</h3><small>10 perguntas para fixar o módulo</small></div><span class="chev">+</span></summary><div class="gb">
+    <div class="deckbar"><span class="cnt"></span><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn pv" type="button">Anterior</button><button class="btn nx" type="button">Próximo</button><button class="btn mx" type="button">Embaralhar</button></div></div>
+    <div class="deck" data-set="m1"></div>
+  </div></details>
+</div></section>
+</main>
+
+<!-- ================= MÓDULO 2 ================= -->
+<main class="view" id="m2">
+<section class="band"><div class="wrap">
+  <p class="kicker">Módulo 2</p>
+  <h2>Fases do jogo e estilo</h2>
+  <p class="lead">Estilo é um padrão que se repete, dá para medir e se mantém estável. Ele se lê fase por fase, nunca no jogo inteiro de uma vez.</p>
+
+  <div class="phases" role="img" aria-label="Ciclo das quatro fases: ataque organizado, transição defensiva, defesa organizada, transição ofensiva; abaixo, bola parada ofensiva e defensiva">
+    <div class="ph with"><b>Ataque organizado</b><small>construção, criação, finalização</small></div>
+    <div class="arw">→</div>
+    <div class="ph tr"><b>Transição defensiva</b><small>perdeu a bola: contrapressão ou recomposição</small></div>
+    <div class="arw">↑</div><div></div><div class="arw">↓</div>
+    <div class="ph tr"><b>Transição ofensiva</b><small>recuperou: contra-ataque, ataque rápido ou organizar</small></div>
+    <div class="arw">←</div>
+    <div class="ph"><b>Defesa organizada</b><small>bloco, zona de indução, tipo de marcação</small></div>
+    <div class="side"><span>com a bola</span><span>sem a bola</span></div>
+    <div class="sp"><b>Bola parada ofensiva e defensiva</b><span>cerca de 1/3 dos gols · a fase mais treinável</span></div>
+  </div>
+  <div class="kw"><span>6 fases</span><span>modelo &gt; estilo</span><span>contrapressão</span><span>bloco alto, médio, baixo</span><span>contra-ataque ≠ ataque rápido</span><span>PPDA</span><span>frequência relativa</span><span>viés de força</span></div>
+
+  <div class="tools"><button class="btn tog" type="button">Abrir tudo</button></div>
+
+  <details class="g"><summary><div><h3>A hierarquia dos termos</h3><small>Do mais amplo ao mais concreto</small></div><span class="chev">+</span></summary><div class="gb">
+    <div class="ladder">
+      <div class="rung"><b>Filosofia</b><span>Identidade do clube: o que nunca muda.</span></div>
+      <div class="rung"><b>Modelo de jogo</b><span>O conceito maior. Contém o estilo, as fases e os princípios. Usar como sinônimo de estilo é erro comum.</span></div>
+      <div class="rung"><b>Estilo de jogo</b><span>O padrão característico que se repete em contextos parecidos e é estável o bastante para medir (Hewitt, 2016).</span></div>
+      <div class="rung"><b>Fases</b><span>As seis do ciclo acima.</span></div>
+      <div class="rung"><b>Princípios</b><span>Comportamentos de cada fase, como "pressão na bola" ou "amplitude e profundidade".</span></div>
+      <div class="rung"><b>Situações de jogo</b><span>Momentos específicos, detalhados com opções.</span></div>
+      <div class="rung"><b>Estrutura</b><span>Posição de partida (o sistema). É onde o jogo começa, não o que ele é.</span></div>
+    </div>
+    <p class="src">Plakias et al. 2024 · manual Double Pass (Inter, 2019)</p>
+  </div></details>
+
+  <details class="g"><summary><div><h3>As escolhas de cada fase</h3><small>O estilo é um conjunto de decisões, uma por dimensão</small></div><span class="chev">+</span></summary><div class="gb">
+    <table class="stack">
+      <thead><tr><th>Fase</th><th>Dimensão</th><th>Opções</th></tr></thead>
+      <tbody>
+        <tr><td>Construção</td><td>Saída</td><td>Curta, apoiada, ou direta com bola longa</td></tr>
+        <tr><td>Criação</td><td>Rota</td><td>Por dentro ou por fora</td></tr>
+        <tr><td>Ataque</td><td>Ritmo e zona</td><td>Passe rápido ou lento; posse no próprio campo (manutenção) ou no terço final (ameaça sustentada); jogo posicional ou vertical</td></tr>
+        <tr><td>Finalização</td><td>Tipo</td><td>Muito ou pouco cruzamento; chute de longe ou finalização próxima; chegar com pouca posse ou precisar de muita</td></tr>
+        <tr><td>Transição ofensiva</td><td>Resposta</td><td>Contra-ataque (recupera longe do gol), ataque rápido (recupera perto, após pressão alta) ou organizar</td></tr>
+        <tr><td>Transição defensiva</td><td>Resposta</td><td>Contrapressão no lugar da perda ou recomposição rápida</td></tr>
+        <tr><td>Defesa organizada</td><td>Altura e forma</td><td>Bloco alto, médio ou baixo; induzir para fora ou para dentro; zona, individual ou misto; mais ou menos linha de impedimento</td></tr>
+        <tr><td>Físico</td><td>Intensidade</td><td>Alta ou baixa (sprints, corrida em alta velocidade)</td></tr>
+      </tbody>
+    </table>
+    <p class="src">Plakias et al. 2024, figuras 7 e 8</p>
+  </div></details>
+
+  <details class="g"><summary><div><h3>O que o curso diz de cada fase</h3><small>Slides 250–258</small></div><span class="chev">+</span></summary><div class="gb two">
+    <div>
+      <div class="pr"><h4>Com a bola</h4><p>Construção curta ou longa; progressão central ou pelos lados; padrões de finalização. O relatório por fases vira exercício de treino.</p><p class="src">Slides 250, 255</p></div>
+      <div class="pr"><h4>Sem a bola</h4><p>Bloco alto (exemplo: St. Gallen), bloco baixo (Winterthur quando está vencendo), contrapressão. A escolha muda com o placar.</p><p class="src">Slide 256</p></div>
+    </div>
+    <div>
+      <div class="pr"><h4>Transições</h4><p>Janela de cerca de 5 segundos depois da troca de posse. O curso afirma que 1/3 dos jogos é decidido em transição. <span class="tag">[Não verificado]</span></p><p class="src">Slide 257</p></div>
+      <div class="pr"><h4>Bola parada</h4><p>Cerca de 1/3 dos gols e totalmente treinável. Por isso os clubes de ponta contratam treinadores e analistas específicos.</p><p class="src">Slides 258, 315</p></div>
+    </div>
+  </div></details>
+
+  <details class="g"><summary><div><h3>Como medir estilo</h3><small>Métrica alinhada à intenção, sem o viés da força do time</small></div><span class="chev">+</span></summary><div class="gb">
+    <div class="two">
+      <div>
+        <div class="pr"><h4>Métrica da intenção</h4><p>Time de posse: passes certos em zonas centrais. Time de pressão: ações defensivas no terço ofensivo. Pressão: PPDA mais local e frequência das pressões. Posicional: largura, compactação, ocupação.</p><p class="src">Slides 324–325</p></div>
+        <div class="pr"><h4>Frequência relativa</h4><p>Time forte faz mais de tudo. Dividir pelo total de ações do próprio time mede preferência, não força.</p><p class="src">StatsBomb, Sharpe 2022</p></div>
+      </div>
+      <div>
+        <p style="margin-top:0"><b>Passes aéreos, Premier League 2021/22.</b> Volume quase igual, preferência bem diferente.</p>
+        <div class="bars">
+          <div class="bar"><span>Norwich</span><div class="t"><i style="width:96%"></i></div><span class="v">4.334</span></div>
+          <div class="bar"><span>Man City</span><div class="t"><i class="q" style="width:100%"></i></div><span class="v">4.494</span></div>
+        </div>
+        <p class="src" style="margin:10px 0 4px">Em % das ações com bola:</p>
+        <div class="bars">
+          <div class="bar"><span>Norwich</span><div class="t"><i style="width:100%"></i></div><span class="v">11,2%</span></div>
+          <div class="bar"><span>Man City</span><div class="t"><i class="q" style="width:68%"></i></div><span class="v">7,6%</span></div>
+        </div>
+        <p class="src">Sharpe 2022 <span class="tag">[Verificado — StatsBomb]</span></p>
+      </div>
+    </div>
+    <div class="pr" style="margin-top:22px"><h4>Volume igual, estilo diferente</h4><p>Leeds 2020/21 e Liverpool 2021/22 pressionavam em volume parecido (somas de 1,39 e 1,19 nos componentes de pressão), mas em zonas diferentes: o Leeds perto do próprio gol e no centro, o Liverpool no campo de ataque. Por isso o modelo os separa. Ele também separa com bola e sem bola: o Rayo Vallecano 2021/22 é quase igual ao Leeds sem bola (0,913) e diferente com bola (0,493).</p><p class="src">Sharpe 2022</p></div>
+    <div class="pr"><h4>Como validar sem gabarito</h4><p>Dividir os dados de cada time em duas metades e ver se o modelo reconhece uma na outra. Resultado: MRR de 0,918, o time certo em primeiro em cerca de 90% dos casos.</p><p class="src">Sharpe 2022, método do grupo de Leuven</p></div>
+  </div></details>
+
+  <details class="g"><summary><div><h3>Contrapontos e erros dos slides</h3><small>O que corrigir ao estudar</small></div><span class="chev">+</span></summary><div class="gb cp">
+    <p><b>Fases que não fecham.</b> O slide 250 fala em três componentes e o 251 em quatro fases. Use as seis do Plakias: quatro fases mais bola parada ofensiva e defensiva.</p>
+    <p><b>Erro no slide 323.</b> Coloca "inversões longas em diagonal" na organização defensiva; é um traço ofensivo. <span class="tag">[Inferência]</span></p>
+    <p><b>Estilo não é resultado.</b> Dois times iguais no estilo podem ter resultados opostos; força e acaso pesam.</p>
+    <p><b>Limites do Plakias.</b> É síntese de literatura, não teste empírico; só textos em inglês, e parte deles é do próprio grupo.</p>
+  </div></details>
+
+  <details class="g"><summary><div><h3>No Mandarins</h3><small>Ponto de partida para trocar o estilo do Double Pass</small></div><span class="chev">+</span></summary><div class="gb">
+    <p style="margin-top:0">O estilo do Double Pass é de <b>controle pela bola</b>: posse, jogo posicional, contrapressão, indução para fora, segurar a bola na recuperação. O Mandarins (imposição: território, disputa, transição) pede escolhas mais verticais nas mesmas dimensões da tabela acima. <span class="tag">[Inferência]</span></p>
+    <p>Fica para depois do curso: preencher a tabela de escolhas com a coluna Mandarins, fase por fase.</p>
+  </div></details>
+
+  <details class="g" open><summary><div><h3>Cartões</h3><small>10 perguntas para fixar o módulo</small></div><span class="chev">+</span></summary><div class="gb">
+    <div class="deckbar"><span class="cnt"></span><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn pv" type="button">Anterior</button><button class="btn nx" type="button">Próximo</button><button class="btn mx" type="button">Embaralhar</button></div></div>
+    <div class="deck" data-set="m2"></div>
+  </div></details>
+</div></section>
+</main>
+
+<!-- ================= MÓDULO 3 ================= -->
+<main class="view" id="m3">
+<section class="band"><div class="wrap">
+  <p class="kicker">Módulo 3</p>
+  <h2>Adversário e pós-jogo</h2>
+  <p class="lead">Antes do jogo, mostrar só o que distingue o rival e o porquê. Depois do jogo, tirar a emoção e a sorte do resultado antes de concluir qualquer coisa.</p>
+
+  <div class="sheet" role="img" aria-label="Exemplo de relatório de adversário de uma página">
+    <div class="sh-top"><b>Relatório do adversário</b><span>1 página · leitura de 15–20 min · exemplo ilustrativo</span></div>
+    <div class="sh-sum"><b>Em três linhas:</b> pressiona alto nos primeiros 20 minutos e cansa; sai sempre pela esquerda; sofre gol em bola longa nas costas do lateral direito.</div>
+    <div class="sh-grid">
+      <div class="sh-cell"><h5>Com a bola</h5><p>Construção curta, 70% pela esquerda. Cruza muito, pouco passe para trás.</p></div>
+      <div class="sh-cell"><h5>Sem a bola</h5><p>Bloco alto até cerca de 60 min, depois bloco médio. Induz para fora.</p></div>
+      <div class="sh-cell"><h5>Transições</h5><p>Contrapressão forte; recompõe devagar quando ela falha.</p></div>
+      <div class="sh-cell"><h5>Bola parada</h5><p>Escanteio fechado no primeiro pau; marcação mista.</p></div>
+    </div>
+    <div class="sh-foot">
+      <div><h5>O que é diferente</h5><p>Pressiona mais que 90% da liga. Lidera em faltas táticas logo após perder a bola.</p></div>
+      <div><h5>Para o treino</h5><p>Saída longa nas costas do lateral; jogo 6×6 de superar a primeira pressão.</p></div>
+    </div>
+  </div>
+  <p class="src" style="margin-top:8px">Os números do relatório são exemplo, para mostrar a forma.</p>
+  <div class="kw"><span>distintivo</span><span>causa, não volume</span><span>vira exercício</span><span>amostra pequena</span><span>viés da emoção</span><span>estrutura &gt; resultado</span><span>evento × tracking</span><span>ganho marginal</span></div>
+
+  <div class="tools"><button class="btn tog" type="button">Abrir tudo</button></div>
+
+  <details class="g"><summary><div><h3>O que procurar no adversário</h3><small>Padrões, fraquezas, causas e só o que é distintivo</small></div><span class="chev">+</span></summary><div class="gb two">
+    <div>
+      <div class="pr"><h4>Três perguntas</h4><p>Como ele cria chances? Onde ele sofre? E por quê? A causa vale mais que o volume.</p><p class="src">Slide 252</p></div>
+      <div class="pr"><h4>Só o distintivo</h4><p>Mostrar apenas o que foge da média da liga: "pressiona mais que 90% dos times", "lidera em faltas táticas". O resto é ruído para o treinador.</p><p class="src">Slide 253</p></div>
+    </div>
+    <div>
+      <div class="pr"><h4>Por fases</h4><p>Organizar o relatório pelas fases do Módulo 2. Cada fase deve virar um exercício de treino.</p><p class="src">Slides 250–251, 254</p></div>
+      <div class="pr"><h4>Depende do placar</h4><p>O mesmo time defende em bloco alto empatando e em bloco baixo vencendo. Registrar o estilo por estado do jogo.</p><p class="src">Slide 256</p></div>
+    </div>
+  </div></details>
+
+  <details class="g"><summary><div><h3>As regras do relatório</h3><small>Formato que o treinador consome</small></div><span class="chev">+</span></summary><div class="gb">
+    <table class="stack">
+      <thead><tr><th>Regra</th><th>Na prática</th><th>Slide</th></tr></thead>
+      <tbody>
+        <tr><td>Curto</td><td>15 a 20 minutos de leitura, com visual e sem sobrecarga</td><td>259</td></tr>
+        <tr><td>Mesmo molde</td><td>Sempre a mesma ordem: fases, ações de jogadores, dados físicos</td><td>268</td></tr>
+        <tr><td>Língua do modelo</td><td>Métricas traduzidas para os termos do modelo de jogo</td><td>266</td></tr>
+        <tr><td>Vira treino</td><td>Cada achado termina numa ação para a semana</td><td>250</td></tr>
+        <tr><td>Soma à comissão</td><td>Adapta às prioridades do treinador; só vale se for usado</td><td>260</td></tr>
+      </tbody>
+    </table>
+  </div></details>
+
+  <details class="g"><summary><div><h3>As cinco armadilhas do pós-jogo</h3><small>O que conferir antes de tirar conclusão</small></div><span class="chev">+</span></summary><div class="gb">
+    <table class="stack">
+      <thead><tr><th>Armadilha</th><th>Exemplo do curso</th><th>O que fazer</th></tr></thead>
+      <tbody>
+        <tr><td>Amostra pequena</td><td>Catar × Equador: 3 a 5 chutes na área decidem a leitura; eventos raros distorcem</td><td>Não concluir com um jogo; somar a uma série</td></tr>
+        <tr><td>Emoção</td><td>Derrota frustra; vitória esconde defeitos</td><td>Analisar vitória com o mesmo rigor da derrota</td></tr>
+        <tr><td>Resultado no lugar da estrutura</td><td>Contar cruzamentos diz pouco; o equilíbrio numérico na área diz mais</td><td>Medir o padrão, não o desfecho</td></tr>
+        <tr><td>Só dado de evento</td><td>O Equador se explica pela altura da linha e pela compactação, que só o tracking mostra</td><td>Usar posição dos jogadores quando houver</td></tr>
+        <tr><td>Mapa de calor estático</td><td>Mostra onde o jogador esteve, não como se moveu</td><td>Preferir movimento e sequência</td></tr>
+      </tbody>
+    </table>
+    <p class="src">Slides 261–268</p>
+  </div></details>
+
+  <details class="g"><summary><div><h3>Métricas que explicam o porquê</h3><small>Estrutura do jogo, não placar</small></div><span class="chev">+</span></summary><div class="gb two">
+    <div>
+      <div class="pr"><h4>Passes que quebram linhas</h4><p>Contam os passes que superam uma linha do adversário. O curso cita 17 de Ødegaard em um jogo. <span class="tag">[Não verificado]</span></p><p class="src">Slide 267</p></div>
+      <div class="pr"><h4>Equilíbrio na área</h4><p>Quantos atacantes contra quantos defensores no momento do cruzamento explica mais que o número de cruzamentos.</p><p class="src">Slide 265</p></div>
+    </div>
+    <div>
+      <div class="pr"><h4>Altura da linha e compactação</h4><p>Distância entre linhas e altura da defesa explicam por que um time sofre ou concede espaço.</p><p class="src">Slide 264</p></div>
+      <div class="pr"><h4>O poder real</h4><p>O dado confirma o que o olho viu, mas vale mais quando revela o que ninguém viu e desafia o senso comum.</p><p class="src">Slide 269</p></div>
+    </div>
+  </div></details>
+
+  <details class="g"><summary><div><h3>Ganhos marginais: o lateral</h3><small>Medir onde há retorno e investir tempo de treino</small></div><span class="chev">+</span></summary><div class="gb">
+    <div class="two">
+      <div>
+        <p style="margin-top:0"><b>Retenção de posse no lateral com o especialista Thomas Grønnemark</b>, segundo o curso:</p>
+        <div class="bars">
+          <div class="bar"><span>Antes</span><div class="t"><i class="q" style="width:45.4%"></i></div><span class="v">45,4%</span></div>
+          <div class="bar"><span>Depois</span><div class="t"><i style="width:68.4%"></i></div><span class="v">68,4%</span></div>
+        </div>
+        <p class="src">Slide 270 · o curso não cita fonte nem período <span class="tag">[Não verificado]</span></p>
+        <p>São de 40 a 60 laterais por jogo, ligados a 15 a 20 minutos de jogo. Metade da posse se perde quando o lateral é cobrado sob pressão.</p>
+        <p class="src">Slides 270, 274</p>
+      </div>
+      <div>
+        <div class="pr"><h4>Três tipos</h4><p><b>Longo</b>, como cruzamento; <b>rápido</b>, aproveitando que não há impedimento em lateral; <b>inteligente</b>, com 10 a 15 opções combinadas por zona.</p><p class="src">Slide 272</p></div>
+        <div class="pr"><h4>Um clube dinamarquês</h4><p>35 gols de lateral longo em quatro temporadas, segundo o curso. Provavelmente o FC Midtjylland. <span class="tag">[Inferência]</span></p><p class="src">Slide 271</p></div>
+      </div>
+    </div>
+    <div class="cyc" aria-label="Ciclo do ganho marginal"><span>ganho marginal</span><i>→</i><span>validação por dados</span><i>→</i><span>prática padrão</span></div>
+    <p class="src">Slide 273</p>
+  </div></details>
+
+  <details class="g"><summary><div><h3>Escanteios: o método</h3><small>Os dados fazem as perguntas, o vídeo responde</small></div><span class="chev">+</span></summary><div class="gb two">
+    <div>
+      <div class="pr"><h4>Do dado ao vídeo</h4><p>Usar os dados para levantar tendências e transformá-las em perguntas para o vídeo, que continua sendo a parte principal da análise de bola parada.</p></div>
+      <div class="pr"><h4>Volume e qualidade</h4><p>Separar quantos chutes saem dos escanteios do xG médio desses chutes. Acompanhar em janelas de 10 jogos, porque o padrão muda na temporada.</p></div>
+    </div>
+    <div>
+      <div class="pr"><h4>Não copiar</h4><p>Cada time vence de um jeito. O Strømsgodset (Noruega) sobrecarrega a pequena área e o goleiro nos escanteios fechados. O Sparta Praga ataca o centro e o segundo pau e evita o primeiro.</p><p class="src">Slides 316–317</p></div>
+      <p class="src">Jaymes Monte, StatsBomb 360, Hudl, 27 de julho de 2022</p>
+    </div>
+  </div></details>
+
+  <details class="g"><summary><div><h3>Contrapontos e sub-17/20</h3><small>Onde o método falha e como fica na base</small></div><span class="chev">+</span></summary><div class="gb two">
+    <div class="cp">
+      <p><b>Antes e depois não é causa.</b> O lateral de 45% para 68% e o escanteio do Toulouse comparam períodos; outras coisas mudaram ao mesmo tempo.</p>
+      <p><b>O básico também decide.</b> Mostrar só o distintivo pode esconder o que o rival faz de normal e muito bem.</p>
+      <p><b>Confirmar não é descobrir.</b> Se o dado só confirma o que o treinador já via, ele agregou pouco.</p>
+    </div>
+    <div>
+      <p style="margin-top:0">Na base, o relatório do <b>próprio time por princípio</b> pesa mais que o do adversário: a decisão é de desenvolvimento. <span class="tag">[Inferência]</span></p>
+      <p>Lateral e bola parada são ganhos baratos: dependem de treino, não de talento raro. Bons candidatos a padrão no sub-17/20. <span class="tag">[Inferência]</span></p>
+    </div>
+  </div></details>
+
+  <details class="g" open><summary><div><h3>Cartões</h3><small>10 perguntas para fixar o módulo</small></div><span class="chev">+</span></summary><div class="gb">
+    <div class="deckbar"><span class="cnt"></span><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn pv" type="button">Anterior</button><button class="btn nx" type="button">Próximo</button><button class="btn mx" type="button">Embaralhar</button></div></div>
+    <div class="deck" data-set="m3"></div>
+  </div></details>
+</div></section>
+</main>
+
+<!-- ================= MÓDULO 4 ================= -->
+<main class="view" id="m4">
+<section class="band"><div class="wrap">
+  <p class="kicker">Módulo 4</p>
+  <h2>As métricas e onde cada uma mora</h2>
+  <p class="lead">Cada métrica avançada mede um trecho da jogada. Saber em que trecho ela atua diz o que ela responde e o que ela não vê.</p>
+
+  <div class="pitch" role="img" aria-label="Campo dividido em quatro trechos da jogada, da construção ao chute, com a métrica de cada trecho">
+    <div class="zone"><span class="n">Construção</span><b>Packing</b><p>Quantos adversários o passe deixa para trás. Inclui passes que quebram linhas.</p></div>
+    <div class="zone"><span class="n">Progressão</span><b>xT</b><p>Quanto cada ação com bola aumenta a chance de gol, inclusive na construção.</p></div>
+    <div class="zone"><span class="n">Último passe</span><b>xA</b><p>O xG do chute que o passe gerou. Não depende de o finalizador acertar.</p></div>
+    <div class="zone"><span class="n">Chute</span><b>xG</b><p>Probabilidade de o chute virar gol, de 0 a 1.</p></div>
+  </div>
+  <div class="dir"><span>defesa</span><span>sentido do ataque →</span></div>
+  <div class="under">
+    <div><b>PPDA</b><p>Sem a bola: passes que o rival troca por ação defensiva sua. Quanto menor, mais pressão.</p></div>
+    <div class="hot"><b>xP</b><p>No jogo inteiro: quantos pontos o time mereceu pelas chances que criou e cedeu.</p></div>
+  </div>
+  <div class="kw"><span>xG</span><span>xA</span><span>xT</span><span>xP</span><span>packing</span><span>PPDA</span><span>percentil</span><span>grupo de pares</span><span>pseudoprecisão</span></div>
+
+  <div class="tools"><button class="btn tog" type="button">Abrir tudo</button></div>
+
+  <details class="g"><summary><div><h3>As métricas de chance</h3><small>xG, xA, xT e xP: o que medem e onde enganam</small></div><span class="chev">+</span></summary><div class="gb">
+    <table class="stack">
+      <thead><tr><th>Métrica</th><th>Mede</th><th>Responde</th><th>Cuidado</th></tr></thead>
+      <tbody>
+        <tr><td>xG</td><td>Qualidade do chute pelo local, ângulo, parte do corpo e pressão</td><td>O time criou chances de verdade?</td><td>Não vê a chance que não virou chute; muda de fornecedor para fornecedor</td></tr>
+        <tr><td>xA</td><td>O xG do chute que resultou do passe</td><td>Quem cria, independente de quem finaliza</td><td>Só conta passes que terminaram em chute</td></tr>
+        <tr><td>xT</td><td>Ganho de ameaça de cada ação com bola</td><td>Quem faz a bola avançar para zonas perigosas</td><td>Depende do modelo de zonas usado</td></tr>
+        <tr><td>xP</td><td>Pontos esperados: 3 × P(vitória) + 1 × P(empate)</td><td>O time mereceu a pontuação que tem?</td><td>Herda os limites do xG e ignora o placar do momento</td></tr>
+      </tbody>
+    </table>
+    <p class="src">Slides 291–293, 312, 341 · Akuzawa, Monte Carlo e xP</p>
+    <div class="pr" style="margin-top:20px"><h4>Divergência no curso</h4><p>O slide 291 diz que finalizadores de elite superam o xG em só 7–10%; o slide 308 fala em 15%. Guarde a ideia, não o número: superar o xG por muito tempo é raro.</p></div>
+  </div></details>
+
+  <details class="g" open><summary><div><h3>Calculadora de xP</h3><small>Mexa nas chances de vitória e empate</small></div><span class="chev">+</span></summary><div class="gb">
+    <div class="calc">
+      <div>
+        <label for="pw">Chance de vitória <output id="ow">50%</output></label>
+        <input type="range" id="pw" min="0" max="100" value="50">
+        <label for="pd">Chance de empate <output id="od">30%</output></label>
+        <input type="range" id="pd" min="0" max="100" value="30">
+        <p class="src" id="pl">Derrota: 20%</p>
+      </div>
+      <div class="xpres"><div class="big" id="xp">1,80</div><small>pontos esperados</small>
+        <div class="split" aria-hidden="true"><i class="w" id="sw"></i><i class="d" id="sd"></i><i class="l" id="sl"></i></div>
+        <small id="xpf" style="margin-top:8px">3 × 0,50 + 1 × 0,30 = 1,80</small>
+      </div>
+    </div>
+    <p class="src">O exemplo inicial é o do slide 312: 50% de vitória, 30% de empate e 20% de derrota dão 1,8 xP.</p>
+  </div></details>
+
+  <details class="g"><summary><div><h3>Progressão, pressão e duelos</h3><small>Packing, passes decisivos, PPDA, duelos aéreos, dribles</small></div><span class="chev">+</span></summary><div class="gb two">
+    <div>
+      <div class="pr"><h4>Packing e passes que quebram linhas</h4><p>Contam quantos adversários ou linhas a bola supera. Valem mais que o percentual de passes certos.</p><p class="src">Slide 294</p></div>
+      <div class="pr"><h4>Passe decisivo</h4><p>O passe que antecede o chute. Junto com o xA, mostra quem cria.</p><p class="src">Slide 294</p></div>
+    </div>
+    <div>
+      <div class="pr"><h4>PPDA</h4><p>Passes do adversário divididos pelas suas ações defensivas, numa zona definida do campo. Medir também onde as pressões acontecem.</p><p class="src">Slide 325 · a zona varia por fornecedor <span class="tag">[Inferência]</span></p></div>
+      <div class="pr"><h4>Duelos aéreos e dribles</h4><p>Percentual de duelos aéreos ganhos e dribles certos. A definição de "duelo" muda entre fornecedores, então só compare números da mesma fonte.</p><p class="src">Slide 295</p></div>
+    </div>
+  </div></details>
+
+  <details class="g"><summary><div><h3>Percentis e radar</h3><small>Comparar contra os pares certos, com o desenho certo</small></div><span class="chev">+</span></summary><div class="gb two">
+    <div>
+      <div class="radarfig" id="radar" role="img" aria-label="Radar de exemplo de um meio-campista com oito métricas em percentil"></div>
+      <p class="src">Meio-campista fictício, só para mostrar a forma. Percentil contra meias da mesma liga.</p>
+    </div>
+    <div>
+      <div class="pr"><h4>Grupo de pares</h4><p>Percentil só faz sentido contra jogadores da mesma posição e do mesmo nível de liga.</p><p class="src">Slide 302</p></div>
+      <div class="pr"><h4>Limites</h4><p>A escala do radar vai do 5º ao 95º percentil, sempre de 0 a 100, com os eixos na mesma ordem para todos os jogadores.</p><p class="src">Slides 302–303, 346</p></div>
+      <div class="pr"><h4>Armadilhas</h4><p>Métricas correlacionadas inflam uma habilidade. Percentis altos exageram a área do desenho. Quantidade de métricas: o curso diz 8–12 num slide e 6–9 em outro.</p><p class="src">Slides 301, 303, 346</p></div>
+    </div>
+  </div></details>
+
+  <details class="g"><summary><div><h3>Pontuação e ranking</h3><small>Pesos, comparações entre ligas e agrupamento</small></div><span class="chev">+</span></summary><div class="gb">
+    <div class="cyc" aria-label="Processo"><span>definir atributos</span><i>→</i><span>modelo ponderado</span><i>→</i><span>percentis</span><i>→</i><span>scouting tradicional</span></div>
+    <div class="two" style="margin-top:18px">
+      <div>
+        <div class="pr"><h4>Pesos por função</h4><p>A nota combina métricas com pesos por posição, função, zona do campo e prioridade do clube.</p><p class="src">Slide 297</p></div>
+        <div class="pr"><h4>Agrupamento</h4><p>Algoritmos de agrupamento acham jogadores parecidos: úteis para encontrar substitutos e planejar sucessão.</p><p class="src">Slide 300</p></div>
+      </div>
+      <div class="cp">
+        <p><b>Pesos são opinião.</b> Quem escolhe o peso escolhe o resultado.</p>
+        <p><b>Ligas não se comparam direto.</b> Os dados variam entre ligas e fornecedores.</p>
+        <p><b>Contexto do time.</b> Um jogador num time dominante acumula números que não levaria para outro.</p>
+        <p class="src">Slide 299</p>
+      </div>
+    </div>
+  </div></details>
+
+  <details class="g"><summary><div><h3>Métricas que enganam</h3><small>Pseudoprecisão, passe certo e nota única</small></div><span class="chev">+</span></summary><div class="gb">
+    <table class="stack">
+      <thead><tr><th>Armadilha</th><th>Exemplo</th><th>Leitura certa</th></tr></thead>
+      <tbody>
+        <tr><td>Pseudoprecisão</td><td>Um chute de 0,43 xG pode valer 0,36 ou 0,49 em outro fornecedor</td><td>xG é estimativa; olhe a soma de muitos chutes, não um número</td></tr>
+        <tr><td>Passe certo</td><td>Mertesacker tinha cerca de 95% de acerto, quase sempre sem pressão</td><td>Percentual alto não mede risco nem valor</td></tr>
+        <tr><td>Nota única</td><td>Sistemas que pesam gol e assistência inflam atacantes</td><td>Não compare notas entre posições ou sistemas</td></tr>
+      </tbody>
+    </table>
+    <p class="src">Slides 364, 366–368 · Just Arsenal, 1 de novembro de 2022</p>
+  </div></details>
+
+  <details class="g"><summary><div><h3>Onde conseguir os dados</h3><small>Fontes gratuitas em 2026</small></div><span class="chev">+</span></summary><div class="gb">
+    <table class="stack">
+      <thead><tr><th>Fonte</th><th>O que dá</th><th>Situação</th></tr></thead>
+      <tbody>
+        <tr><td>FBref</td><td>Estatísticas básicas</td><td>Perdeu xG e as avançadas em janeiro de 2026, quando a Opta encerrou o acordo</td></tr>
+        <tr><td>Understat</td><td>xG das cinco grandes ligas europeias</td><td>Não cobre o Brasil</td></tr>
+        <tr><td>Sofascore, FotMob</td><td>Notas, mapas de chute, xG por jogo</td><td>Consulta visual; no Scout Individual, nada de automação no Sofascore</td></tr>
+        <tr><td>API-Football (grátis)</td><td>Elenco e transferências</td><td>Estatísticas só de 2022 a 2024</td></tr>
+      </tbody>
+    </table>
+    <p class="src">TheStatsAPI e The Ix sobre o FBref · testes do projeto Scout Individual</p>
+  </div></details>
+
+  <details class="g"><summary><div><h3>No sub-17/20</h3><small>Métrica sem dado de evento</small></div><span class="chev">+</span></summary><div class="gb">
+    <p style="margin-top:0">Na base quase não há xG pronto. O caminho é marcação manual de poucas ações ligadas aos princípios do modelo, sempre por 90 minutos e com mínimo de minutos jogados. <span class="tag">[Inferência]</span></p>
+    <p>Percentil exige um grupo de pares grande; na base ele quase nunca existe. Compare o atleta com ele mesmo ao longo do tempo antes de compará-lo com outros.</p>
+  </div></details>
+
+  <details class="g" open><summary><div><h3>Cartões</h3><small>10 perguntas para fixar o módulo</small></div><span class="chev">+</span></summary><div class="gb">
+    <div class="deckbar"><span class="cnt"></span><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn pv" type="button">Anterior</button><button class="btn nx" type="button">Próximo</button><button class="btn mx" type="button">Embaralhar</button></div></div>
+    <div class="deck" data-set="m4"></div>
+  </div></details>
+</div></section>
+</main>
+
+<!-- ================= MÓDULO 5 ================= -->
+<main class="view" id="m5">
+<section class="band"><div class="wrap">
+  <p class="kicker">Módulo 5</p>
+  <h2>Rigor estatístico</h2>
+  <p class="lead">Um resultado é uma amostra de um processo. Antes de concluir, normalize, confira a amostra e simule o que poderia ter acontecido.</p>
+
+  <div class="sim">
+    <div>
+      <label for="sa">Chutes do time A (xG de cada um)</label>
+      <input type="text" id="sa" value="0.45, 0.20, 0.12, 0.08, 0.06, 0.05, 0.04">
+      <div class="sum" id="saS"></div>
+      <label for="sb">Chutes do time B</label>
+      <input type="text" id="sb" value="0.30, 0.10, 0.05, 0.05">
+      <div class="sum" id="sbS"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
+        <button class="btn" id="srun" type="button">Simular 10.000 jogos</button>
+        <button class="btn" id="sreset" type="button">Exemplo</button>
+      </div>
+      <p class="src">Cada chute vira uma moeda com a chance do seu xG. Método do Akuzawa; números de exemplo.</p>
+    </div>
+    <div>
+      <div class="res3"><div class="a"><b id="rw">–</b><small>vitória A</small></div><div><b id="rd">–</b><small>empate</small></div><div><b id="rl">–</b><small>vitória B</small></div></div>
+      <div class="hist" id="hist" aria-label="Distribuição do saldo de gols nos jogos simulados"></div>
+      <div class="hlab" id="hlab"></div>
+      <div class="xprow"><span>xP do time A: <b id="xa">–</b></span><span>xP do time B: <b id="xb">–</b></span></div>
+    </div>
+  </div>
+  <div class="kw"><span>por 90</span><span>ajuste por posse</span><span>estabilização</span><span>coeficiente de variação</span><span>regressão à média</span><span>Monte Carlo</span><span>erro-padrão</span><span>tamanho do efeito</span></div>
+
+  <div class="tools"><button class="btn tog" type="button">Abrir tudo</button></div>
+
+  <details class="g"><summary><div><h3>Normalizar antes de comparar</h3><small>Por 90, por posse, por contexto</small></div><span class="chev">+</span></summary><div class="gb">
+    <table class="stack">
+      <thead><tr><th>Ajuste</th><th>Para quê</th><th>Exemplo</th></tr></thead>
+      <tbody>
+        <tr><td>Por 90 minutos</td><td>Igualar tempo de jogo</td><td>Quase toda métrica de jogador vem por 90</td></tr>
+        <tr><td>Por posse</td><td>Tirar o efeito do estilo do time</td><td>Zagueiro de time com pouca posse naturalmente faz mais ações defensivas</td></tr>
+        <tr><td>Avançado</td><td>Reflexo da contribuição individual</td><td>Qualidade do adversário, função tática, zona do campo</td></tr>
+        <tr><td>Frequência relativa</td><td>Separar estilo de força</td><td>Ação dividida pelo total de ações do próprio time (Módulo 2)</td></tr>
+      </tbody>
+    </table>
+    <p class="src">Slide 304 · Sharpe 2022</p>
+    <div class="cp" style="margin-top:16px"><p><b>Por 90 sem mínimo de minutos infla quem joga pouco.</b> Um gol em 30 minutos vira 3 por 90. Defina um piso de minutos antes de comparar. <span class="tag">[Inferência]</span></p></div>
+  </div></details>
+
+  <details class="g"><summary><div><h3>Quanta amostra é preciso</h3><small>Eventos frequentes estabilizam rápido; raros, não</small></div><span class="chev">+</span></summary><div class="gb">
+    <div class="bars">
+      <div class="bar"><span>Passes</span><div class="t"><i style="width:20%"></i></div><span class="v">3–5 jogos</span></div>
+      <div class="bar"><span>Ações defensivas</span><div class="t"><i style="width:55%"></i></div><span class="v">mais</span></div>
+      <div class="bar"><span>Gols, vermelhos</span><div class="t"><i style="width:100%"></i></div><span class="v">20+ jogos</span></div>
+    </div>
+    <p class="src">Slide 306 · faixas do curso, sem fonte citada <span class="tag">[Não verificado]</span>; o comprimento da barra é ilustrativo</p>
+    <div class="two" style="margin-top:14px">
+      <div class="pr"><h4>Diversidade</h4><p>Ação defensiva depende muito do contexto. Variar adversários, competições e táticas na amostra deixa a leitura mais confiável.</p><p class="src">Slide 306</p></div>
+      <div class="pr"><h4>Esporte de poucos eventos</h4><p>Nem um artilheiro chuta o bastante numa temporada para ter padrão estável. Decisão tomada em tendência curta pode ser só variância.</p><p class="src">Slide 369</p></div>
+    </div>
+  </div></details>
+
+  <details class="g"><summary><div><h3>Consistência: o coeficiente de variação</h3><small>Mesma média, regularidades diferentes</small></div><span class="chev">+</span></summary><div class="gb">
+    <p style="margin-top:0">CV = desvio-padrão ÷ média. Dois jogadores com o mesmo xG médio podem ter regularidades muito diferentes. CV baixo indica produção confiável; alto, oscilação.</p>
+    <div class="mini">
+      <label for="cm">Média<input id="cm" type="number" step="0.01" value="0.5" inputmode="decimal"></label>
+      <label for="cs">Desvio-padrão<input id="cs" type="number" step="0.01" value="0.2" inputmode="decimal"></label>
+      <div><span class="src">CV</span><div class="out" id="cv">40%</div></div>
+    </div>
+    <p class="src">Exemplo do slide 307: 0,5 xG por 90 com desvio de 0,2 dá CV de 40%.</p>
+    <div class="cp" style="margin-top:12px"><p><b>"Volátil" comparado com quem?</b> Com média baixa o CV dispara mesmo com oscilação pequena. Compare o CV com o de jogadores da mesma função. <span class="tag">[Inferência]</span></p></div>
+  </div></details>
+
+  <details class="g"><summary><div><h3>Regressão à média</h3><small>O que está muito acima ou abaixo do esperado tende a voltar</small></div><span class="chev">+</span></summary><div class="gb">
+    <div class="two">
+      <div>
+        <p style="margin-top:0"><b>Exemplo do curso:</b> 10 gols com 5 de xG.</p>
+        <div class="bars">
+          <div class="bar"><span>Gols</span><div class="t"><i style="width:100%"></i></div><span class="v">10</span></div>
+          <div class="bar"><span>xG</span><div class="t"><i class="q" style="width:50%"></i></div><span class="v">5,0</span></div>
+        </div>
+        <p>Superar o xG pelo dobro tende a não durar. Finalizadores de elite raramente superam o xG por muito tempo (7–10% num slide, 15% em outro).</p>
+        <p class="src">Slides 291, 308</p>
+      </div>
+      <div>
+        <div class="pr"><h4>Oportunidade escondida</h4><p>Quem finaliza abaixo do xG mas tem bons números de base pode estar só sem sorte: é um jogador subvalorizado.</p></div>
+        <div class="pr"><h4>Capacidade real</h4><p>Comparar o real com o esperado mostra habilidade que se repete, não fase.</p><p class="src">Slide 308</p></div>
+      </div>
+    </div>
+  </div></details>
+
+  <details class="g"><summary><div><h3>A tabela mente: xP</h3><small>Pontos medem resultado, não qualidade</small></div><span class="chev">+</span></summary><div class="gb two">
+    <div>
+      <div class="pr"><h4>Sorte pesa</h4><p>Um desvio ou um lance polêmico decide um jogo. Em 38 rodadas parte da sorte se compensa, mas a tabela ainda esconde detalhes.</p><p class="src">Slide 311</p></div>
+      <div class="pr"><h4>O que o xP revela</h4><p>Se o time está acima ou abaixo do que seus números de base indicam, o que ajuda a prever os próximos resultados.</p><p class="src">Slide 312</p></div>
+    </div>
+    <div>
+      <div class="pr"><h4>Para trás e para frente</h4><p>O xP olha para trás: quanto o time mereceu. O Monte Carlo olha para frente: o que pode acontecer. Os dois partem da mesma base de xG.</p><p class="src">Slide 321</p></div>
+      <div class="pr"><h4>Vitórias que enganam</h4><p>Mesmo ganhando, preparar ajustes se o xG contra está subindo. O caso completo está no Módulo 7.</p><p class="src">Slide 313</p></div>
+    </div>
+  </div></details>
+
+  <details class="g"><summary><div><h3>Monte Carlo</h3><small>Simular milhares de vezes em vez de prever uma</small></div><span class="chev">+</span></summary><div class="gb">
+    <div class="cyc" aria-label="Quatro passos"><span>modelo com o caso-base</span><i>→</i><span>distribuição de cada incerteza</span><i>→</i><span>milhares de sorteios</span><i>→</i><span>análise da saída</span></div>
+    <p class="src">Raychaudhuri, Winter Simulation Conference, 2008</p>
+    <div class="two" style="margin-top:16px">
+      <div>
+        <div class="pr"><h4>Exemplo do curso</h4><p>Time com 65% de chance de vencer em casa cada jogo restante: em 10.000 simulações, vai à Champions em 5.800, ou seja, 58%. E a saída é uma distribuição: 20% de ser 1º, 30% de 2º, 25% de 3º.</p><p class="src">Slides 319–320</p></div>
+        <div class="pr"><h4>Para que serve</h4><p>Recrutamento, planejamento tático, decisões da direção, previsões na janela do meio do ano.</p><p class="src">Slides 314, 320</p></div>
+      </div>
+      <div>
+        <div class="pr"><h4>Por que não só melhor e pior caso</h4><p>As variáveis raramente estão todas no extremo ao mesmo tempo. A simulação mostra a faixa inteira e a probabilidade de cada ponto.</p></div>
+        <div class="pr"><h4>Por que 10.000</h4><p>O erro-padrão da média cai com a raiz do número de simulações (s ÷ √n). Mais sorteios, estimativa mais estável.</p></div>
+        <div class="pr"><h4>Limites do modelo de xP simulado</h4><p>Trata os chutes como independentes, ignora o placar do momento (quem sai na frente chuta menos) e estima o xG de cada chute pela média.</p><p class="src">Akuzawa</p></div>
+      </div>
+    </div>
+  </div></details>
+
+  <details class="g"><summary><div><h3>Significância e tamanho do efeito</h3><small>O valor-p depende da amostra</small></div><span class="chev">+</span></summary><div class="gb">
+    <table class="stack">
+      <thead><tr><th>Estudo</th><th>Amostra</th><th>Diferença</th><th>Conclusão publicada</th></tr></thead>
+      <tbody>
+        <tr><td>Basquete olímpico, Lituânia</td><td>15</td><td>80% nascidos no 1º semestre</td><td>"Sem efeito" (p = 0,68)</td></tr>
+        <tr><td>Esqui feminino, Suíça</td><td>186.468</td><td>Cerca de 0,3 ponto percentual</td><td>"Há efeito" (p &lt; 0,01)</td></tr>
+      </tbody>
+    </table>
+    <p class="src">Keune, The Sport Journal, 2023 · efeito da idade relativa</p>
+    <div class="two" style="margin-top:14px">
+      <div class="pr"><h4>Lições</h4><p>Olhe o tamanho do efeito, não só a significância. Resultado não significativo em amostra pequena não prova que o efeito não existe.</p></div>
+      <div class="pr"><h4>Para a base</h4><p>O autor conclui que o efeito da idade relativa está provavelmente superestimado no esporte recreativo e talvez subestimado em parte da elite. Vale testar nas escolinhas e no sub-17/20.</p></div>
+    </div>
+  </div></details>
+
+  <details class="g"><summary><div><h3>Médias enganam</h3><small>Distribuição antes de média</small></div><span class="chev">+</span></summary><div class="gb">
+    <p style="margin-top:0">Os 15 gols de um atacante podem ser regulares ou vir em rajadas. Os 55% de posse da temporada variam muito por adversário. Métrica genérica raramente vira ação.</p>
+    <p class="src">Slide 361</p>
+  </div></details>
+
+  <details class="g"><summary><div><h3>No sub-17/20</h3><small>Rigor com pouca amostra</small></div><span class="chev">+</span></summary><div class="gb">
+    <p style="margin-top:0">Temporadas curtas e muitos atletas rodando: quase toda conclusão individual na base está em amostra pequena. Prefira tendências de vários jogos, piso de minutos e comparação do atleta com ele mesmo. <span class="tag">[Inferência]</span></p>
+  </div></details>
+
+  <details class="g" open><summary><div><h3>Cartões</h3><small>10 perguntas para fixar o módulo</small></div><span class="chev">+</span></summary><div class="gb">
+    <div class="deckbar"><span class="cnt"></span><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn pv" type="button">Anterior</button><button class="btn nx" type="button">Próximo</button><button class="btn mx" type="button">Embaralhar</button></div></div>
+    <div class="deck" data-set="m5"></div>
+  </div></details>
+</div></section>
+</main>
+
+<!-- ================= MÓDULO 6 ================= -->
+<main class="view" id="m6">
+<section class="band"><div class="wrap">
+  <p class="kicker">Módulo 6</p>
+  <h2>Vieses e armadilhas</h2>
+  <p class="lead">Número dá aparência de verdade. Seja informado por dados, não guiado por eles, e desconfie primeiro da conclusão que você queria encontrar.</p>
+
+  <div class="chk" id="chk">
+    <div class="chk-h"><b>Antes de confiar num número</b><span id="chkc">0 de 5 conferidas</span></div>
+    <div class="q5"><div><b>Qual é a amostra?</b><small>Quantos jogos, minutos, eventos?</small></div><button type="button" aria-pressed="false">Conferi</button></div>
+    <div class="q5"><div><b>Qual é o contexto?</b><small>Placar, adversário, função tática, força do time</small></div><button type="button" aria-pressed="false">Conferi</button></div>
+    <div class="q5"><div><b>O efeito é grande ou só "significativo"?</b><small>Tamanho da diferença, não só o valor-p</small></div><button type="button" aria-pressed="false">Conferi</button></div>
+    <div class="q5"><div><b>O que contradiz isto?</b><small>Procure ativamente a evidência contrária</small></div><button type="button" aria-pressed="false">Conferi</button></div>
+    <div class="q5"><div><b>Quem escolheu esta métrica, e por quê?</b><small>Escolha a dedo, inclusive a sua</small></div><button type="button" aria-pressed="false">Conferi</button></div>
+    <div class="verd" id="verd"></div>
+  </div>
+  <div class="kw"><span>viés de autoridade</span><span>fluência</span><span>verdade ilusória</span><span>confirmação</span><span>primazia</span><span>escolha a dedo</span><span>correlação ≠ causa</span><span>eixo truncado</span><span>data-informed</span></div>
+
+  <div class="tools"><button class="btn tog" type="button">Abrir tudo</button></div>
+
+  <details class="g"><summary><div><h3>Por que acreditamos em números</h3><small>Quatro mecanismos que dão aparência de verdade</small></div><span class="chev">+</span></summary><div class="gb">
+    <table class="stack">
+      <thead><tr><th>Mecanismo</th><th>Como funciona</th><th>Exemplo</th></tr></thead>
+      <tbody>
+        <tr><td>Autoridade</td><td>O número vira autoridade objetiva</td><td>"94% de passes e 2,3 xA por 90" soa mais forte que "ele controla o jogo"</td></tr>
+        <tr><td>Fluência</td><td>O que é fácil de processar parece verdadeiro</td><td>"80% de vitórias quando ele começa" convence mais que uma explicação tática</td></tr>
+        <tr><td>Ilusão de objetividade</td><td>Toda métrica nasce de escolhas: o que medir, que peso dar, como mostrar</td><td>Comparar jogadores com métricas diferentes chega a conclusões opostas</td></tr>
+        <tr><td>Verdade ilusória</td><td>O que se repete passa a parecer certo</td><td>Posse e xG viraram discurso, mesmo com limites de contexto</td></tr>
+      </tbody>
+    </table>
+    <p class="src">Slides 351–354</p>
+  </div></details>
+
+  <details class="g"><summary><div><h3>Os oito vieses do analista</h3><small>Da perícia forense para o scouting</small></div><span class="chev">+</span></summary><div class="gb">
+    <table class="stack">
+      <thead><tr><th>Viés</th><th>O que é</th><th>No futebol</th></tr></thead>
+      <tbody>
+        <tr><td>Expectativa</td><td>Já esperar o resultado</td><td>Ir ver o jogador "que todo mundo diz que é craque"</td></tr>
+        <tr><td>Atenção seletiva</td><td>Ver só o que interessa</td><td>Lembrar dos dribles certos e esquecer o posicionamento ruim</td></tr>
+        <tr><td>Papel</td><td>Cada função enxerga uma coisa</td><td>O preparador vê corrida; o treinador vê decisão</td></tr>
+        <tr><td>Conformidade</td><td>Concordar com o grupo</td><td>Aprovar porque três colegas já aprovaram</td></tr>
+        <tr><td>Necessidade</td><td>Querer muito um resultado</td><td>Precisar fechar a contratação antes da janela</td></tr>
+        <tr><td>Positividade</td><td>Sem prova forte, tender ao "sim"</td><td>Dúvida sobre o atleta vira aprovação</td></tr>
+        <tr><td>Primazia</td><td>A primeira informação pesa mais</td><td>Ler a nota do Sofascore antes de ver o jogo</td></tr>
+        <tr><td>Excesso de confiança</td><td>Cresce com a experiência</td><td>"Nesse tipo de jogador eu nunca erro"</td></tr>
+      </tbody>
+    </table>
+    <p class="src">Byrd, "Confirmation bias, ethics, and mistakes in forensics" · exemplos de futebol são meus <span class="tag">[Inferência]</span></p>
+  </div></details>
+
+  <details class="g"><summary><div><h3>As defesas</h3><small>O que fazer na prática</small></div><span class="chev">+</span></summary><div class="gb two">
+    <div>
+      <div class="pr"><h4>Ver antes de ler</h4><p>Assistir ao jogador antes de ler relatório, nota ou valor de mercado. Tira o efeito de primazia e de expectativa.</p></div>
+      <div class="pr"><h4>Tentar refutar</h4><p>Procurar ativamente o que derruba a hipótese. O físico Millikan publicou 58 de 107 observações, só as que confirmavam a sua.</p></div>
+      <div class="pr"><h4>Protocolo fixo</h4><p>Mesma ordem e mesmos critérios em toda avaliação, para todo avaliador.</p></div>
+    </div>
+    <div>
+      <div class="pr"><h4>Verificação por terceiro</h4><p>Quem revisa não pode ser quem recomendou, nem ter visto a primeira análise.</p></div>
+      <div class="pr"><h4>Sem pressão de prazo</h4><p>Quanto maior a pressão, maior a chance de erro, inclusive para aceitar um "não".</p></div>
+      <div class="pr"><h4>Humildade</h4><p>Pedir uma segunda opinião é força, não fraqueza. Certificação e experiência não tornam ninguém infalível.</p></div>
+    </div>
+    <p class="src" style="grid-column:1/-1">Byrd · slides 357, 365</p>
+  </div></details>
+
+  <details class="g"><summary><div><h3>Armadilhas de interpretação</h3><small>Escolha a dedo, causa e contexto</small></div><span class="chev">+</span></summary><div class="gb two">
+    <div>
+      <div class="pr"><h4>Escolha a dedo</h4><p>92% de passes certos impressionam até se ver que foram passes seguros, sem pressão. Destacar o xG numa sequência de vitórias e ignorar a tendência maior engana. É o dado virando arma de persuasão.</p><p class="src">Slide 362</p></div>
+      <div class="pr"><h4>Correlação não é causa</h4><p>Time com mais posse vence mais, mas o motor pode ser talento ou tática. Otimizar a variável errada leva a decisões ruins.</p><p class="src">Slide 363</p></div>
+    </div>
+    <div>
+      <div class="pr"><h4>Os quatro contextos</h4><p><b>Placar:</b> quem protege vantagem parece passivo. <b>Adversário:</b> muda a leitura de tudo. <b>Dinâmica do jogo:</b> sem ela, até a métrica avançada engana. <b>Tática:</b> pressão, posse e ações defensivas fora do contexto tático enganam.</p><p class="src">Slide 370</p></div>
+    </div>
+  </div></details>
+
+  <details class="g"><summary><div><h3>Gráficos e números que enganam</h3><small>Checklist para os seus próprios relatórios</small></div><span class="chev">+</span></summary><div class="gb">
+    <p style="margin-top:0"><b>Eixo truncado.</b> Os mesmos dados, 77% contra 65%:</p>
+    <div class="axd">
+      <div><h5>Eixo começando em 58%</h5><div class="bars">
+        <div class="bar"><span>Antes</span><div class="t"><i style="width:95%"></i></div><span class="v">77%</span></div>
+        <div class="bar"><span>Depois</span><div class="t"><i class="q" style="width:35%"></i></div><span class="v">65%</span></div></div></div>
+      <div><h5>Eixo começando em zero</h5><div class="bars">
+        <div class="bar"><span>Antes</span><div class="t"><i style="width:77%"></i></div><span class="v">77%</span></div>
+        <div class="bar"><span>Depois</span><div class="t"><i class="q" style="width:65%"></i></div><span class="v">65%</span></div></div></div>
+    </div>
+    <table class="stack" style="margin-top:18px">
+      <thead><tr><th>Armadilha</th><th>Como engana</th></tr></thead>
+      <tbody>
+        <tr><td>Média enganosa</td><td>90 funcionários a 20 mil e um chefe a 200 mil dão média de 21.978: esconde a desigualdade</td></tr>
+        <tr><td>Acumulado</td><td>Gráfico acumulado sempre sobe e esconde queda no período</td></tr>
+        <tr><td>Amostra enviesada</td><td>A pesquisa de 1936 que previu a derrota de Roosevelt ouviu só quem tinha telefone e carro</td></tr>
+        <tr><td>Bases diferentes</td><td>Corte de 20% e aumento de 5% não se compensam como parece</td></tr>
+        <tr><td>Garimpar correlações</td><td>Em base grande, alguma correlação sempre aparece por acaso</td></tr>
+        <tr><td>Paradoxo de Simpson</td><td>Tendência que aparece em cada grupo se inverte quando os grupos se somam</td></tr>
+      </tbody>
+    </table>
+    <p class="src">wpDataTables, "Misleading statistics", 6 de janeiro de 2024</p>
+  </div></details>
+
+  <details class="g"><summary><div><h3>Dados dentro do clube</h3><small>Narrativa externa, conhecimento interno e atletas</small></div><span class="chev">+</span></summary><div class="gb two">
+    <div>
+      <div class="pr"><h4>Narrativa de fora</h4><p>Números repetidos pela mídia e pela torcida entram nas reuniões e corroem o conhecimento de quem vê o jogador todo dia.</p><p class="src">Slide 355</p></div>
+      <div class="pr"><h4>O que o dado não vê</h4><p>Liderança, adaptabilidade, encaixe no elenco. Decidir só pela validação estatística perde isso.</p><p class="src">Slide 356</p></div>
+      <div class="pr"><h4>Paradoxo da confiança</h4><p>Confiar demais numa métrica falha (a "joia escondida" com alertas do olheiro) ou duvidar demais de um bom trabalho que ainda não aparece nos números.</p><p class="src">Slide 357</p></div>
+    </div>
+    <div>
+      <div class="pr"><h4>Efeito nos atletas</h4><p>O atacante chuta sem necessidade para inflar o xG; o zagueiro evita o passe arriscado para proteger o percentual. Para uns o dado foca, para outros gera ansiedade.</p><p class="src">Slide 358</p></div>
+      <div class="pr"><h4>xG na mídia</h4><p>Ajuda a contar a história: vitória com xG baixo é eficiência; derrota com xG alto é desperdício ou goleiro inspirado. Mas enriquece a narrativa, não a substitui.</p><p class="src">Slides 341–345</p></div>
+    </div>
+  </div></details>
+
+  <details class="g"><summary><div><h3>No sub-17/20</h3><small>Atletas jovens e métricas</small></div><span class="chev">+</span></summary><div class="gb">
+    <p style="margin-top:0">Atleta jovem que sabe que é medido muda o comportamento para agradar à métrica. Os indicadores do modelo precisam medir a intenção do estilo, não números fáceis de inflar, e o retorno deve respeitar como cada um reage ao dado. <span class="tag">[Inferência]</span></p>
+    <p>Na avaliação de atletas, separar quem observa de quem revisa, e ver o jogo antes de ler a ficha.</p>
+  </div></details>
+
+  <details class="g" open><summary><div><h3>Cartões</h3><small>10 perguntas para fixar o módulo</small></div><span class="chev">+</span></summary><div class="gb">
+    <div class="deckbar"><span class="cnt"></span><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn pv" type="button">Anterior</button><button class="btn nx" type="button">Próximo</button><button class="btn mx" type="button">Embaralhar</button></div></div>
+    <div class="deck" data-set="m6"></div>
+  </div></details>
+</div></section>
+</main>
+
+<!-- ================= MÓDULO 7 ================= -->
+<main class="view" id="m7">
+<section class="band"><div class="wrap">
+  <p class="kicker">Módulo 7</p>
+  <h2>Casos aplicados</h2>
+  <p class="lead">Brasileirão 2026, 37 rodadas: o Inter tem o 4º melhor xP e está em 17º. Nenhum time ficou tão abaixo do que jogou.</p>
+
+  <div class="db" id="db" role="img" aria-label="Pontos reais e pontos esperados de oito times do Brasileirão 2026"></div>
+  <div class="dbleg"><span><i style="background:var(--red)"></i>pontos reais</span><span><i style="border:3px solid var(--ink);background:var(--bg)"></i>pontos esperados (xPts)</span><span>à direita: diferença</span></div>
+  <p class="src">@DataFutebol, tabela "Brasileirão em dados", 37 rodadas <span class="tag">[Verificado — imagem]</span> · oito dos 20 times · modelo de xG e de xPts da fonte não informado</p>
+  <div class="kw"><span>processo × resultado</span><span>xP avisa antes</span><span>antes e depois ≠ causa</span><span>dado faz a pergunta</span><span>volume ≠ estilo</span><span>domínio ≠ chance</span></div>
+
+  <div class="tools"><button class="btn tog" type="button">Abrir tudo</button></div>
+
+  <details class="g"><summary><div><h3>Inter 2026: jogou de G4, pontuou de rebaixado</h3><small>Módulos 4 e 5 · xP e regressão</small></div><span class="chev">+</span></summary><div class="gb">
+    <dl class="case">
+      <dt>Números</dt><dd>41 pontos contra 56,3 esperados (−15,3, a pior diferença da liga). Gols feitos: 42 contra 51,0 de xG (−18%). Gols sofridos: 49 contra 41,6 de xG contra (+18%). Saldo real −7; saldo de xG +9,3. Posse de 46,8%.</dd>
+      <dt>Contraste</dt><dd>O Grêmio também fez 41 pontos, mas com saldo de xG de −17,3. O Grêmio está onde mereceu; o Inter, não.</dd>
+      <dt>Leitura</dt><dd>O processo foi de time de cima; a execução nas duas áreas foi de rebaixado. A pergunta certa é por que a conversão falhou, não se o time é ruim.</dd>
+      <dt>Contraponto</dt><dd>37 jogos já é amostra grande. Antes de culpar a sorte, testar seis hipóteses: placar do jogo (correr atrás infla o xG), goleiro (xG dos chutes no gol × gols sofridos), finalizadores, distribuição do xG jogo a jogo, bola parada e erros, e períodos (troca de técnico ou de peças).</dd>
+      <dt>Decisão</dt><dd>Evita dois erros para 2027: desmontar tudo pela tabela, ou chamar tudo de azar e não investigar.</dd>
+    </dl>
+  </div></details>
+
+  <details class="g"><summary><div><h3>Manchester City 2024/25: o xP avisou antes</h3><small>Slide 313 · métricas de base contra resultado</small></div><span class="chev">+</span></summary><div class="gb">
+    <dl class="case">
+      <dt>Situação</dt><dd>Depois de sete rodadas o time somava 4,14 pontos acima do seu xP, segundo o curso, e ainda vencia.</dd>
+      <dt>Números</dt><dd>Perdeu no xG para Chelsea, Newcastle e Fulham nas sete primeiras rodadas. Pela primeira vez sob Guardiola, sofria mais de 1,0 de xG por jogo.</dd>
+      <dt>Depois</dt><dd>Uma vitória em 13 jogos, de 30 de outubro a 26 de dezembro de 2024, e o título perdido.</dd>
+      <dt>Lição</dt><dd>O xG contra subindo durante as vitórias era o sinal. Analista prepara ajustes mesmo na sequência boa, para não cair na complacência.</dd>
+      <dt>Contraponto</dt><dd>Houve causas fora do modelo, como a lesão do Rodri. O xP mostrou o problema, não explicou a causa.</dd>
+    </dl>
+    <p class="src">Slide 313 · Alex Keble, premierleague.com, outubro de 2024 e 21 de janeiro de 2025</p>
+  </div></details>
+
+  <details class="g"><summary><div><h3>Toulouse: escanteio de 0,01 para 0,03 de xG</h3><small>Módulo 3 · bola parada e método</small></div><span class="chev">+</span></summary><div class="gb">
+    <dl class="case">
+      <dt>Situação</dt><dd>Ligue 2, temporada 2021/22, a do acesso. O melhor time da liga em bola parada.</dd>
+      <dt>Números</dt><dd>11,4 de xG em escanteios, contra 7,0 do Dijon e média da liga de 5,5. Dos 10 primeiros aos 10 últimos jogos, os escanteios que viravam chute foram de 14% (5 de 36) para 30% (20 de 67), e o xG por escanteio triplicou, de 0,01 para 0,03.</dd>
+      <dt>Como</dt><dd>Fechados da esquerda, abertos da direita, mais atacantes no centro da área e menos na pequena área. O zagueiro Rasmus Nicolaisen ganhou 20 de 30 duelos aéreos na área.</dd>
+      <dt>Contraponto</dt><dd>Primeiros contra últimos 10 jogos é antes e depois. Mostra que mudou, não prova que a mudança causou a melhora.</dd>
+      <dt>Lição</dt><dd>Use os dados para levantar a tendência e o vídeo para confirmar. Acompanhe em janelas, porque a estratégia muda dentro da temporada.</dd>
+    </dl>
+    <p class="src">Slide 316 · Jaymes Monte, StatsBomb 360, Hudl, 27 de julho de 2022</p>
+  </div></details>
+
+  <details class="g"><summary><div><h3>Leeds × Liverpool: o mesmo volume, outro estilo</h3><small>Módulo 2 · medir estilo</small></div><span class="chev">+</span></summary><div class="gb">
+    <dl class="case">
+      <dt>Situação</dt><dd>Leeds 2020/21, do Bielsa, conhecido pela pressão. O Liverpool 2021/22 parecia parecido.</dd>
+      <dt>Números</dt><dd>Somas nos componentes de pressão: Leeds 1,39 (a maior das cinco grandes ligas) e Liverpool 1,19. Semelhança geral sem bola: só 0,599.</dd>
+      <dt>Por quê</dt><dd>O Leeds pressionava muito perto do próprio gol e no centro; o Liverpool, no campo de ataque. Os mais parecidos com o Leeds sem bola eram times da La Liga, como o Rayo Vallecano (0,913), que com bola era bem diferente (0,493).</dd>
+      <dt>Lição</dt><dd>Volume igual não é estilo igual. E com bola e sem bola se medem separados.</dd>
+    </dl>
+    <p class="src">Conor Sharpe, StatsBomb, 5 de setembro de 2022</p>
+  </div></details>
+
+  <details class="g"><summary><div><h3>Barcelona 1 × 2 Celtic, 2012: domínio não é chance</h3><small>Módulos 4 e 5 · posse, xG e acaso</small></div><span class="chev">+</span></summary><div class="gb">
+    <dl class="case">
+      <dt>Números</dt><dd>Champions League 2012: 23 chutes contra 5, 89% de posse, quase seis vezes mais passes. Placar: 1 a 2.</dd>
+      <dt>Leitura</dt><dd>Quem viu só o placar acha que o Celtic foi melhor. Quem viu só a posse acha que o Barcelona foi muito melhor. O xG de cada chute e a simulação do jogo dizem quanto de cada um foi qualidade e quanto foi acaso.</dd>
+      <dt>Lição</dt><dd>Posse e volume de chutes não medem qualidade de chance. É o ponto de partida do xP e do Monte Carlo.</dd>
+    </dl>
+    <p class="src">Matthew Akuzawa, Universidade de Chicago, 2021</p>
+  </div></details>
+
+  <details class="g"><summary><div><h3>O gol do Leverkusen: classificar um lance</h3><small>Módulos 2 e 4 · vocabulário em ação</small></div><span class="chev">+</span></summary><div class="gb">
+    <dl class="case">
+      <dt>Lance</dt><dd>Troca de passes no último terço, bola no ponta, cruzamento, e o centroavante chega antes do zagueiro e marca.</dd>
+      <dt>Fase</dt><dd>Ataque organizado, se a bola já estava instalada; transição ofensiva, se nasceu de uma recuperação. É o primeiro corte.</dd>
+      <dt>Subfases</dt><dd>A troca de passes é a criação; o cruzamento e o gol, a finalização. A rota é por fora: atrair pelo meio e liberar o ponta.</dd>
+      <dt>Números</dt><dd>O cruzamento é passe decisivo e gera xA igual ao xG do chute. Cabeceio ou chute de primeira perto do gol tende a xG médio ou alto.</dd>
+      <dt>Pergunta</dt><dd>Se repete? Muita criação por fora e muito gol de cruzamento é estilo; uma vez é só um lance.</dd>
+    </dl>
+  </div></details>
+
+  <details class="g"><summary><div><h3>O método para qualquer caso</h3><small>Os seis módulos em seis perguntas</small></div><span class="chev">+</span></summary><div class="gb">
+    <table class="stack">
+      <thead><tr><th>Passo</th><th>Pergunta</th><th>Módulo</th></tr></thead>
+      <tbody>
+        <tr><td>Decisão</td><td>Que decisão isto informa, e até quando?</td><td>1</td></tr>
+        <tr><td>Fase</td><td>Em que fase do jogo está o problema ou o padrão?</td><td>2</td></tr>
+        <tr><td>Causa</td><td>Qual é o padrão, e por que ele acontece?</td><td>3</td></tr>
+        <tr><td>Métrica</td><td>Que número mede esse trecho da jogada?</td><td>4</td></tr>
+        <tr><td>Rigor</td><td>A amostra basta? Está normalizado? Pode ser acaso?</td><td>5</td></tr>
+        <tr><td>Viés</td><td>O que contradiz a minha leitura?</td><td>6</td></tr>
+      </tbody>
+    </table>
+  </div></details>
+
+  <details class="g" open><summary><div><h3>Cartões</h3><small>10 perguntas para fixar o módulo</small></div><span class="chev">+</span></summary><div class="gb">
+    <div class="deckbar"><span class="cnt"></span><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn pv" type="button">Anterior</button><button class="btn nx" type="button">Próximo</button><button class="btn mx" type="button">Embaralhar</button></div></div>
+    <div class="deck" data-set="m7"></div>
+  </div></details>
+</div></section>
+</main>
+
+<footer class="band"><div class="wrap two">
+  <div><h3>Fontes</h3>
+    <ul>
+      <li>Slides 247–325 do curso.</li>
+      <li>Plakias et al., "A grounded theory for professional soccer teams' playing styles", International Journal of Sports Science &amp; Coaching, 2024.</li>
+      <li>Conor Sharpe, "Modelling team playing style", StatsBomb, 5 de setembro de 2022.</li>
+      <li>Jaymes Monte, "StatsBomb 360: analysing the best corner teams in Europe", Hudl, 27 de julho de 2022.</li>
+      <li>Matthew Akuzawa, "Monte Carlo simulations and applications in sports", Universidade de Chicago, 2021.</li>
+      <li>Jon Fox, Just Arsenal, 1 de novembro de 2022; TheStatsAPI e The Ix sobre o fim das estatísticas avançadas no FBref, 2026.</li>
+      <li>Samik Raychaudhuri, "Introduction to Monte Carlo simulation", Winter Simulation Conference, 2008.</li>
+      <li>Ib K. Keune, "Impact of statistical significance and sample size on conclusions in sports science research", The Sport Journal, 2023.</li>
+      <li>Jon S. Byrd, "Confirmation bias, ethics, and mistakes in forensics", Colorado Bureau of Investigation.</li>
+      <li>Jovana Smoljanovic Tucakov, "Misleading statistics can be dangerous", wpDataTables, 6 de janeiro de 2024.</li>
+      <li>@DataFutebol, "Brasileirão em dados", classificação com xG e xPts, 2026.</li>
+      <li>Alex Keble, análises do Manchester City, premierleague.com, 2024–2025.</li>
+      <li>Manual Double Pass do Inter, 2019 (documento do projeto).</li>
+    </ul>
+  </div>
+  <div><h3>Limitações</h3>
+    <ul>
+      <li>Semana típica, tabela de decisões e leitura do Mandarins são organização minha, não do curso.</li>
+      <li>Faltaram alguns slides (275–281, 290, 296, 298, 305, 309–310, 350); o conteúdo deles não está aqui.</li>
+      <li>Números citados pelo curso sem fonte estão marcados como não verificados.</li>
+    </ul>
+  </div>
+</div></footer>
+
+<script>
+{
+const SETS={
+m1:[
+["Qual é a tese central do módulo?","A análise só vale se muda uma decisão, chega antes dela e fala a língua de quem decide."],
+["Insight entregue depois que o plano do jogo fechou?","Não serve para nada. A análise segue o calendário da comissão (slide 247)."],
+["Qual é o tempo de leitura de um relatório?","15 a 20 minutos, visual e sem excesso (slide 259)."],
+["Data-driven ou data-informed?","Data-informed: os dados complementam a experiência, não a substituem. Lente, não lei (slide 359)."],
+["Na maior parte do tempo, o que a análise faz?","Valida, contextualiza e entra na decisão. Eficiência antes de novidade (slide 249)."],
+["Risco de uma análise que 'quase sempre valida'?","Viés de confirmação: procurar só o que a comissão já pensa."],
+["Por que uma boa ferramenta de scouting fracassa?","Porque não cabe no fluxo de quem usa. Adoção decide (slides 288, 318)."],
+["Quais são as quatro decisões e seus horizontes?","Tática (dias), desenvolvimento (semanas a meses), recrutamento (janela), estratégica (temporada)."],
+["O que é 'linguagem comum'?","Usar os termos do modelo de jogo do clube, como gatilhos e armadilhas de pressão (slide 248)."],
+["No sub-17/20, qual decisão a análise serve primeiro?","Desenvolvimento: o atleta executa os princípios do modelo? Não o resultado do jogo."]
+],
+m2:[
+["Quais são as seis fases do jogo?","Ataque organizado, defesa organizada, transição ofensiva, transição defensiva, bola parada ofensiva e bola parada defensiva."],
+["Modelo de jogo e estilo são sinônimos?","Não. O modelo é o conceito maior e contém o estilo, as fases e os princípios."],
+["Qual é a definição de estilo de Hewitt (2016)?","Padrão característico que se repete em contextos parecidos e é estável o bastante para ser medido."],
+["Contra-ataque e ataque rápido: qual a diferença?","O lugar da recuperação. Contra-ataque: longe do gol rival, após bloco recuado. Ataque rápido: perto, após pressão alta."],
+["Contrapressão ou recomposição?","As duas respostas da transição defensiva: recuperar no lugar da perda ou voltar rápido e organizar."],
+["Por que usar frequência relativa?","Time forte faz mais de tudo. Dividir pelo total de ações do time mede preferência, não força."],
+["Norwich e Man City deram quantos passes aéreos em 2021/22?","Quase o mesmo volume (4.334 e 4.494), mas eram 11,2% das ações do Norwich e 7,6% do City."],
+["Leeds e Liverpool pressionavam igual?","Em volume parecido, mas em zonas diferentes. Volume igual não quer dizer estilo igual."],
+["Como validar um modelo de estilo sem gabarito?","Dividir os dados de cada time em duas metades e ver se o modelo reconhece uma na outra (MRR 0,918)."],
+["Que métrica um time de pressão deve acompanhar?","Ações defensivas no terço ofensivo, PPDA e local e frequência das pressões (slides 324–325)."]
+],
+m3:[
+["Quais são as três perguntas sobre o adversário?","Como ele cria chances, onde ele sofre e por quê (slide 252)."],
+["Que métricas entram no relatório do adversário?","Só as distintivas: o que foge da média da liga, como pressionar mais que 90% dos times (slide 253)."],
+["Qual é o molde fixo do relatório?","Fases, ações de jogadores e dados físicos, sempre na mesma ordem (slide 268)."],
+["Por que um jogo só engana no pós-jogo?","Amostra pequena: 3 a 5 chutes na área ou um evento raro decidem a leitura (slide 262)."],
+["Como a emoção atrapalha o pós-jogo?","A derrota frustra e a vitória esconde defeitos. Analise vitória com o mesmo rigor (slide 263)."],
+["Contar cruzamentos ou medir o quê?","O equilíbrio numérico na área no momento do cruzamento: estrutura, não volume (slide 265)."],
+["O que o tracking mostra que o dado de evento não mostra?","Altura da linha, compactação e posição de todos, que explicam o porquê (slide 264)."],
+["Quais são os três tipos de lateral?","Longo, rápido (sem impedimento) e inteligente, com 10 a 15 opções por zona (slide 272)."],
+["Qual é o ciclo do ganho marginal?","Ganho marginal, validação por dados e, se funcionar, prática padrão (slide 273)."],
+["Na bola parada, qual é o papel do dado e do vídeo?","O dado levanta tendências e vira perguntas; o vídeo responde e continua sendo a parte principal."]
+],
+m4:[
+["O que o xG mede?","A probabilidade de um chute virar gol, de 0 a 1, pelo local, ângulo, parte do corpo e pressão."],
+["Como se calcula o xA?","Pelo xG do chute que o passe gerou. Não depende de o finalizador acertar."],
+["Que vantagem o xT tem sobre o xG?","Valoriza todas as ações com bola, inclusive na construção, e não só o chute."],
+["Qual é a fórmula do xP?","3 × P(vitória) + 1 × P(empate). Com 50%, 30% e 20%, dá 1,8."],
+["PPDA baixo significa o quê?","Mais pressão: o rival troca poucos passes para cada ação defensiva sua."],
+["Packing mede o quê?","Quantos adversários ou linhas a bola supera com o passe ou a condução."],
+["Contra quem calcular o percentil?","Contra jogadores da mesma posição e do mesmo nível de liga."],
+["Quais são os limites do radar?","Do 5º ao 95º percentil, escala de 0 a 100, eixos sempre na mesma ordem."],
+["O que é pseudoprecisão no xG?","Um chute de 0,43 pode valer 0,36 ou 0,49 em outro fornecedor. xG é estimativa."],
+["O que o FBref perdeu em janeiro de 2026?","As estatísticas avançadas, como xG, quando a Opta encerrou o acordo."]
+],
+m5:[
+["Por que ajustar ações defensivas pela posse?","Zagueiro de time com pouca posse naturalmente faz mais ações defensivas (slide 304)."],
+["Qual é o risco do 'por 90' sem piso de minutos?","Infla quem joga pouco: um gol em 30 minutos vira 3 por 90."],
+["Quantos jogos para passes? E para gols?","Passes: 3 a 5 jogos. Gols e vermelhos: 20 ou mais (slide 306)."],
+["Como se calcula o coeficiente de variação?","Desvio-padrão ÷ média. 0,2 ÷ 0,5 = 40% (slide 307)."],
+["10 gols com 5 de xG: o que esperar?","Regressão à média: superar o xG pelo dobro tende a não durar (slide 308)."],
+["Quem finaliza abaixo do xG com bons números de base é o quê?","Possível oportunidade subvalorizada: pode estar só sem sorte."],
+["xP olha para onde? E o Monte Carlo?","xP para trás (o que o time mereceu); Monte Carlo para frente (o que pode acontecer)."],
+["Quais são os quatro passos do Monte Carlo?","Modelo com caso-base, distribuição de cada incerteza, milhares de sorteios, análise da saída."],
+["Por que rodar 10.000 simulações?","O erro-padrão cai com √n: mais sorteios, estimativa mais estável."],
+["p = 0,68 com 15 atletas prova que não há efeito?","Não. Amostra pequena não prova ausência; olhe o tamanho do efeito (Keune)."]
+],
+m6:[
+["O que é viés de autoridade com números?","O número ganha status de verdade objetiva: '94% de passes' soa mais forte que uma observação (slide 351)."],
+["O que é o efeito de verdade ilusória?","O que se repete muito passa a parecer verdadeiro, como posse e xG no discurso (slide 354)."],
+["Qual defesa contra o efeito de primazia no scouting?","Ver o jogador antes de ler relatório, nota ou valor de mercado."],
+["O que Millikan fez com suas observações?","Publicou 58 de 107, só as que confirmavam sua hipótese: viés de confirmação."],
+["Quem deve revisar uma recomendação?","Um terceiro que não recomendou e não viu a primeira análise."],
+["92% de passes certos: o que perguntar?","Sob que pressão e com que risco? Pode ser só passe seguro (slide 362)."],
+["Mais posse, mais vitórias: posse causa vitória?","Não necessariamente. Talento ou tática podem ser o motor (slide 363)."],
+["Quais são os quatro contextos do slide 370?","Placar, adversário, dinâmica do jogo e tática."],
+["O que é um eixo truncado?","Eixo que não começa em zero e exagera diferenças: 77% contra 65% parece um colapso."],
+["Como a métrica altera o comportamento do atleta?","Atacante chuta para inflar o xG; zagueiro evita passe arriscado para proteger o percentual (slide 358)."]
+],
+m7:[
+["Inter 2026: pontos e pontos esperados?","41 pontos contra 56,3 de xPts: −15,3, a pior diferença da liga, com o 4º melhor xP."],
+["Por que o Grêmio é o contraste do Inter?","Mesmos 41 pontos, mas saldo de xG de −17,3: está onde mereceu."],
+["Quais são as seis hipóteses do caso Inter?","Placar do jogo, goleiro, finalizadores, distribuição do xG, bola parada e erros, períodos."],
+["Qual foi o sinal do City 2024/25 nas vitórias?","Perdeu no xG para três adversários em sete jogos e sofria mais de 1,0 de xG por jogo."],
+["O que aconteceu depois com o City?","Uma vitória em 13 jogos, de 30 de outubro a 26 de dezembro de 2024."],
+["Toulouse: de quanto a quanto foi o xG por escanteio?","De 0,01 para 0,03, dos 10 primeiros aos 10 últimos jogos."],
+["Por que o caso Toulouse não prova causa?","É comparação de antes e depois: mostra que mudou, não que a mudança causou a melhora."],
+["Leeds e Liverpool: o que os separava?","A zona da pressão: Leeds perto do próprio gol e no centro, Liverpool no ataque."],
+["Barcelona 1 × 2 Celtic ensina o quê?","Posse e volume de chutes não medem qualidade de chance (23 chutes e 89% de posse, derrota)."],
+["Quais são as seis perguntas do método?","Decisão, fase, causa, métrica, rigor e viés."]
+]};
+const esc=t=>t.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.querySelectorAll('.deck').forEach(deck=>{
+  const cards=SETS[deck.dataset.set];const box=deck.closest('.gb');const cnt=box.querySelector('.cnt');
+  let order=cards.map((_,i)=>i);
+  const cur=()=>{const f=deck.firstElementChild;const w=f?f.offsetWidth+16:1;return Math.min(order.length-1,Math.max(0,Math.round(deck.scrollLeft/w)))};
+  const upd=()=>{cnt.textContent=(cur()+1)+' de '+order.length};
+  const render=()=>{
+    deck.innerHTML=order.map((k,i)=>`<button class="fc" type="button" aria-label="Cartão ${i+1}: ${esc(cards[k][0])}"><div class="in"><div class="f"><span class="h">Pergunta ${i+1}</span><span class="q">${esc(cards[k][0])}</span><span class="h">Toque para ver a resposta</span></div><div class="b"><span class="h">Resposta</span><span class="a">${esc(cards[k][1])}</span><span class="h">Toque para voltar</span></div></div></button>`).join('');
+    deck.querySelectorAll('.fc').forEach(b=>b.addEventListener('click',()=>b.classList.toggle('flip')));
+    deck.scrollTo({left:0});upd();
+  };
+  const go=d=>{const i=Math.min(order.length-1,Math.max(0,cur()+d));deck.children[i].scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'})};
+  deck.addEventListener('scroll',()=>requestAnimationFrame(upd));
+  box.querySelector('.pv').addEventListener('click',()=>go(-1));
+  box.querySelector('.nx').addEventListener('click',()=>go(1));
+  box.querySelector('.mx').addEventListener('click',()=>{for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}render()});
+  deck.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(1)}if(e.key==='ArrowLeft'){e.preventDefault();go(-1)}});
+  render();
+});
+document.querySelectorAll('.tog').forEach(b=>b.addEventListener('click',()=>{
+  const gs=b.closest('.wrap').querySelectorAll('details.g');const open=b.textContent==='Abrir tudo';
+  gs.forEach(g=>g.open=open);b.textContent=open?'Fechar tudo':'Abrir tudo';
+}));
+/* xP calc */
+const pw=document.getElementById('pw'),pd=document.getElementById('pd');
+const fmt=n=>n.toFixed(2).replace('.',',');
+const calc=src=>{let w=+pw.value,d=+pd.value;
+  if(w+d>100){if(src===pw){d=100-w;pd.value=d}else{w=100-d;pw.value=w}}
+  const l=100-w-d,x=3*w/100+d/100;
+  document.getElementById('ow').textContent=w+'%';document.getElementById('od').textContent=d+'%';
+  document.getElementById('pl').textContent='Derrota: '+l+'%';
+  document.getElementById('xp').textContent=fmt(x);
+  document.getElementById('xpf').textContent='3 × '+fmt(w/100)+' + 1 × '+fmt(d/100)+' = '+fmt(x);
+  document.getElementById('sw').style.width=w+'%';document.getElementById('sd').style.width=d+'%';document.getElementById('sl').style.width=l+'%';
+};
+pw.addEventListener('input',()=>calc(pw));pd.addEventListener('input',()=>calc(pd));calc(pw);
+/* radar */
+const rbox=document.getElementById('radar');
+const RD=[["Passes progressivos","Prog.",88],["Quebra de linha","Q. linha",81],["xA","xA",70],["Passes decisivos","Decisivos",66],["Dribles certos","Dribles",45],["Recuperações","Recup.",58],["Duelos ganhos","Duelos",40],["xG","xG",30]];
+const drawRadar=()=>{const W=rbox.clientWidth,H=rbox.clientHeight;if(!W)return;const sm=W<420;
+  const cx=W/2,cy=H/2,R=Math.min(W/2-(sm?52:96),H/2-34),n=RD.length;
+  const pt=(i,v)=>{const a=-Math.PI/2+i*2*Math.PI/n;return[cx+Math.cos(a)*R*v/100,cy+Math.sin(a)*R*v/100]};
+  const css=getComputedStyle(document.documentElement);
+  let s='';
+  [25,50,75,100].forEach(r=>{s+=`<polygon points="${RD.map((_,i)=>pt(i,r).join(',')).join(' ')}" fill="none" stroke="var(--rule)" stroke-width="1"/>`});
+  RD.forEach((_,i)=>{const [x,y]=pt(i,100);s+=`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="var(--rule)"/>`});
+  s+=`<polygon points="${RD.map((d,i)=>pt(i,d[2]).join(',')).join(' ')}" fill="color-mix(in srgb,var(--red) 22%,transparent)" stroke="var(--red)" stroke-width="2"/>`;
+  RD.forEach((d,i)=>{const [x,y]=pt(i,d[2]);s+=`<circle cx="${x}" cy="${y}" r="3.5" fill="var(--red)"/>`;
+    const [lx,ly]=pt(i,116);const anc=Math.abs(lx-cx)<8?'middle':(lx>cx?'start':'end');
+    s+=`<text x="${lx}" y="${ly+4}" text-anchor="${anc}">${sm?d[1]:d[0]} <tspan font-weight="700" fill="var(--red)">${d[2]}</tspan></text>`});
+  rbox.innerHTML=`<svg viewBox="0 0 ${W} ${H}">${s}</svg>`;
+};
+const rro=new ResizeObserver(drawRadar);rro.observe(rbox);
+/* Monte Carlo */
+const sa=document.getElementById('sa'),sb=document.getElementById('sb');
+const DA=sa.value,DB=sb.value;
+const parseList=v=>v.split(/[\s;]+/).join(' ').split(/,\s+|\s+/).map(x=>parseFloat(x.replace(',','.'))).filter(x=>x>0&&x<=1);
+const f2=n=>n.toFixed(2).replace('.',',');
+const run=()=>{const A=parseList(sa.value),B=parseList(sb.value);
+  document.getElementById('saS').textContent=A.length+' chutes · xG total '+f2(A.reduce((s,x)=>s+x,0));
+  document.getElementById('sbS').textContent=B.length+' chutes · xG total '+f2(B.reduce((s,x)=>s+x,0));
+  const N=10000;let w=0,d=0,l=0;const H={};
+  for(let k=0;k<N;k++){let ga=0,gb=0;for(const x of A)if(Math.random()<x)ga++;for(const x of B)if(Math.random()<x)gb++;
+    const g=Math.max(-3,Math.min(3,ga-gb));H[g]=(H[g]||0)+1;if(ga>gb)w++;else if(ga<gb)l++;else d++;}
+  const pc=x=>Math.round(x/N*100)+'%';
+  document.getElementById('rw').textContent=pc(w);document.getElementById('rd').textContent=pc(d);document.getElementById('rl').textContent=pc(l);
+  document.getElementById('xa').textContent=f2((3*w+d)/N);document.getElementById('xb').textContent=f2((3*l+d)/N);
+  const keys=[-3,-2,-1,0,1,2,3],mx=Math.max(...keys.map(k=>H[k]||0));
+  document.getElementById('hist').innerHTML=keys.map(k=>`<div><span>${Math.round((H[k]||0)/N*100)}%</span><i class="${k>0?'pos':''}" style="height:${((H[k]||0)/mx*100).toFixed(1)}%"></i></div>`).join('');
+  document.getElementById('hlab').innerHTML=keys.map(k=>`<span>${k===0?'0':(k>0?'A +':'B +')+(Math.abs(k)===3?'3+':Math.abs(k))}</span>`).join('');
+};
+document.getElementById('srun').addEventListener('click',run);
+document.getElementById('sreset').addEventListener('click',()=>{sa.value=DA;sb.value=DB;run()});
+run();
+/* CV */
+const cm=document.getElementById('cm'),cs=document.getElementById('cs');
+const cvf=()=>{const m=parseFloat(cm.value),s=parseFloat(cs.value);document.getElementById('cv').textContent=(m>0&&s>=0)?Math.round(s/m*100)+'%':'–'};
+cm.addEventListener('input',cvf);cs.addEventListener('input',cvf);cvf();
+/* checklist */
+const chkB=[...document.querySelectorAll('#chk .q5 button')];
+const VER=['<b>Ainda não.</b> Nenhuma pergunta respondida: trate o número como boato.','<b>Frágil.</b> Falta conferir quase tudo.','<b>Frágil.</b> Falta conferir boa parte.','<b>Quase.</b> Confira o que falta antes de levar à comissão.','<b>Quase.</b> Uma pergunta em aberto ainda pode virar a leitura.','<b>Pode usar,</b> com as limitações escritas ao lado.'];
+const chkU=()=>{const n=chkB.filter(b=>b.getAttribute('aria-pressed')==='true').length;
+  document.getElementById('chkc').textContent=n+' de 5 conferidas';document.getElementById('verd').innerHTML=VER[n];
+  chkB.forEach(b=>b.textContent=b.getAttribute('aria-pressed')==='true'?'Conferido':'Conferir')};
+chkB.forEach(b=>b.addEventListener('click',()=>{b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true');chkU()}));
+chkU();
+/* dumbbell */
+const DBD=[["Flamengo",81,68.1],["Palmeiras",74,60.1],["Cruzeiro",69,54.8],["Vasco",50,59.3],["São Paulo",48,54.2],["Grêmio",41,40.8],["Internacional",41,56.3],["Chapecoense",24,37.0]];
+const lo=15,hi=90,ps=v=>((v-lo)/(hi-lo)*100).toFixed(2)+'%';
+DBD.sort((a,b)=>(a[1]-a[2])-(b[1]-b[2]));
+document.getElementById('db').innerHTML=DBD.map(([n,p,x])=>{const g=p-x,a=Math.min(p,x),b=Math.max(p,x);
+  return `<div class="dbr${n==='Internacional'?' hl':''}"><span class="nm">${n}</span><div class="dbt"><span class="ln${g<0?' neg':''}" style="left:${ps(a)};width:calc(${ps(b)} - ${ps(a)})"></span><span class="x" style="left:${ps(x)}" title="xPts ${x}"></span><span class="p" style="left:${ps(p)}" title="Pontos ${p}"></span></div><span class="gp${g<0?' neg':''}">${p} · ${(g>0?'+':'')+g.toFixed(1).replace('.',',')}</span></div>`}).join('');
+const views=['m1','m2','m3','m4','m5','m6','m7'];
+const show=()=>{const h=location.hash.slice(1);const v=views.includes(h)?h:'m1';
+  document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id===v));
+  document.querySelectorAll('nav.mods a[data-v]').forEach(a=>a.classList.toggle('on',a.dataset.v===v));
+  document.querySelectorAll('.view.on .deck').forEach(d=>d.dispatchEvent(new Event('scroll')));
+};
+window.addEventListener('hashchange',()=>{show();window.scrollTo({top:0})});
+show();
+}
+</script>
+</body>
+</html>
