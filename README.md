@@ -1,17 +1,15 @@
 # Análise de futebol aplicada
 
-Material de estudo do curso *Análisis de fútbol aplicado – Mirando a los casos reales* (Real Madrid Graduate School / Universidad Europea, Coursera), organizado em duas páginas estáticas, sem dependências além de fontes do Google.
+Material de estudo do curso *Análisis de fútbol aplicado – Mirando a los casos reales* (Real Madrid Graduate School / Universidad Europea, Coursera), num único arquivo estático (`index.html`), sem dependências além de fontes do Google.
 
-| Arquivo | O que é |
-|---|---|
-| `index.html` | **Laboratório** interativo: 9 capítulos com campo animado (fases, PPDA, xG, packing, radar, Monte Carlo, amostra, caso Inter, checklist). |
-| `material.html` | **Material de bolso**: os 7 módulos do curso com resumos, tabelas, fontes, limitações e 70 flashcards. |
+- **Laboratório interativo:** 9 capítulos com campo animado (fases, PPDA, xG, packing, radar, Monte Carlo, amostra, caso Inter, checklist).
+- **Material de bolso:** última aba (`#material`), com os 7 módulos do curso, resumos, tabelas, fontes, limitações e 70 flashcards.
 
-As duas páginas se linkam entre si. Navegação por âncora (`#fases`, `#xg`, `#m1`… `#m7`).
+Navegação por âncora: `#fases`, `#pressao`, `#xg`, `#linhas`, `#radar`, `#simular`, `#sorte`, `#inter`, `#confiar`, `#material`.
 
 ## Publicar no GitHub Pages
 
-1. Coloque `index.html`, `material.html` e este `README.md` na raiz do repositório (ou numa pasta, por exemplo `/analise`).
+1. Coloque `index.html` e este `README.md` na raiz do repositório (ou numa pasta, por exemplo `/analise`).
 2. Em *Settings → Pages*, escolha a branch e a pasta.
 3. O laboratório abre em `https://<usuario>.github.io/<repo>/` (ou `/analise/`).
 
