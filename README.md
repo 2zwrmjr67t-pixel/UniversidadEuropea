@@ -1,20 +1,13 @@
-# Análise de futebol aplicada
+# Máximo rendimiento y tecnología en el deporte
 
-Material de estudo do curso *Análisis de fútbol aplicado – Mirando a los casos reales* (Real Madrid Graduate School / Universidad Europea, Coursera), num único arquivo estático (`index.html`), sem dependências além de fontes do Google.
+Material de estudo pessoal da especialização da Escuela Universitaria Real Madrid · Universidad Europea (Coursera). Cobre o Curso 3, *Análisis de fútbol aplicado: mirando a los casos reales*.
 
-- **Laboratório interativo:** 9 capítulos com campo animado (fases, PPDA, xG, packing, radar, Monte Carlo, amostra, caso Inter, checklist).
-- **Material de bolso:** última aba (`#material`), com os 7 módulos do curso, resumos, tabelas, fontes, limitações e 70 flashcards.
+- **Inicio**: números do curso, destaques e os 7 módulos.
+- **Módulos**: o material de bolso; no computador, o laboratório do módulo fica fixo ao lado; no celular, abre em tela cheia.
+- **Practicar**: 9 laboratórios interativos (fases, PPDA, xG, packing/xT, radar, Monte Carlo, amostra, caso Inter, checklist).
+- **Repasar**: 70 cartões com "Já sei / Repasar de novo"; o progresso fica salvo no aparelho.
 
-Navegação por âncora: `#fases`, `#pressao`, `#xg`, `#linhas`, `#radar`, `#simular`, `#sorte`, `#inter`, `#confiar`, `#material`.
+Instalável como app (PWA) e funciona offline depois da primeira visita, pelo GitHub Pages:
+https://2zwrmjr67t-pixel.github.io/UniversidadEuropea/
 
-## Publicar no GitHub Pages
-
-1. Coloque `index.html` e este `README.md` na raiz do repositório (ou numa pasta, por exemplo `/analise`).
-2. Em *Settings → Pages*, escolha a branch e a pasta.
-3. O laboratório abre em `https://<usuario>.github.io/<repo>/` (ou `/analise/`).
-
-## Avisos
-
-- Os modelos de xG e xT e as simulações (PPDA, Monte Carlo, amostra, radar) são **didáticos**: mostram a lógica com fatores do curso, não reproduzem dados de nenhum fornecedor.
-- O caso Inter usa a tabela agregada do @DataFutebol (37 rodadas, Brasileirão 2026); o modelo de xG da fonte não é informado.
-- Faltaram alguns slides do curso (275–281, 290, 296, 298, 305, 309–310, 350).
+Material pessoal. Não é publicação da Universidad Europea nem da Escuela Universitaria Real Madrid.
