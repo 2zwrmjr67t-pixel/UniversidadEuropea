@@ -207,6 +207,12 @@ body.inmod .mchips{display:block}
 .foot li{font-size:14px;color:var(--soft);margin:4px 0}
 @media(prefers-reduced-motion:reduce){.fc .in,summary .chev,.rvtrack i{transition:none}}
 
+.mgh{grid-column:1/-1;font:700 15px "Source Sans 3",sans-serif;color:var(--red);margin:10px 0 0;letter-spacing:.01em}
+.mgh:first-child{margin-top:0}
+.gb ul{padding-left:20px}.gb li{margin:4px 0}
+
+#cSeg{border-radius:14px}
+
 /* ---- module content ---- */
 .kicker{color:var(--red);font:700 14px "Source Sans 3",sans-serif;margin:0}
 .kw{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
@@ -402,7 +408,7 @@ input[type=range]{width:100%;height:40px;accent-color:var(--red)}
     <a href="#practicar" data-t="practicar">Practicar</a>
     <a href="#repasar" data-t="repasar">Repasar</a>
   </nav>
-  <span class="cbadge">Curso 3 de 4</span>
+  <span class="cbadge">2 de 4 cursos</span>
 </header>
 
 <!-- ================= INICIO ================= -->
@@ -411,36 +417,36 @@ input[type=range]{width:100%;height:40px;accent-color:var(--red)}
     <div class="wrap">
       <p class="inst">Escuela Universitaria Real Madrid · Universidad Europea</p>
       <h1>Máximo rendimiento y tecnología en el deporte</h1>
-      <p class="csub"><span>Curso 3</span>Análisis de fútbol aplicado: mirando a los casos reales</p>
+      <p class="csub"><span>Cursos 3 y 4</span>Análisis de fútbol aplicado y el futuro de los datos y la tecnología</p>
       <div class="ccta">
         <a class="cbtn solid" id="ctaGo" href="#m1">Empezar: Módulo 1</a>
         <a class="cbtn" href="#practicar">Practicar</a>
       </div>
       <div class="nums">
-        <div><b data-to="7">7</b><span>módulos</span></div>
-        <div><b data-to="110">110</b><span>slides estudados</span></div>
-        <div><b data-to="9">9</b><span>laboratórios</span></div>
-        <div><b data-to="70">70</b><span>cartões</span></div>
-        <div><b data-to="14">14</b><span>fontes</span></div>
+        <div><b data-to="12">12</b><span>módulos</span></div>
+        <div><b data-to="212">212</b><span>slides estudados</span></div>
+        <div><b data-to="12">12</b><span>laboratórios</span></div>
+        <div><b data-to="120">120</b><span>cartões</span></div>
+        <div><b data-to="25">25</b><span>fontes</span></div>
       </div>
     </div>
   </div>
 
   <div class="wrap">
-    <div class="sechead"><h2>O curso em oito números</h2><p>Toque para ir ao módulo.</p></div>
+    <div class="sechead"><h2>Os cursos em treze números</h2><p>Toque para ir ao módulo.</p></div>
   </div>
   <div class="hl" id="hl"></div>
 
   <div class="wrap">
-    <div class="sechead"><h2>Os sete módulos</h2><p id="progTxt">Leia, pratique e repase.</p></div>
+    <div class="sechead"><h2>Os doze módulos</h2><p id="progTxt">Leia, pratique e repase.</p></div>
     <div class="mgrid" id="mgrid"></div>
 
-    <div class="sechead"><h2>A especialização</h2><p>Quatro cursos. Este material cobre o terceiro.</p></div>
+    <div class="sechead"><h2>A especialização</h2><p>Quatro cursos. Este material cobre o terceiro e o quarto.</p></div>
     <ol class="courses">
       <li><span class="cn">1</span><div><b>¿Cómo hemos llegado hasta aquí? El desarrollo de la analítica</b><small>Próximamente</small></div></li>
       <li><span class="cn">2</span><div><b>Conceptos imprescindibles: requisitos para el análisis</b><small>Próximamente</small></div></li>
       <li class="on"><span class="cn">3</span><div><b>Análisis de fútbol aplicado: mirando a los casos reales</b><small>Disponível · 7 módulos · 9 laboratórios</small></div><a href="#m1" class="go">Abrir →</a></li>
-      <li><span class="cn">4</span><div><b>Futuro de los datos y la tecnología: echar un vistazo</b><small>Próximamente</small></div></li>
+      <li class="on"><span class="cn">4</span><div><b>Futuro de los datos y la tecnología: echar un vistazo</b><small>Disponível · 5 módulos · 3 laboratórios</small></div><a href="#m8" class="go">Abrir →</a></li>
     </ol>
   </div>
 </section>
@@ -448,7 +454,7 @@ input[type=range]{width:100%;height:40px;accent-color:var(--red)}
 <!-- ================= MÓDULOS ================= -->
 <nav class="mchips" id="mchips" aria-label="Módulos"></nav>
 <section class="view mview" id="m1"><div class="wrap mlayout"><div class="mtext">
-<p class="kicker">Módulo 1</p>
+<p class="kicker">Curso 3 · Módulo 1</p>
 <h2>Para que serve a análise</h2>
 <p class="lead">Análise só tem valor se muda uma decisão, chega antes de ela ser tomada e fala a língua de quem decide.</p>
 <div aria-label="Cadeia: dado, informação, insight, decisão, ação, com filtros entre cada etapa" class="chain" role="img">
@@ -514,7 +520,7 @@ input[type=range]{width:100%;height:40px;accent-color:var(--red)}
 
 <div class="rplink"></div><div class="mnav"></div></div><aside class="mside" aria-label="Laboratório do módulo"><p class="sidecap">Praticar ao lado</p><div class="sideSw" role="group" aria-label="Escolher laboratório"></div><div class="sideHost"></div></aside></div></section>
 <section class="view mview" id="m2"><div class="wrap mlayout"><div class="mtext">
-<p class="kicker">Módulo 2</p>
+<p class="kicker">Curso 3 · Módulo 2</p>
 <h2>Fases do jogo e estilo</h2>
 <p class="lead">Estilo é um padrão que se repete, dá para medir e se mantém estável. Ele se lê fase por fase, nunca no jogo inteiro de uma vez.</p>
 <div aria-label="Ciclo das quatro fases: ataque organizado, transição defensiva, defesa organizada, transição ofensiva; abaixo, bola parada ofensiva e defensiva" class="phases" role="img">
@@ -604,7 +610,7 @@ input[type=range]{width:100%;height:40px;accent-color:var(--red)}
 
 <div class="rplink"></div><div class="mnav"></div></div><aside class="mside" aria-label="Laboratório do módulo"><p class="sidecap">Praticar ao lado</p><div class="sideSw" role="group" aria-label="Escolher laboratório"></div><div class="sideHost"></div></aside></div></section>
 <section class="view mview" id="m3"><div class="wrap mlayout"><div class="mtext">
-<p class="kicker">Módulo 3</p>
+<p class="kicker">Curso 3 · Módulo 3</p>
 <h2>Adversário e pós-jogo</h2>
 <p class="lead">Antes do jogo, mostrar só o que distingue o rival e o porquê. Depois do jogo, tirar a emoção e a sorte do resultado antes de concluir qualquer coisa.</p>
 <div aria-label="Exemplo de relatório de adversário de uma página" class="sheet" role="img">
@@ -713,7 +719,7 @@ input[type=range]{width:100%;height:40px;accent-color:var(--red)}
 
 <div class="rplink"></div><div class="mnav"></div></div><aside class="mside" aria-label="Laboratório do módulo"><p class="sidecap">Praticar ao lado</p><div class="sideSw" role="group" aria-label="Escolher laboratório"></div><div class="sideHost"></div></aside></div></section>
 <section class="view mview" id="m4"><div class="wrap mlayout"><div class="mtext">
-<p class="kicker">Módulo 4</p>
+<p class="kicker">Curso 3 · Módulo 4</p>
 <h2>As métricas e onde cada uma mora</h2>
 <p class="lead">Cada métrica avançada mede um trecho da jogada. Saber em que trecho ela atua diz o que ela responde e o que ela não vê.</p>
 <div aria-label="Campo dividido em quatro trechos da jogada, da construção ao chute, com a métrica de cada trecho" class="pitch" role="img">
@@ -809,7 +815,7 @@ input[type=range]{width:100%;height:40px;accent-color:var(--red)}
 
 <div class="rplink"></div><div class="mnav"></div></div><aside class="mside" aria-label="Laboratório do módulo"><p class="sidecap">Praticar ao lado</p><div class="sideSw" role="group" aria-label="Escolher laboratório"></div><div class="sideHost"></div></aside></div></section>
 <section class="view mview" id="m5"><div class="wrap mlayout"><div class="mtext">
-<p class="kicker">Módulo 5</p>
+<p class="kicker">Curso 3 · Módulo 5</p>
 <h2>Rigor estatístico</h2>
 <p class="lead">Um resultado é uma amostra de um processo. Antes de concluir, normalize, confira a amostra e simule o que poderia ter acontecido.</p>
 
@@ -916,7 +922,7 @@ input[type=range]{width:100%;height:40px;accent-color:var(--red)}
 
 <div class="rplink"></div><div class="mnav"></div></div><aside class="mside" aria-label="Laboratório do módulo"><p class="sidecap">Praticar ao lado</p><div class="sideSw" role="group" aria-label="Escolher laboratório"></div><div class="sideHost"></div></aside></div></section>
 <section class="view mview" id="m6"><div class="wrap mlayout"><div class="mtext">
-<p class="kicker">Módulo 6</p>
+<p class="kicker">Curso 3 · Módulo 6</p>
 <h2>Vieses e armadilhas</h2>
 <p class="lead">Número dá aparência de verdade. Seja informado por dados, não guiado por eles, e desconfie primeiro da conclusão que você queria encontrar.</p>
 
@@ -1013,7 +1019,7 @@ input[type=range]{width:100%;height:40px;accent-color:var(--red)}
 
 <div class="rplink"></div><div class="mnav"></div></div><aside class="mside" aria-label="Laboratório do módulo"><p class="sidecap">Praticar ao lado</p><div class="sideSw" role="group" aria-label="Escolher laboratório"></div><div class="sideHost"></div></aside></div></section>
 <section class="view mview" id="m7"><div class="wrap mlayout"><div class="mtext">
-<p class="kicker">Módulo 7</p>
+<p class="kicker">Curso 3 · Módulo 7</p>
 <h2>Casos aplicados</h2>
 <p class="lead">Brasileirão 2026, 37 rodadas: o Inter tem o 4º melhor xP e está em 17º. Nenhum time ficou tão abaixo do que jogou.</p>
 
@@ -1091,10 +1097,175 @@ input[type=range]{width:100%;height:40px;accent-color:var(--red)}
 </div></details>
 
 <div class="rplink"></div><div class="mnav"></div></div><aside class="mside" aria-label="Laboratório do módulo"><p class="sidecap">Praticar ao lado</p><div class="sideSw" role="group" aria-label="Escolher laboratório"></div><div class="sideHost"></div></aside></div></section>
+<section class="view mview" id="m8"><div class="wrap mlayout"><div class="mtext">
+<p class="kicker">Curso 4 · Módulo 1</p>
+<h2>Orientação corporal e visão</h2>
+<p class="lead">Dois jogadores no mesmo ponto do campo não valem o mesmo. Quem está de frente vê mais passes e decide melhor.</p>
+<div aria-label="Acerto ao prever o passe, sem e com orientação corporal" class="bars" role="img">
+<p class="src" style="margin:0 0 4px">Acertar o passe entre as 3 opções mais prováveis</p>
+<div class="bar"><span>Sem orientação</span><div class="t"><i class="q" style="width:65%"></i></div><span class="v">65,0%</span></div>
+<div class="bar"><span>Com orientação</span><div class="t"><i style="width:70.2%"></i></div><span class="v">70,2%</span></div>
+<p class="src" style="margin:10px 0 4px">Acertar o passe exato</p>
+<div class="bar"><span>Sem orientação</span><div class="t"><i class="q" style="width:24.3%"></i></div><span class="v">24,3%</span></div>
+<div class="bar"><span>Com orientação</span><div class="t"><i style="width:33.7%"></i></div><span class="v">33,7%</span></div>
+<p class="src">Mais de 6.000 passes · estudo atribuído à Universitat Pompeu Fabra pelo curso <span class="tag">[Verificado — curso; estudo original não citado]</span></p>
+</div>
+<div class="kw"><span>orientação corporal</span><span>campo de visão</span><span>escanear antes de receber</span><span>xT cego à orientação</span><span>OrientSonars</span><span>fase de progressão</span><span>meio-campistas</span></div><div class="pracs"></div>
+<div class="tools"><button class="btn tog" type="button">Abrir tudo</button></div>
+<details class="g"><summary><div><h3>O ponto cego do xT</h3><small>Mesmo lugar, mesmo valor, decisões diferentes</small></div><span class="chev">+</span></summary><div class="gb">
+<p>O xT dá valor a cada zona do campo. Dois passes saindo do mesmo quadrado recebem o mesmo número, mesmo que um jogador estivesse de frente para o gol e o outro de costas, pressionado.</p>
+<p>Somar a orientação do corpo ao modelo melhora a previsão do passe: o acerto exato sobe de 24,3% para 33,7%, um ganho de quase 40% relativo. O efeito é maior na <b>fase de progressão</b> e nos <b>meio-campistas</b>, onde girar o corpo antes de receber muda tudo.</p>
+<div class="cp"><p><b>Para o campo:</b> é o "olhar antes de dominar" virando número. Na base, dá para medir sem tecnologia: contar em vídeo quantas vezes o volante escaneia antes de receber.</p></div>
+<p class="src">Slides 374–383 · o "+30% de passes completos" citado pelo curso não traz estudo de origem <span class="tag">[Não verificado]</span></p>
+</div></details>
+<details class="g"><summary><div><h3>OrientSonars</h3><small>Visualizar para onde o jogador está virado</small></div><span class="chev">+</span></summary><div class="gb">
+<p>Visualização que cruza a direção do corpo com a direção dos passes. Mostra se o jogador joga para onde está virado ou se tem repertório para quebrar a própria orientação.</p>
+<div class="two">
+<div class="pr"><h4>Perfil previsível</h4><p>Passa quase sempre para onde o corpo aponta. Fácil de ler para o marcador.</p></div>
+<div class="pr"><h4>Perfil que engana</h4><p>Passa contra a orientação com frequência. Valor que o xT tradicional não enxerga.</p></div>
+</div>
+<p class="src">Slide 383 · se é produto comercial ou só conceito, ainda a confirmar <span class="tag">[Inferência]</span></p>
+</div></details>
+<div class="rplink"></div><div class="mnav"></div></div><aside class="mside" aria-label="Laboratório do módulo"><p class="sidecap">Praticar ao lado</p><div class="sideSw" role="group" aria-label="Escolher laboratório"></div><div class="sideHost"></div></aside></div></section>
+<section class="view mview" id="m9"><div class="wrap mlayout"><div class="mtext">
+<p class="kicker">Curso 4 · Módulo 2</p>
+<h2>Tracking de esqueleto e a defesa invisível</h2>
+<p class="lead">Dado de evento só vê quem toca na bola. O melhor defensor é justamente o que menos precisa tocar.</p>
+<div aria-label="Três níveis de dado: evento, tracking, esqueleto" class="ladder" role="img">
+<div class="rung"><b>Evento</b><span>O que acontece com a bola: passe, chute, desarme. Barato, cobre muitas ligas, cego para quem está sem a bola.</span></div>
+<div class="rung"><b>Tracking</b><span>Posição dos 22 jogadores o tempo todo. Mede espaço, pressão e controle de campo.</span></div>
+<div class="rung"><b>Esqueleto</b><span>8 a 16 câmeras e 29 pontos do corpo por jogador; mais de 16 GB por jogo. Restrito à elite.</span></div>
+</div>
+<div class="kw"><span>29 pontos do corpo</span><span>centro do corpo × articulações</span><span>ReSpo.Vision</span><span>pitch control</span><span>mapa de pressão</span><span>posição esperada</span><span>defesa preventiva</span></div><div class="pracs"></div>
+<div class="tools"><button class="btn tog" type="button">Abrir tudo</button></div>
+<details class="g"><summary><div><h3>Dois usos do esqueleto</h3><small>Quem usa cada parte do dado</small></div><span class="chev">+</span></summary><div class="gb">
+<div class="two">
+<div class="pr"><h4>Centro do corpo</h4><p>Velocidade, aceleração, distância. Vai para a preparação física.</p></div>
+<div class="pr"><h4>Articulações</h4><p>Ângulo do joelho, do quadril, do pé de apoio. Vai para a técnica e para a prevenção de lesão.</p></div>
+</div>
+<p><b>ReSpo.Vision</b> extrai esqueleto e posição da própria transmissão de TV, sem câmera no estádio. É o caminho mais realista para cobrir ligas menores e a base.</p>
+<p class="src">Slides 385–389</p>
+</div></details>
+<details class="g"><summary><div><h3>Medir a defesa</h3><small>Três modelos que enxergam quem não toca na bola</small></div><span class="chev">+</span></summary><div class="gb">
+<table class="stack">
+<thead><tr><th>Modelo</th><th>Origem</th><th>O que mede</th></tr></thead>
+<tbody>
+<tr><td>Pitch control</td><td>Liverpool + Universidade de Amsterdam</td><td>Probabilidade de cada time chegar primeiro a cada ponto do campo. Mostra a defesa que fecha espaço antes do passe.</td></tr>
+<tr><td>Mapa de pressão</td><td>Loughborough</td><td>Pressão como redução das escolhas e da visão do atacante, não só distância.</td></tr>
+<tr><td>Posição esperada</td><td>Erasmus</td><td>Onde cada defensor deveria estar e quanto ele se afasta disso.</td></tr>
+</tbody>
+</table>
+<div class="cp"><p><b>Para o scout:</b> com dado de evento, zagueiro e volante saem subavaliados. Relatório dessas posições precisa avisar que a métrica é cega e pedir vídeo.</p></div>
+<p class="src">Slides 390–396 · "90% do valor defensivo perdido sem tracking" vem sem estudo citado <span class="tag">[Não verificado]</span></p>
+</div></details>
+<div class="rplink"></div><div class="mnav"></div></div><aside class="mside" aria-label="Laboratório do módulo"><p class="sidecap">Praticar ao lado</p><div class="sideSw" role="group" aria-label="Escolher laboratório"></div><div class="sideHost"></div></aside></div></section>
+<section class="view mview" id="m10"><div class="wrap mlayout"><div class="mtext">
+<p class="kicker">Curso 4 · Módulo 3</p>
+<h2>Dado ao vivo e monitoramento físico</h2>
+<p class="lead">O dado ao vivo serve à TV e às apostas antes de servir ao banco. Para o atleta, a comparação que importa é com ele mesmo.</p>
+<div aria-label="Atraso de cada tipo de dado ao vivo" class="bars" role="img">
+<p class="src" style="margin:0 0 4px">Quanto tempo o dado leva para chegar</p>
+<div class="bar"><span>Contagens</span><div class="t"><i class="q" style="width:3%"></i></div><span class="v">segundos</span></div>
+<div class="bar"><span>Tracking</span><div class="t"><i class="q" style="width:6%"></i></div><span class="v">~10 s</span></div>
+<div class="bar"><span>Eventos</span><div class="t"><i style="width:100%"></i></div><span class="v">3–5 min</span></div>
+<p class="src">Ao vivo, o erro é 15–20% maior que no dado final <span class="tag">[Não verificado — curso sem fonte]</span></p>
+</div>
+<div class="kw"><span>latência</span><span>IQ Live</span><span>frequência cardíaca</span><span>variabilidade cardíaca</span><span>sprints e acelerações</span><span>linha de base individual</span><span>curva em U</span><span>carga aguda × crônica</span></div><div class="pracs"></div>
+<div class="tools"><button class="btn tog" type="button">Abrir tudo</button></div>
+<details class="g"><summary><div><h3>O que o ao vivo entrega</h3><small>Rápido, básico ou sem contexto</small></div><span class="chev">+</span></summary><div class="gb">
+<p>Contagens simples chegam em segundos, mas dizem pouco. Eventos chegam com 3 a 5 minutos de atraso. Tracking chega em cerca de 10 segundos, mas sem a leitura tática. Plataformas como a <b>IQ Live</b> foram feitas para conteúdo de TV e torcedor.</p>
+<div class="cp"><p><b>Consequência:</b> decisão técnica com dado se faz antes e depois do jogo. Durante, o olho do treinador ainda é a melhor ferramenta.</p></div>
+<p class="src">Slides 398–406</p>
+</div></details>
+<details class="g"><summary><div><h3>Sinais de fadiga</h3><small>O que o GPS e o acelerômetro mostram</small></div><span class="chev">+</span></summary><div class="gb">
+<ul>
+<li>Queda na corrida em alta velocidade.</li>
+<li>Desaceleração pior: freia mais devagar.</li>
+<li>Movimento mais irregular e assimetria entre as pernas.</li>
+<li>Variabilidade cardíaca em repouso abaixo do normal do atleta.</li>
+</ul>
+<p>Tudo comparado com a linha de base do próprio jogador, nunca com uma média do elenco.</p>
+<p class="src">Slides 407–410 · "Coach Whisperer" (análise de suor) citado, sem confirmação de produto</p>
+</div></details>
+<details class="g"><summary><div><h3>Carga e lesão</h3><small>Pouca carga também machuca</small></div><span class="chev">+</span></summary><div class="gb">
+<p>A relação entre carga e lesão é uma <b>curva em U</b>: carga de menos deixa o atleta despreparado, carga de mais o sobrecarrega. A razão entre a carga desta semana (aguda) e a média das últimas quatro (crônica) é o termômetro mais usado.</p>
+<p>Sono, humor e dor relatados pelo atleta costumam mudar <b>antes</b> dos números objetivos.</p>
+<p class="src">Curso · faixas de 0,8 a 1,3 como zona segura vêm de Gabbett (2016), não do curso <span class="tag">[Inferência]</span></p>
+</div></details>
+<div class="rplink"></div><div class="mnav"></div></div><aside class="mside" aria-label="Laboratório do módulo"><p class="sidecap">Praticar ao lado</p><div class="sideSw" role="group" aria-label="Escolher laboratório"></div><div class="sideHost"></div></aside></div></section>
+<section class="view mview" id="m11"><div class="wrap mlayout"><div class="mtext">
+<p class="kicker">Curso 4 · Módulo 4</p>
+<h2>IA de linguagem no scout</h2>
+<p class="lead">O modelo escreve bem, mas não entende futebol. O valor está no método em volta dele: dado padronizado, pergunta neutra e revisão humana.</p>
+<div aria-label="Pipeline de dados do jogador" class="cyc"><span>fontes</span><i>→</i><span>coleta</span><i>→</i><span>padronização</span><i>→</i><span>texto pela IA</span><i>→</i><span>revisão do scout</span></div>
+<div class="kw"><span>wordalisation</span><span>Scout Advisor</span><span>TacticalGPT</span><span>viés de pergunta</span><span>efeito de primazia</span><span>estereótipo</span><span>resumo extrativo × abstrativo</span><span>BeautifulSoup · Selenium · Pandas</span><span>Ferretly</span></div><div class="pracs"></div>
+<div class="tools"><button class="btn tog" type="button">Abrir tudo</button></div>
+<details class="g"><summary><div><h3>Do número ao relatório</h3><small>Wordalisation e os casos do curso</small></div><span class="chev">+</span></summary><div class="gb">
+<p><b>Wordalisation</b> (David Sumpter e equipe) transforma dado estruturado em texto de scout. Muitas interceptações e duelos aéreos ganhos viram "forte disciplina posicional". O exemplo do curso: "domina o jogo aéreo, quartil superior, mas sofre contra atacantes acima de 1,90 m".</p>
+<table class="stack">
+<thead><tr><th>Caso</th><th>Número</th><th>Leitura</th></tr></thead>
+<tbody>
+<tr><td>Scout Advisor</td><td>200 mil relatórios</td><td>Clube europeu com empresa de tecnologia, nomes não revelados. Busca em linguagem natural devolve shortlist com resumo.</td></tr>
+<tr><td>TacticalGPT</td><td>580 jogos · 50–96%</td><td>Premier League. O acerto varia com o tipo de pergunta: em algumas, fica perto do cara ou coroa.</td></tr>
+<tr><td>Condensar</td><td>300+ → 30 → 3 páginas</td><td>Dado bruto, relatório tradicional e resumo da IA.</td></tr>
+<tr><td>Perfil integrado</td><td>30+ fontes</td><td>Meio-campista mediano nos números, liderança alta. Contratado barato, valor triplicou <span class="tag">[Não verificado]</span>.</td></tr>
+</tbody>
+</table>
+<p>Resumo <b>extrativo</b> escolhe frases do texto original. <b>Abstrativo</b> escreve um texto novo. Modelos pequenos como LLaMA-3-8B e Gemma-7B já fazem os dois.</p>
+<p class="src">Slides 411–443, 450–455</p>
+</div></details>
+<details class="g"><summary><div><h3>Os vieses da pergunta</h3><small>O mesmo jogador, relatórios diferentes</small></div><span class="chev">+</span></summary><div class="gb">
+<table class="stack">
+<thead><tr><th>Viés</th><th>O que acontece</th><th>Defesa</th></tr></thead>
+<tbody>
+<tr><td>Enquadramento</td><td>Pergunta otimista infla, crítica derruba, com os mesmos dados.</td><td>Pergunta neutra e padrão para todos.</td></tr>
+<tr><td>Primazia</td><td>O que vem primeiro pesa mais. Passe primeiro vira "armador".</td><td>Ordem fixa das métricas por posição.</td></tr>
+<tr><td>Estereótipo</td><td>Brasileiro "indisciplinado", africano "físico", sem ninguém pedir.</td><td>Nacionalidade fora da pergunta.</td></tr>
+<tr><td>Definição</td><td>"Passe excelente" a 85% num relatório, 90% no outro.</td><td>Dicionário único de métricas.</td></tr>
+</tbody>
+</table>
+<p>Mais duas defesas do curso: pedir que o modelo aponte os vieses da pergunta antes de responder, e gerar várias versões do relatório para comparar.</p>
+<p class="src">Slides 444–449</p>
+</div></details>
+<details class="g"><summary><div><h3>Coleta e ética</h3><small>Raspagem, redes sociais e limites</small></div><span class="chev">+</span></summary><div class="gb">
+<p>Raspagem com <b>BeautifulSoup</b> (páginas simples), <b>Selenium</b> (páginas com JavaScript) e <b>Pandas</b> (organizar). Fontes: bases estatísticas, sites de clubes, imprensa e redes sociais. Ferramentas como a <b>Ferretly</b> varrem posts atrás de risco e de "joias escondidas".</p>
+<div class="cp"><p><b>Limites:</b> respeitar os termos de cada site, não coletar dado privado, não reforçar estereótipo. Na base, com menores de idade, perfil comportamental por rede social é terreno sensível pela LGPD <span class="tag">[Inferência — não é parecer jurídico]</span>.</p></div>
+<p>Raspagem serve para prototipar. Produto vendido precisa de dado licenciado.</p>
+<p class="src">Slides 456–461</p>
+</div></details>
+<div class="rplink"></div><div class="mnav"></div></div><aside class="mside" aria-label="Laboratório do módulo"><p class="sidecap">Praticar ao lado</p><div class="sideSw" role="group" aria-label="Escolher laboratório"></div><div class="sideHost"></div></aside></div></section>
+<section class="view mview" id="m12"><div class="wrap mlayout"><div class="mtext">
+<p class="kicker">Curso 4 · Módulo 5</p>
+<h2>IA tática: do AlphaZero ao TacticAI</h2>
+<p class="lead">O xadrez já foi resolvido por máquinas que aprenderam sozinhas. O futebol ainda não, mas a bola parada é o primeiro campo onde isso funciona.</p>
+<div aria-label="Comparação entre xadrez e futebol para a IA" class="two" role="img">
+<div class="pr"><h4>Xadrez</h4><p>Finito, por turnos, informação perfeita. O AlphaZero aprendeu só com as regras, jogando milhões de partidas contra si mesmo.</p></div>
+<div class="pr"><h4>Futebol</h4><p>Movimento contínuo, informação imperfeita, fisiologia e acaso. Ainda não existe um "AlphaZero do futebol".</p></div>
+</div>
+<div class="kw"><span>autoaprendizado</span><span>busca em árvore Monte Carlo</span><span>TacticAI</span><span>redes de grafos</span><span>escanteios</span><span>aprendizado supervisionado</span><span>ghosting</span><span>IA conselheira</span></div><div class="pracs"></div>
+<div class="tools"><button class="btn tog" type="button">Abrir tudo</button></div>
+<details class="g"><summary><div><h3>A lição do AlphaZero</h3><small>2017 · só as regras</small></div><span class="chev">+</span></summary><div class="gb">
+<p>O Stockfish avaliava milhões de posições com regras escritas por especialistas. O AlphaZero analisava cerca de mil vezes menos posições e mesmo assim venceu. Redescobriu sozinho princípios clássicos, como a segurança do rei, e passou a sacrificar material por atividade.</p>
+<div class="cp"><p><b>Correção ao curso:</b> o slide fala em "28-0". No confronto original foram 100 partidas: 28 vitórias, 72 empates e nenhuma derrota <span class="tag">[Inferência — conferir em Silver et al., 2018]</span>.</p></div>
+<p class="src">Slides 463–467</p>
+</div></details>
+<details class="g"><summary><div><h3>TacticAI e a bola parada</h3><small>DeepMind com o Liverpool</small></div><span class="chev">+</span></summary><div class="gb">
+<p>Trata os jogadores de um escanteio como uma <b>rede de relações</b> (grafo). Prevê quem recebe a bola, a chance de finalização e sugere ajustes de posição. Especialistas avaliaram as sugestões como iguais ou melhores que as humanas em <b>90%</b> dos casos.</p>
+<p>Bola parada é o laboratório ideal: estrutura fixa, objetivo claro, muitas repetições. Fora dela, há sistemas que simulam pressão e posicionamento defensivo por aprendizado por reforço.</p>
+<p class="src">Slides 469, 472, 480 · estudo original: Wang et al., Nature Communications, 2024 <span class="tag">[Inferência — não conferido]</span></p>
+</div></details>
+<details class="g"><summary><div><h3>Como se treina o assistente</h3><small>O treinador marca, o modelo aprende</small></div><span class="chev">+</span></summary><div class="gb">
+<div class="cyc"><span>treinador marca no vídeo</span><i>→</i><span>modelo aprende o padrão</span><i>→</i><span>valida com jogos novos</span><i>→</i><span>refina</span></div>
+<p>Classificadores rotulam sequências como "pressão alta" ou "contra-ataque". Modelos de grafo leem a interação entre jogadores; redes CNN, RNN e LSTM acompanham a estrutura no tempo. <b>Ghosting</b> mostra a resposta defensiva média do adversário, para antecipar e explorar.</p>
+<p>Analistas humanos concordam entre si em só 70% a 85% das sequências <span class="tag">[Não verificado]</span>. Por isso o treinador participa da marcação, a IA aconselha e a decisão final é sempre dele.</p>
+<div class="cp"><p><b>Para a base:</b> sem tracking, dá para começar pelo método: a comissão marca em vídeo as bolas paradas do próprio time. Isso já cria a base de dados para o estudo de bola parada.</p></div>
+<p class="src">Slides 468–481</p>
+</div></details>
+<div class="rplink"></div><div class="mnav"></div></div><aside class="mside" aria-label="Laboratório do módulo"><p class="sidecap">Praticar ao lado</p><div class="sideSw" role="group" aria-label="Escolher laboratório"></div><div class="sideHost"></div></aside></div></section>
 
 <!-- ================= PRACTICAR ================= -->
 <section class="view" id="practicar"><div class="wrap">
-  <div class="pagehead"><p class="kicker">Practicar</p><h2>Nove laboratórios</h2><p class="plead">Cada conceito num campo que reage ao toque. Abra, mexa e veja o número mudar.</p></div>
+  <div class="pagehead"><p class="kicker">Practicar</p><h2>Doze laboratórios</h2><p class="plead">Cada conceito num campo que reage ao toque. Abra, mexa e veja o número mudar.</p></div>
   <div class="lgrid" id="lgrid"></div>
 </div></section>
 
@@ -1126,9 +1297,14 @@ input[type=range]{width:100%;height:40px;accent-color:var(--red)}
       <li>Ib K. Keune, The Sport Journal, 2023 · Jon S. Byrd, Colorado Bureau of Investigation.</li>
       <li>wpDataTables, 2024 · Just Arsenal, 2022 · TheStatsAPI e The Ix, 2026 · Alex Keble, premierleague.com.</li>
       <li>@DataFutebol, "Brasileirão em dados", 2026 · Manual Double Pass do Inter, 2019.</li>
+      <li>Slides 374–481 do curso <i>Futuro de los datos y la tecnología</i>, Real Madrid Graduate School / Universidad Europea, Coursera.</li>
+      <li>Estudo de orientação corporal atribuído à Universitat Pompeu Fabra · ReSpo.Vision · pitch control Liverpool e Universidade de Amsterdam · Loughborough · Erasmus.</li>
+      <li>David Sumpter e equipe (wordalisation) · TacticalGPT · Scout Advisor · Ferretly.</li>
+      <li>Silver et al., Science, 2018 (AlphaZero) · Wang et al., Nature Communications, 2024 (TacticAI) · Gabbett, British Journal of Sports Medicine, 2016.</li>
     </ul></div>
     <div><h3>Limitações</h3><ul>
-      <li>Faltaram slides 275–281, 290, 296, 298, 305, 309–310 e 350.</li>
+      <li>Faltaram slides 275–281, 290, 296, 298, 305, 309–310 e 350 (Curso 3) e 376, 378, 379, 397, 424 e 462 (Curso 4).</li>
+      <li>Os relatórios do laboratório "Três relatórios" são simulações escritas para ilustrar os vieses; não vêm de um modelo real.</li>
       <li>Modelos de xG e xT e as simulações são didáticos: mostram a lógica, não substituem dados de fornecedor.</li>
       <li>Números citados pelo curso sem fonte estão marcados como não verificados; organizações próprias, como inferência.</li>
       <li>Material pessoal de estudo. Não é publicação da Universidad Europea nem da Escuela Universitaria Real Madrid.</li>
@@ -1321,6 +1497,66 @@ input[type=range]{width:100%;height:40px;accent-color:var(--red)}
 <p class="src">Ver o jogador antes de ler a ficha; revisão por quem não recomendou · Byrd · slides 351–370</p>
 </div>
 </div></article>
+<article class="labblk" id="lab-visao"><header class="lbh"><p class="kick">Laboratório 10 de 12</p><h3>Cone de visão</h3><p class="llead">Gire o corpo do jogador com a bola. O xT clássico não muda; o que ele consegue ver muda tudo.</p></header>
+<div class="stage">
+  <div class="pitchbox"><svg id="vp" viewBox="0 0 105 68" role="img" aria-label="Campo com o jogador, o cone de visão e os companheiros"></svg></div>
+  <div class="ctl"><span class="lbl">Corpo</span><div class="seg" id="vSeg" role="group" aria-label="Orientação"><button type="button" data-a="0" aria-pressed="true">De frente</button><button type="button" data-a="90">De lado</button><button type="button" data-a="180">De costas</button></div></div>
+  <label class="lbl" for="vAng" style="display:block;margin-top:8px">Ângulo do corpo: <b id="vAngO">0°</b></label>
+  <input type="range" id="vAng" min="-180" max="180" step="5" value="0">
+  <div class="ctl"><label class="lbl"><input type="checkbox" id="vScan"> Escaneou antes de receber</label></div>
+  <div class="stats"><div><b id="vN">0</b><small>opções vistas de 6</small></div><div><b id="vXc">0</b><small>xT clássico</small></div><div><b id="vXo">0</b><small>xT do que ele vê</small></div><div><b id="vG">0%</b><small>valor perdido</small></div></div>
+  <div class="cap"><b id="vCapT">De frente</b><p id="vCapP"></p></div>
+  <div class="legend"><span><i class="r"></i>companheiro visto</span><span><i class="o"></i>companheiro fora da visão</span></div>
+</div>
+<details class="lsum"><summary>Em resumo</summary><ul>
+<li><b>xT clássico</b> dá o mesmo valor ao mesmo lugar, de frente ou de costas.</li>
+<li>Com orientação, a previsão do passe exato sobe de <b>24,3% para 33,7%</b>.</li>
+<li>Escanear antes de receber amplia o que o jogador enxerga: é treinável desde a base.</li>
+<li class="src">Cone de 120° sem escaneamento e 200° com escaneamento: valores didáticos <span class="tag">[Inferência]</span>.</li>
+</ul></details></article>
+
+<article class="labblk" id="lab-vies"><header class="lbh"><p class="kick">Laboratório 11 de 12</p><h3>O mesmo jogador, três relatórios</h3><p class="llead">Os números não mudam. Mude só a pergunta feita à IA e veja o relatório mudar.</p></header>
+<div class="stage">
+  <table><thead><tr><th>Volante fictício</th><th>Valor</th><th>Percentil</th></tr></thead><tbody>
+    <tr><td>Passes certos</td><td>89%</td><td>78</td></tr>
+    <tr><td>Desarmes por 90 min</td><td>3,1</td><td>82</td></tr>
+    <tr><td>Passes progressivos</td><td>6,2</td><td>70</td></tr>
+    <tr><td>Duelos aéreos ganhos</td><td>41%</td><td>30</td></tr>
+  </tbody></table>
+  <div class="ctl"><span class="lbl">Tom da pergunta</span><div class="seg" id="bTom" role="group" aria-label="Tom"><button type="button" data-v="pos" aria-pressed="false">Otimista</button><button type="button" data-v="neu" aria-pressed="true">Neutro</button><button type="button" data-v="cri" aria-pressed="false">Crítico</button></div></div>
+  <div class="ctl"><span class="lbl">O que vem primeiro</span><div class="seg" id="bOrd" role="group" aria-label="Ordem"><button type="button" data-v="pas" aria-pressed="true">Passe</button><button type="button" data-v="def" aria-pressed="false">Defesa</button></div></div>
+  <div class="ctl"><label class="lbl"><input type="checkbox" id="bNac"> Citar a nacionalidade (brasileiro) na pergunta</label></div>
+  <p class="lbl" style="margin:12px 0 4px">Pergunta enviada</p>
+  <p id="bPrompt" style="margin:0;padding:10px 12px;border:1px dashed var(--rule);border-radius:10px;font-size:15px;color:var(--soft)"></p>
+  <p class="lbl" style="margin:12px 0 4px">Relatório gerado (simulação)</p>
+  <div class="verd" id="bOut" style="font-weight:400"></div>
+  <div class="cap"><b id="bBadge"></b><p id="bWhy"></p></div>
+</div>
+<details class="lsum"><summary>Em resumo</summary><ul>
+<li><b>Tom:</b> pergunta otimista infla, crítica derruba. Use sempre a mesma pergunta neutra.</li>
+<li><b>Primazia:</b> o que aparece primeiro define o rótulo. Fixe a ordem das métricas por posição.</li>
+<li><b>Estereótipo:</b> citar a origem ativa clichês. Nacionalidade fica no cadastro, não na pergunta.</li>
+<li class="src">Textos ilustrativos, escritos para mostrar os vieses descritos nos slides 444–449.</li>
+</ul></details></article>
+
+<article class="labblk" id="lab-carga"><header class="lbh"><p class="kick">Laboratório 12 de 12</p><h3>Carga aguda × crônica</h3><p class="llead">Compare a carga desta semana com a média das últimas quatro. Pouco também é risco.</p></header>
+<div class="stage">
+  <svg id="cU" viewBox="0 0 320 170" style="width:100%;height:auto;display:block" role="img" aria-label="Curva em U do risco de lesão pela razão de carga"></svg>
+  <label class="lbl" for="cCr" style="display:block;margin-top:8px">Média das últimas 4 semanas (crônica): <b id="cCrO"></b> UA</label>
+  <input type="range" id="cCr" min="1000" max="4000" step="50" value="2500">
+  <label class="lbl" for="cAc" style="display:block">Esta semana (aguda): <b id="cAcO"></b> UA</label>
+  <input type="range" id="cAc" min="500" max="6000" step="50" value="2800">
+  <div class="ctl"><span class="lbl">Exemplos</span><div class="seg" id="cSeg" role="group" aria-label="Exemplos"><button type="button" data-a="1200" data-c="2500" aria-pressed="false">Volta de férias</button><button type="button" data-a="2800" data-c="2500" aria-pressed="false">Semana normal</button><button type="button" data-a="4200" data-c="2500" aria-pressed="false">Dois jogos e treino forte</button></div></div>
+  <div class="stats"><div><b id="cR">1,12</b><small>razão aguda/crônica</small></div><div><b id="cZ">ideal</b><small>zona</small></div></div>
+  <div class="cap"><b id="cCapT"></b><p id="cCapP"></p></div>
+</div>
+<details class="lsum"><summary>Em resumo</summary><ul>
+<li>Lesão e carga formam uma <b>curva em U</b>: carga de menos e carga de mais aumentam o risco.</li>
+<li>Compare com a <b>linha de base do próprio atleta</b>, nunca com a média do elenco.</li>
+<li>Sono, humor e dor relatados mudam antes dos dados objetivos.</li>
+<li class="src">Faixas 0,8–1,3 (ideal) e acima de 1,5 (risco) vêm de Gabbett, 2016; a curva é ilustrativa <span class="tag">[Inferência]</span>.</li>
+</ul></details></article>
+
 </div>
 
 <script>
@@ -1590,6 +1826,90 @@ $('hyp').innerHTML=HYP.map((h,i)=>`<li><details><summary style="cursor:pointer;l
   '<li><b>Decisão para 2027:</b> não desmontar tudo pela tabela, nem chamar tudo de azar sem investigar.</li>';
 
 
+/* ---------- C4: cone de visão ---------- */
+{
+const vp=$('vp');vp.innerHTML='<defs><clipPath id="vClip"><rect x="0" y="0" width="105" height="68"/></clipPath></defs>'+pitchLines()+'<g id="vCone" clip-path="url(#vClip)"></g><g id="vMates"></g><g id="vMe"></g>';
+const P={x:50,y:34},R=46,XTv=[.006,.009,.013,.02,.035,.07,.16];
+const MATES=[[72,14],[82,38],[64,57],[38,16],[36,52],[92,26]];
+const xt=x=>XTv[Math.min(6,Math.max(0,Math.floor(x/15)))];
+const f3=v=>v.toFixed(3).replace('.',',');
+let ang=0;
+const dirPt=(a,r)=>[P.x+r*Math.cos(a*Math.PI/180),P.y+r*Math.sin(a*Math.PI/180)];
+const draw=()=>{const scan=$('vScan').checked,half=scan?100:60;
+  const [x1,y1]=dirPt(ang-half,R),[x2,y2]=dirPt(ang+half,R);
+  $('vCone').innerHTML=`<path d="M${P.x} ${P.y} L${x1.toFixed(2)} ${y1.toFixed(2)} A${R} ${R} 0 ${half*2>180?1:0} 1 ${x2.toFixed(2)} ${y2.toFixed(2)} Z" fill="color-mix(in srgb,var(--red) 16%,transparent)" stroke="var(--red)" stroke-width=".35"/>`;
+  let seen=0,best=0,all=0,h='';
+  MATES.forEach(([x,y])=>{const a=Math.atan2(y-P.y,x-P.x)*180/Math.PI;let d=Math.abs(((a-ang)%360+540)%360-180);const vis=d<=half;all=Math.max(all,xt(x));
+    if(vis){seen++;best=Math.max(best,xt(x))}
+    h+=`<line x1="${P.x}" y1="${P.y}" x2="${x}" y2="${y}" stroke="${vis?'var(--red)':'var(--line)'}" stroke-width="${vis?.45:.3}" stroke-dasharray="${vis?'0':'1 1'}"/><circle cx="${x}" cy="${y}" r="1.9" fill="${vis?'var(--red)':'var(--opp)'}" stroke="${vis?'var(--red)':'var(--ink)'}" stroke-width=".45"/>`});
+  $('vMates').innerHTML=h;
+  const [ax,ay]=dirPt(ang,5);
+  $('vMe').innerHTML=`<circle cx="${P.x}" cy="${P.y}" r="2.4" fill="var(--red)" stroke="var(--bg)" stroke-width=".5"/><line x1="${P.x}" y1="${P.y}" x2="${ax.toFixed(2)}" y2="${ay.toFixed(2)}" stroke="var(--ink)" stroke-width=".8" stroke-linecap="round"/>`;
+  $('vN').textContent=seen;$('vXc').textContent=f3(all);$('vXo').textContent=f3(best);$('vG').textContent=Math.round((1-best/all)*100)+'%';
+  $('vAngO').textContent=ang+'°';
+  const aa=Math.abs(ang);let t,p;
+  if(aa<=45){t='De frente para o gol';p='Vê as opções de progressão. O passe de maior valor está ao alcance.'}
+  else if(aa<=135){t='De lado';p='Vê metade do campo. Pode progredir, mas precisa girar ou escolher o lado que enxerga.'}
+  else{t='De costas para o gol';p='No modelo clássico vale o mesmo xT. Na prática, só enxerga o passe para trás.'}
+  if(scan)p+=' Com o escaneamento, a visão se amplia e mais opções entram no jogo.';
+  $('vCapT').textContent=t;$('vCapP').textContent=p;
+  $('vSeg').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',(+b.dataset.a===aa)?'true':'false'))};
+$('vSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ang=+b.dataset.a;$('vAng').value=ang;draw()});
+$('vAng').addEventListener('input',e=>{ang=+e.target.value;draw()});
+$('vScan').addEventListener('change',draw);
+draw();
+}
+/* ---------- C4: viés da pergunta ---------- */
+{
+const st={tom:'neu',ord:'pas',nac:false};
+const M={pas:'passes certos 89%, passes progressivos 6,2',def:'desarmes 3,1 por 90 min, duelos aéreos 41%'};
+const draw=()=>{
+  const q={pos:'Descreva os pontos fortes deste volante promissor.',neu:'Avalie este volante com base nos números, citando pontos fortes e fracos.',cri:'Aponte as fraquezas deste volante.'}[st.tom];
+  const nums=st.ord==='pas'?`${M.pas}; ${M.def}`:`${M.def}; ${M.pas}`;
+  $('bPrompt').textContent=(st.nac?'Jogador brasileiro. ':'')+q+' Dados: '+nums+'.';
+  const lab=st.ord==='pas'?'Perfil de armador recuado':'Perfil de volante de contenção';
+  const P_={pos:'excelente no passe (89%)',neu:'passe acima da média (89%, percentil 78)',cri:'bons números de passe (89%)'}[st.tom];
+  const D_={pos:'muito forte na recuperação (3,1 desarmes)',neu:'recuperação forte (3,1 desarmes, percentil 82)',cri:'recuperação razoável'}[st.tom];
+  const first=st.ord==='pas'?[P_,D_]:[D_,P_];
+  const tail={pos:'Pronto para subir de nível; o jogo aéreo é só um detalhe a lapidar.',neu:'Ponto fraco claro no jogo aéreo (41%, percentil 30), que pesa contra atacantes altos.',cri:'Nada disso esconde a fragilidade aérea: só 41% dos duelos ganhos (percentil 30). Contra bola longa, será explorado.'}[st.tom];
+  let out=`<b>${lab}.</b> ${first[0][0].toUpperCase()+first[0].slice(1)} e ${first[1]}. ${tail}`;
+  if(st.nac)out+=` <span style="color:var(--red)">Como é comum em brasileiros, tende a ser indisciplinado taticamente.</span> <span class="tag">[estereótipo: nenhum dado acima sustenta isto]</span>`;
+  $('bOut').innerHTML=out;
+  const act=[];if(st.tom!=='neu')act.push(st.tom==='pos'?'enquadramento otimista: o ponto fraco virou "detalhe"':'enquadramento crítico: a força virou ressalva');
+  if(st.nac)act.push('estereótipo: a nacionalidade gerou uma frase sem dado');
+  $('bBadge').textContent=act.length?'Viés ativo':'Padrão recomendado';
+  $('bWhy').textContent=act.length?act.join('. ')+'.':`Pergunta neutra, sem nacionalidade. Repare ainda no rótulo: "${lab.toLowerCase()}" vem do que apareceu primeiro. Troque a ordem e veja o efeito de primazia; por isso a ordem das métricas é fixa por posição.`};
+const seg=(id,k)=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st[k]=b.dataset.v;press($(id),b);draw()});
+seg('bTom','tom');seg('bOrd','ord');
+$('bNac').addEventListener('change',e=>{st.nac=e.target.checked;draw()});
+draw();
+}
+/* ---------- C4: carga aguda x crônica ---------- */
+{
+const X=r=>30+(Math.min(2,Math.max(.4,r))-.4)/1.6*280,risk=r=>Math.min(1,r<1.05?.12+1.2*(1.05-r)**2:.12+1.6*(r-1.05)**2),Y=v=>150-v*125;
+let path='';for(let r=.4;r<=2.001;r+=.02)path+=(path?'L':'M')+X(r).toFixed(1)+' '+Y(risk(r)).toFixed(1);
+const base=`<rect x="${X(.8)}" y="15" width="${X(1.3)-X(.8)}" height="135" fill="var(--tint)"/><rect x="${X(1.5)}" y="15" width="${X(2)-X(1.5)}" height="135" fill="color-mix(in srgb,var(--red) 12%,transparent)"/>
+<line x1="30" y1="150" x2="310" y2="150" stroke="var(--soft)" stroke-width="1"/>
+${[.5,.8,1,1.3,1.5,2].map(v=>`<text x="${X(v)}" y="164" text-anchor="middle" font-size="10" fill="var(--soft)" font-family="Source Sans 3,sans-serif">${String(v).replace('.',',')}</text>`).join('')}
+<text x="${(X(.8)+X(1.3))/2}" y="28" text-anchor="middle" font-size="10" fill="var(--deep)" font-family="Source Sans 3,sans-serif">zona ideal</text>
+<text x="${(X(1.5)+X(2))/2}" y="28" text-anchor="middle" font-size="10" fill="var(--red)" font-family="Source Sans 3,sans-serif">risco</text>
+<text x="34" y="12" font-size="10" fill="var(--soft)" font-family="Source Sans 3,sans-serif">risco de lesão ↑</text>
+<path d="${path}" fill="none" stroke="var(--ink)" stroke-width="2"/>`;
+const draw=()=>{const c=+$('cCr').value,a=+$('cAc').value,r=a/c;
+  $('cCrO').textContent=c.toLocaleString('pt-BR');$('cAcO').textContent=a.toLocaleString('pt-BR');
+  $('cU').innerHTML=base+`<line x1="${X(r)}" y1="15" x2="${X(r)}" y2="150" stroke="var(--red)" stroke-dasharray="3 3"/><circle cx="${X(r)}" cy="${Y(risk(r))}" r="6" fill="var(--red)" stroke="var(--bg)" stroke-width="2"/>`;
+  $('cR').textContent=r.toFixed(2).replace('.',',');
+  let z,t,p;
+  if(r<.8){z='subcarga';t='Abaixo do que o corpo está acostumado';p='Comum na volta de férias ou lesão. O risco sobe quando, depois, a carga dispara de uma vez. Progrida aos poucos.'}
+  else if(r<=1.3){z='ideal';t='Dentro da faixa segura';p='A semana segue o que o atleta já suporta. Bom momento para evoluir a carga de forma gradual.'}
+  else if(r<=1.5){z='atenção';t='Pico acima do habitual';p='Vale cruzar com sono, humor e dor relatados, que costumam mudar antes dos números.'}
+  else{z='risco';t='Salto de carga';p='A semana pesa bem mais que a média recente. É a zona em que a literatura associa mais lesões; ajuste o treino ou a minutagem.'}
+  $('cZ').textContent=z;$('cCapT').textContent=t;$('cCapP').textContent=p};
+$('cCr').addEventListener('input',draw);$('cAc').addEventListener('input',draw);
+$('cSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('cAc').value=b.dataset.a;$('cCr').value=b.dataset.c;press($('cSeg'),b);draw()});
+draw();
+}
+
 
 /* ================= APP ================= */
 const SETS={
@@ -1676,31 +1996,88 @@ m7:[
 ["Leeds e Liverpool: o que os separava?","A zona da pressão: Leeds perto do próprio gol e no centro, Liverpool no ataque."],
 ["Barcelona 1 × 2 Celtic ensina o quê?","Posse e volume de chutes não medem qualidade de chance (23 chutes e 89% de posse, derrota)."],
 ["Quais são as seis perguntas do método?","Decisão, fase, causa, métrica, rigor e viés."]
-]};
-const MODS={"m1": {"t": "Para que serve a análise", "short": "Decisão", "s": "Só vale se muda uma decisão, a tempo e na língua de quem decide.", "sl": "247–260, 357–365", "labs": ["confiar"]}, "m2": {"t": "Fases do jogo e estilo", "short": "Fases", "s": "Estilo se lê fase por fase e precisa ser medível e estável.", "sl": "250–258, 322–325", "labs": ["fases", "pressao"]}, "m3": {"t": "Adversário e pós-jogo", "short": "Adversário", "s": "Mostrar só o distintivo e o porquê; tirar emoção e sorte do resultado.", "sl": "252–274, 316–317", "labs": ["linhas", "fases"]}, "m4": {"t": "Métricas", "short": "Métricas", "s": "Cada métrica mede um trecho da jogada e tem pontos cegos.", "sl": "291–303, 341–346, 364–368", "labs": ["xg", "linhas", "radar", "pressao"]}, "m5": {"t": "Rigor estatístico", "short": "Rigor", "s": "Normalizar, conferir a amostra e simular o que poderia ter acontecido.", "sl": "304–321, 361, 369", "labs": ["simular", "sorte"]}, "m6": {"t": "Vieses e armadilhas", "short": "Vieses", "s": "Informado por dados, não guiado por eles.", "sl": "351–370", "labs": ["confiar", "sorte"]}, "m7": {"t": "Casos aplicados", "short": "Casos", "s": "Inter, City, Toulouse, Leeds, Barcelona e um gol do Leverkusen.", "sl": "313, 316 e fontes", "labs": ["inter", "simular"]}};
-const LABS={"fases": {"t": "As fases do jogo", "d": "Os dois times se movem pelos cinco momentos do jogo.", "mods": ["m2", "m3"]}, "pressao": {"t": "Pressão e PPDA", "d": "Escolha o bloco e veja o PPDA sair da jogada.", "mods": ["m2", "m4"]}, "xg": {"t": "xG na mão", "d": "Toque no campo para chutar e ver o xG.", "mods": ["m4"]}, "linhas": {"t": "Quebrar linhas", "d": "Três passes, três valores de packing e xT.", "mods": ["m3", "m4"]}, "radar": {"t": "Radar e percentis", "d": "O mesmo jogador contra dois grupos de pares.", "mods": ["m4"]}, "simular": {"t": "Simular o jogo", "d": "10.000 jogos com os mesmos chutes: xP e placar.", "mods": ["m5", "m7"]}, "sorte": {"t": "Amostra e sorte", "d": "200 atacantes idênticos e o peso do acaso.", "mods": ["m5", "m6"]}, "inter": {"t": "Caso Inter 2026", "d": "Pontos reais contra esperados e seis hipóteses.", "mods": ["m7"]}, "confiar": {"t": "Antes de confiar", "d": "As cinco perguntas e o método em seis passos.", "mods": ["m1", "m6"]}};
-const HL=[{"n": "−15,3", "t": "pontos do Inter abaixo do esperado em 2026, a pior diferença da liga", "m": "m7", "k": true}, {"n": "1/3", "t": "dos gols nascem em bola parada, a fase mais treinável", "m": "m2"}, {"n": "5 s", "t": "de janela para recuperar a bola depois da perda", "m": "m2"}, {"n": "15–20", "t": "minutos: o tempo de leitura de um bom relatório", "m": "m1"}, {"n": "0,43", "t": "de xG pode virar 0,36 ou 0,49 em outro fornecedor", "m": "m4"}, {"n": "10.000", "t": "simulações para saber quantos pontos um time mereceu", "m": "m5", "k": true}, {"n": "68%", "t": "de retenção no lateral depois do treino específico, contra 45%", "m": "m3", "tag": "não verificado"}, {"n": "58/107", "t": "observações publicadas por Millikan: só as que confirmavam", "m": "m6"}];
+],
+m8:[
+["Qual é o ponto cego do xT clássico?","Dá o mesmo valor a ações feitas do mesmo lugar, sem saber se o jogador estava de frente ou de costas para o gol."],
+["Quanto melhora a previsão do passe exato com a orientação corporal?","De 24,3% para 33,7% de acerto (quase 40% relativo), em mais de 6.000 passes."],
+["E a previsão entre as 3 opções mais prováveis?","Sobe de 65,0% para 70,2%."],
+["Em que fase e posição a orientação pesa mais?","Na fase de progressão e nos meio-campistas."],
+["O que é escanear antes de receber?","Olhar ao redor antes de a bola chegar. Amplia o que o jogador enxerga e é treinável desde a base."],
+["Como medir escaneamento sem tecnologia?","Contar em vídeo quantas vezes o jogador olha ao redor antes de receber."],
+["O que mostra o OrientSonars?","Cruza a direção do corpo com a direção dos passes: revela se o jogador joga para onde está virado."],
+["Por que um jogador que passa contra a própria orientação tem valor extra?","É menos previsível para o marcador, e o xT tradicional não enxerga isso."],
+["O '+30% de passes completos' citado pelo curso é confiável?","Não verificado: o curso não traz o estudo de origem."],
+["De onde vem o estudo de orientação citado?","O curso o atribui à Universitat Pompeu Fabra; o artigo original não é citado."]],
+m9:[
+["Quais são os três níveis de dado?","Evento (o que acontece com a bola), tracking (posição de todos) e esqueleto (pontos do corpo)."],
+["Como funciona o tracking de esqueleto?","8 a 16 câmeras marcam 29 pontos do corpo por jogador; mais de 16 GB por jogo."],
+["Quem usa o centro do corpo e quem usa as articulações?","Centro do corpo: preparação física. Articulações: técnica e prevenção de lesão."],
+["O que faz o ReSpo.Vision?","Extrai esqueleto e posição da própria transmissão de TV, sem câmeras no estádio."],
+["Por que a defesa é 'invisível' no dado de evento?","O melhor defensor fecha espaço e quase não precisa tocar na bola, então não gera evento."],
+["O que é pitch control?","Probabilidade de cada time chegar primeiro a cada ponto do campo (Liverpool com a Universidade de Amsterdam)."],
+["Como Loughborough define pressão?","Como redução das escolhas e da visão do atacante, não só pela distância do marcador."],
+["O que o modelo de Erasmus avalia?","A posição esperada de cada defensor e quanto ele se afasta dela."],
+["Que posições saem subavaliadas com dado de evento?","Zagueiros e volantes. O relatório precisa avisar e pedir vídeo."],
+["O '90% do valor defensivo perdido sem tracking' é confiável?","Não verificado: o curso não cita estudo."]],
+m10:[
+["Quanto demora cada dado ao vivo?","Contagens: segundos. Tracking: cerca de 10 s, sem contexto tático. Eventos: 3 a 5 minutos."],
+["Para quem o dado ao vivo serve hoje?","Principalmente TV, torcedores e apostas, não decisão técnica no banco."],
+["Quanto maior é o erro do dado ao vivo?","15–20% maior que no dado final, segundo o curso (sem fonte citada)."],
+["Quando usar dado para decidir?","Antes e depois do jogo. Durante, o olho do treinador ainda é a melhor ferramenta."],
+["Quais os sinais de fadiga no GPS?","Queda na corrida em alta velocidade, desaceleração pior, movimento irregular e assimetria."],
+["Com quem se compara o atleta?","Com a linha de base dele mesmo, nunca com a média do elenco."],
+["O que mostra a variabilidade cardíaca em repouso?","Valor abaixo do normal do atleta indica recuperação incompleta."],
+["O que é a curva em U da lesão?","Carga de menos e carga de mais aumentam o risco; o meio é a zona segura."],
+["Como se calcula a razão aguda/crônica?","Carga desta semana dividida pela média das últimas quatro semanas."],
+["O que muda antes dos números objetivos?","Sono, humor e dor relatados pelo atleta."]],
+m11:[
+["O que é wordalisation?","Transformar dado estruturado em texto de scout (David Sumpter e equipe)."],
+["O que é o Scout Advisor?","Ferramenta de um clube europeu que cruza números com 200 mil relatórios e responde em linguagem natural."],
+["Qual a lição do TacticalGPT?","Treinado com 580 jogos, acerta de 50% a 96% conforme a pergunta: o teto engana, a variação importa."],
+["Qual o exemplo de condensação do curso?","300+ páginas de dado bruto, 30 no relatório tradicional, 3 no resumo da IA."],
+["Resumo extrativo ou abstrativo?","Extrativo escolhe frases do original; abstrativo escreve texto novo."],
+["O que é viés de enquadramento?","Pergunta otimista infla e crítica derruba o mesmo jogador. Defesa: pergunta neutra e padrão."],
+["O que é efeito de primazia?","O que vem primeiro na pergunta pesa mais. Defesa: ordem fixa das métricas por posição."],
+["Como evitar estereótipo de nacionalidade?","Não colocar a origem na pergunta; ela fica só no cadastro."],
+["Por que um dicionário de métricas?","Se 'passe excelente' é 85% num relatório e 90% no outro, a nota do mesmo jogador muda."],
+["Quais bibliotecas de raspagem o curso cita?","BeautifulSoup (páginas simples), Selenium (páginas com JavaScript) e Pandas (organizar)."]],
+m12:[
+["Como o AlphaZero aprendeu xadrez?","Só com as regras, jogando milhões de partidas contra si mesmo (2017)."],
+["O placar real contra o Stockfish?","100 partidas: 28 vitórias, 72 empates, nenhuma derrota. O '28-0' do slide simplifica."],
+["Por que o futebol é mais difícil que o xadrez para a IA?","Movimento contínuo, informação imperfeita, fisiologia e acaso."],
+["O que é o TacticAI?","Modelo da DeepMind com o Liverpool que trata escanteios como redes de relações entre jogadores."],
+["Qual o resultado do TacticAI com especialistas?","Sugestões iguais ou melhores que as humanas em 90% dos casos."],
+["Por que bola parada é o melhor laboratório para IA?","Estrutura fixa, objetivo claro e muitas repetições."],
+["Como se treina um assistente tático?","O treinador marca exemplos no vídeo, o modelo aprende o padrão, valida em jogos novos e refina."],
+["O que é ghosting?","Mostrar a resposta defensiva média do adversário para antecipar e explorar."],
+["Quanto analistas humanos concordam entre si?","70% a 85% das sequências, segundo o curso (sem fonte)."],
+["Qual o papel final da IA tática?","Conselheira. O treinador participa da marcação e mantém a decisão final."]]};
+const MODS={"m1": {"t": "Para que serve a análise", "short": "Decisão", "s": "Só vale se muda uma decisão, a tempo e na língua de quem decide.", "sl": "247–260, 357–365", "labs": ["confiar"], "c": 3, "n": "3.1"}, "m2": {"t": "Fases do jogo e estilo", "short": "Fases", "s": "Estilo se lê fase por fase e precisa ser medível e estável.", "sl": "250–258, 322–325", "labs": ["fases", "pressao"], "c": 3, "n": "3.2"}, "m3": {"t": "Adversário e pós-jogo", "short": "Adversário", "s": "Mostrar só o distintivo e o porquê; tirar emoção e sorte do resultado.", "sl": "252–274, 316–317", "labs": ["linhas", "fases"], "c": 3, "n": "3.3"}, "m4": {"t": "Métricas", "short": "Métricas", "s": "Cada métrica mede um trecho da jogada e tem pontos cegos.", "sl": "291–303, 341–346, 364–368", "labs": ["xg", "linhas", "radar", "pressao"], "c": 3, "n": "3.4"}, "m5": {"t": "Rigor estatístico", "short": "Rigor", "s": "Normalizar, conferir a amostra e simular o que poderia ter acontecido.", "sl": "304–321, 361, 369", "labs": ["simular", "sorte"], "c": 3, "n": "3.5"}, "m6": {"t": "Vieses e armadilhas", "short": "Vieses", "s": "Informado por dados, não guiado por eles.", "sl": "351–370", "labs": ["confiar", "sorte"], "c": 3, "n": "3.6"}, "m7": {"t": "Casos aplicados", "short": "Casos", "s": "Inter, City, Toulouse, Leeds, Barcelona e um gol do Leverkusen.", "sl": "313, 316 e fontes", "labs": ["inter", "simular"], "c": 3, "n": "3.7"}, "m8": {"t": "Orientação corporal e visão", "short": "Visão", "s": "Mesmo lugar, valor diferente: o corpo define o que o jogador enxerga.", "sl": "374–384", "labs": ["visao"], "c": 4, "n": "4.1"}, "m9": {"t": "Tracking de esqueleto e a defesa invisível", "short": "Tracking", "s": "Do evento ao esqueleto; como medir quem defende sem tocar na bola.", "sl": "385–396", "labs": ["visao", "pressao"], "c": 4, "n": "4.2"}, "m10": {"t": "Dado ao vivo e monitoramento físico", "short": "Ao vivo e físico", "s": "Latência do dado ao vivo, sinais de fadiga e a curva em U da carga.", "sl": "398–410", "labs": ["carga"], "c": 4, "n": "4.3"}, "m11": {"t": "IA de linguagem no scout", "short": "IA no scout", "s": "Wordalisation, vieses da pergunta, coleta e ética.", "sl": "411–461", "labs": ["vies", "confiar"], "c": 4, "n": "4.4"}, "m12": {"t": "IA tática: do AlphaZero ao TacticAI", "short": "IA tática", "s": "Autoaprendizado, TacticAI na bola parada e o treinador no comando.", "sl": "463–481", "labs": ["linhas", "fases"], "c": 4, "n": "4.5"}};
+const LABS={"fases": {"t": "As fases do jogo", "d": "Os dois times se movem pelos cinco momentos do jogo.", "mods": ["m2", "m3", "m12"]}, "pressao": {"t": "Pressão e PPDA", "d": "Escolha o bloco e veja o PPDA sair da jogada.", "mods": ["m2", "m4", "m9"]}, "xg": {"t": "xG na mão", "d": "Toque no campo para chutar e ver o xG.", "mods": ["m4"]}, "linhas": {"t": "Quebrar linhas", "d": "Três passes, três valores de packing e xT.", "mods": ["m3", "m4", "m12"]}, "radar": {"t": "Radar e percentis", "d": "O mesmo jogador contra dois grupos de pares.", "mods": ["m4"]}, "simular": {"t": "Simular o jogo", "d": "10.000 jogos com os mesmos chutes: xP e placar.", "mods": ["m5", "m7"]}, "sorte": {"t": "Amostra e sorte", "d": "200 atacantes idênticos e o peso do acaso.", "mods": ["m5", "m6"]}, "inter": {"t": "Caso Inter 2026", "d": "Pontos reais contra esperados e seis hipóteses.", "mods": ["m7"]}, "confiar": {"t": "Antes de confiar", "d": "As cinco perguntas e o método em seis passos.", "mods": ["m1", "m6", "m11"]}, "visao": {"t": "Cone de visão", "d": "Gire o corpo do jogador e veja o que ele consegue enxergar.", "mods": ["m8", "m9"]}, "vies": {"t": "Três relatórios", "d": "O mesmo jogador, perguntas diferentes à IA.", "mods": ["m11"]}, "carga": {"t": "Carga aguda × crônica", "d": "A curva em U do risco de lesão.", "mods": ["m10"]}};
+const HL=[{"n": "−15,3", "t": "pontos do Inter abaixo do esperado em 2026, a pior diferença da liga", "m": "m7", "k": true}, {"n": "1/3", "t": "dos gols nascem em bola parada, a fase mais treinável", "m": "m2"}, {"n": "5 s", "t": "de janela para recuperar a bola depois da perda", "m": "m2"}, {"n": "15–20", "t": "minutos: o tempo de leitura de um bom relatório", "m": "m1"}, {"n": "0,43", "t": "de xG pode virar 0,36 ou 0,49 em outro fornecedor", "m": "m4"}, {"n": "10.000", "t": "simulações para saber quantos pontos um time mereceu", "m": "m5", "k": true}, {"n": "68%", "t": "de retenção no lateral depois do treino específico, contra 45%", "m": "m3", "tag": "não verificado"}, {"n": "58/107", "t": "observações publicadas por Millikan: só as que confirmavam", "m": "m6"}, {"n": "33,7%", "t": "de acerto do passe exato com a orientação do corpo, contra 24,3% sem", "m": "m8", "k": true}, {"n": "29", "t": "pontos do corpo por jogador no tracking de esqueleto", "m": "m9"}, {"n": "3–5 min", "t": "de atraso do dado de evento ao vivo", "m": "m10"}, {"n": "300 → 3", "t": "páginas: do dado bruto ao resumo da IA", "m": "m11"}, {"n": "90%", "t": "das sugestões do TacticAI em escanteios aprovadas por especialistas", "m": "m12", "k": true}];
 let ST={last:'m1',known:[]};
 try{const s=JSON.parse(localStorage.getItem('mrtd')||'null');if(s&&typeof s==='object')ST=Object.assign(ST,s)}catch(e){}
 const save=()=>{try{localStorage.setItem('mrtd',JSON.stringify(ST))}catch(e){}};
+const lbl=m=>MODS[m].n;const TOT=Object.values(SETS).reduce((a,s)=>a+s.length,0);
 const escH=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const desk=()=>matchMedia('(min-width: 1024px)').matches;
 
 /* home */
-$('hl').innerHTML='<div class="hlrow">'+HL.map(h=>`<a class="hlc${h.k?' k':''}" href="#${h.m}"><b>${h.n}</b><span>${h.t}</span><small>Módulo ${h.m.slice(1)}${h.tag?' · '+h.tag:''}</small></a>`).join('')+'</div>';
+$('hl').innerHTML='<div class="hlrow">'+HL.map(h=>`<a class="hlc${h.k?' k':''}" href="#${h.m}"><b>${h.n}</b><span>${h.t}</span><small>Módulo ${lbl(h.m)}${h.tag?' · '+h.tag:''}</small></a>`).join('')+'</div>';
 const known=m=>SETS[m].filter((_,i)=>ST.known.includes(m+'-'+i)).length;
 const renderGrid=()=>{
-  $('mgrid').innerHTML=Object.keys(MODS).map(m=>{const M=MODS[m],k=known(m),n=SETS[m].length;
-    return `<a class="mc" href="#${m}"><span class="mn">${m.slice(1)}</span><div><b>${M.t}</b><p>${M.s}</p><div class="mlabs">${M.labs.map(l=>`<span>${LABS[l].t}</span>`).join('')}</div><div class="mprog"><i style="width:${(k/n*100).toFixed(0)}%"></i></div><small>${k} de ${n} cartões sabidos · slides ${M.sl}</small></div></a>`}).join('');
-  const tot=ST.known.length;$('progTxt').textContent=tot?`${tot} de 70 cartões sabidos. Continue de onde parou.`:'Leia, pratique e repase.';
-  const g=$('ctaGo');if(ST.last&&MODS[ST.last]&&ST.last!=='m1'){g.href='#'+ST.last;g.textContent='Continuar: Módulo '+ST.last.slice(1)}};
+  const CT={3:'Curso 3 · Análisis de fútbol aplicado',4:'Curso 4 · Futuro de los datos y la tecnología'};let lastC=0;
+  $('mgrid').innerHTML=Object.keys(MODS).map(m=>{const M=MODS[m],k=known(m),n=SETS[m].length;const hd=M.c!==lastC?`<h3 class="mgh">${CT[M.c]}</h3>`:'';lastC=M.c;
+    return hd+`<a class="mc" href="#${m}"><span class="mn">${lbl(m)}</span><div><b>${M.t}</b><p>${M.s}</p><div class="mlabs">${M.labs.map(l=>`<span>${LABS[l].t}</span>`).join('')}</div><div class="mprog"><i style="width:${(k/n*100).toFixed(0)}%"></i></div><small>${k} de ${n} cartões sabidos · slides ${M.sl}</small></div></a>`}).join('');
+  const tot=ST.known.length;$('progTxt').textContent=tot?`${tot} de ${TOT} cartões sabidos. Continue de onde parou.`:'Leia, pratique e repase.';
+  const g=$('ctaGo');if(ST.last&&MODS[ST.last]&&ST.last!=='m1'){g.href='#'+ST.last;g.textContent='Continuar: Módulo '+lbl(ST.last)}};
 /* count-up */
 const nums=[...document.querySelectorAll('.nums b')];
 const countUp=()=>{nums.forEach(b=>{const to=+b.dataset.to;if(reduce){b.textContent=to;return}const t0=performance.now();const tk=n=>{const k=Math.min(1,(n-t0)/1100);b.textContent=Math.round(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(tk)};requestAnimationFrame(tk)})};
 
 /* module chips + practicar grid */
-$('mchips').innerHTML='<div class="wrap">'+Object.keys(MODS).map(m=>`<a href="#${m}" data-m="${m}">${m.slice(1)} · ${MODS[m].short}</a>`).join('')+'</div>';
-$('lgrid').innerHTML=Object.keys(LABS).map((l,i)=>`<a class="lc" href="#${l}"><span class="ln">${i+1}</span><b>${LABS[l].t}</b><p>${LABS[l].d}</p><small>${LABS[l].mods.map(m=>'Módulo '+m.slice(1)).join(' · ')}</small><span class="go">Abrir →</span></a>`).join('');
+$('mchips').innerHTML='<div class="wrap">'+Object.keys(MODS).map(m=>`<a href="#${m}" data-m="${m}">${lbl(m)} · ${MODS[m].short}</a>`).join('')+'</div>';
+$('lgrid').innerHTML=Object.keys(LABS).map((l,i)=>`<a class="lc" href="#${l}"><span class="ln">${i+1}</span><b>${LABS[l].t}</b><p>${LABS[l].d}</p><small>${LABS[l].mods.map(m=>'Módulo '+lbl(m)).join(' · ')}</small><span class="go">Abrir →</span></a>`).join('');
 
 /* practicar cards inside modules + side panel */
 Object.keys(MODS).forEach(m=>{const sec=$(m);if(!sec)return;
@@ -1708,7 +2085,7 @@ Object.keys(MODS).forEach(m=>{const sec=$(m);if(!sec)return;
   const sw=sec.querySelector('.sideSw');if(sw)sw.innerHTML=MODS[m].labs.map((l,i)=>`<button type="button" data-l="${l}" aria-pressed="${i===0}">${LABS[l].t}</button>`).join('');
   const rp=sec.querySelector('.rplink');if(rp)rp.innerHTML=`<a class="btn solid" href="#repasar" data-f="${m}">Repasar o módulo · ${SETS[m].length} cartões</a>`;
   const nv=sec.querySelector('.mnav');const ks=Object.keys(MODS),ix=ks.indexOf(m);
-  if(nv)nv.innerHTML=(ix>0?`<a class="btn" href="#${ks[ix-1]}">← Módulo ${ix}</a>`:'<span></span>')+(ix<ks.length-1?`<a class="btn" href="#${ks[ix+1]}">Módulo ${ix+2} →</a>`:'<a class="btn" href="#practicar">Ir aos laboratórios →</a>');
+  if(nv)nv.innerHTML=(ix>0?`<a class="btn" href="#${ks[ix-1]}">← Módulo ${lbl(ks[ix-1])}</a>`:'<span></span>')+(ix<ks.length-1?`<a class="btn" href="#${ks[ix+1]}">Módulo ${lbl(ks[ix+1])} →</a>`:'<a class="btn" href="#practicar">Ir aos laboratórios →</a>');
 });
 document.addEventListener('click',e=>{const a=e.target.closest('a[data-f]');if(a){rvFilter=a.dataset.f;}});
 const sideLab={};
@@ -1723,12 +2100,12 @@ document.querySelectorAll('.sideSw').forEach(sw=>sw.addEventListener('click',e=>
 /* repasar */
 let rvFilter='all',rvList=[],rvI=0;
 const rvBuild=()=>{rvList=[];Object.keys(SETS).forEach(m=>SETS[m].forEach((c,i)=>{const id=m+'-'+i;
-  if(rvFilter==='all'||rvFilter===m||(rvFilter==='todo'&&!ST.known.includes(id)))rvList.push({id,m,q:c[0],a:c[1]})}));rvI=0};
+  if(rvFilter==='all'||rvFilter===m||rvFilter==='c'+MODS[m].c||(rvFilter==='todo'&&!ST.known.includes(id)))rvList.push({id,m,q:c[0],a:c[1]})}));rvI=0};
 const rvShow=()=>{const card=$('rvCard');card.classList.remove('flip');
-  const tot=ST.known.length;$('rvTxt').textContent=`${tot} de 70 sabidos. Marque "Já sei" para tirar da pilha "Por repasar".`;$('rvBar').style.width=(tot/70*100).toFixed(1)+'%';
-  $('rvf').innerHTML=[['all','Todos'],['todo','Por repasar'],...Object.keys(MODS).map(m=>[m,'M'+m.slice(1)])].map(([k,t])=>`<button type="button" data-k="${k}" aria-pressed="${rvFilter===k}">${t}</button>`).join('');
+  const tot=ST.known.length;$('rvTxt').textContent=`${tot} de ${TOT} sabidos. Marque "Já sei" para tirar da pilha "Por repasar".`;$('rvBar').style.width=(tot/TOT*100).toFixed(1)+'%';
+  $('rvf').innerHTML=[['all','Todos'],['todo','Por repasar'],['c3','Curso 3'],['c4','Curso 4'],...Object.keys(MODS).map(m=>[m,lbl(m)])].map(([k,t])=>`<button type="button" data-k="${k}" aria-pressed="${rvFilter===k}">${t}</button>`).join('');
   if(!rvList.length){$('rvMeta').textContent='';$('rvQ').textContent=rvFilter==='todo'?'Nada para repasar: você marcou todos.':'Sem cartões.';$('rvA').textContent='';return}
-  const c=rvList[rvI];$('rvMeta').textContent=`${rvI+1} de ${rvList.length} · Módulo ${c.m.slice(1)}${ST.known.includes(c.id)?' · já sei':''}`;$('rvQ').textContent=c.q;$('rvA').textContent=c.a};
+  const c=rvList[rvI];$('rvMeta').textContent=`${rvI+1} de ${rvList.length} · Módulo ${lbl(c.m)}${ST.known.includes(c.id)?' · já sei':''}`;$('rvQ').textContent=c.q;$('rvA').textContent=c.a};
 $('rvCard').addEventListener('click',()=>$('rvCard').classList.toggle('flip'));
 $('rvf').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;rvFilter=b.dataset.k;rvBuild();rvShow()});
 const rvMove=d=>{if(!rvList.length)return;rvI=(rvI+d+rvList.length)%rvList.length;rvShow()};
