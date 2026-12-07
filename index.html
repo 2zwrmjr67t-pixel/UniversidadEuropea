@@ -213,6 +213,79 @@ body.inmod .mchips{display:block}
 
 #cSeg{border-radius:14px}
 
+/* ---- apresentação ---- */
+.pres{position:fixed;inset:0;z-index:60;background:var(--paper,#FBF8F6);display:flex;flex-direction:column;--pp:#FBF8F6;--pink:#1A1415}
+.pbar{height:4px;background:color-mix(in srgb,var(--red) 18%,transparent);flex:none}
+.pbar i{display:block;height:100%;background:var(--red);transition:width .35s}
+.pclose{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:14px;z-index:3;width:44px;height:44px;border-radius:50%;border:1px solid rgba(128,128,128,.4);background:rgba(255,255,255,.12);color:inherit;font:600 18px "Source Sans 3",sans-serif;cursor:pointer}
+.pdeck{position:relative;flex:1;overflow:hidden}
+.ps{position:absolute;inset:0;display:none;flex-direction:column;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:clamp(28px,6vw,96px) clamp(20px,7vw,128px) clamp(24px,4vw,56px);padding-top:calc(clamp(28px,6vw,96px) + env(safe-area-inset-top,0px));background:#FBF8F6;color:#1A1415}
+.ps.on{display:flex}
+.ps.red{background:#C8102E;color:#FBF8F6}
+.ps.dark{background:#1A1415;color:#F3EAEA}
+.pe{margin:0 0 14px;font:700 clamp(13px,1.4vw,18px) "Source Sans 3",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#C8102E;padding-right:56px}
+.ps.red .pe{color:#FFE1E5}.ps.dark .pe{color:#FF8A96}
+.ps h1{font:700 clamp(40px,7.5vw,96px)/1 "Cormorant Garamond",Georgia,serif;margin:auto 0 0;max-width:15ch;color:inherit}
+.ps h2{font:700 clamp(30px,5vw,64px)/1.05 "Cormorant Garamond",Georgia,serif;margin:0 0 clamp(20px,3.5vw,48px);max-width:24ch;color:inherit}
+.ps h3{font:700 clamp(17px,1.7vw,24px)/1.2 "Source Sans 3",sans-serif;margin:0 0 6px;color:inherit}
+.plead{font:400 clamp(18px,2vw,28px)/1.4 "Source Serif 4",Georgia,serif;margin:clamp(18px,3vw,40px) 0 0;max-width:46ch}
+.pstat{font:700 clamp(34px,6.4vw,88px)/1.05 "Cormorant Garamond",Georgia,serif;margin:auto 0 0;max-width:20ch}
+.ps.red .pstat+.plead,.ps.dark .pstat+.ptags{margin-bottom:auto}
+.pfoot{display:flex;flex-wrap:wrap;gap:8px 32px;margin-top:auto;padding-top:32px;font:600 clamp(14px,1.4vw,18px) "Source Sans 3",sans-serif;opacity:.85}
+.psrc{margin:auto 0 0;padding-top:24px;font:clamp(13px,1.2vw,16px) "Source Sans 3",sans-serif;opacity:.7}
+.pcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:clamp(12px,2vw,28px)}
+.pc{background:#FFFDFC;border-top:5px solid #C8102E;padding:clamp(16px,2vw,32px);color:#1A1415}
+.pc b{display:block;font:700 clamp(30px,3.6vw,52px)/1 "Cormorant Garamond",Georgia,serif;color:#C8102E;margin-bottom:10px}
+.pc p{margin:0;font:clamp(15px,1.4vw,19px)/1.4 "Source Sans 3",sans-serif;color:#5A4E4F}
+.pc.off{border-top-color:#E6D8D9}.pc.off b{color:#B5A7A8}
+.ps.dark .pc{background:#2A2122;color:#F3EAEA;border-top-color:#FF5B6B}.ps.dark .pc p{color:#D9CACB}
+.psplit{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,80px);align-items:center;flex:1}
+@media(max-width:760px){.psplit{grid-template-columns:1fr;align-items:start}}
+.pcol{display:flex;flex-direction:column;gap:clamp(10px,1.6vw,20px)}.pcol .plead{margin-top:0}
+.pbig{font:700 clamp(84px,15vw,200px)/.9 "Cormorant Garamond",Georgia,serif;color:#C8102E;margin:0;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ps.red .pbig,.ps.dark .pbig{color:inherit}
+.pcap{font:clamp(17px,1.9vw,26px)/1.35 "Source Sans 3",sans-serif;margin:14px 0 0;max-width:30ch}
+.pli{margin:0;padding:10px 0 10px 16px;border-left:3px solid currentColor;font:clamp(16px,1.6vw,22px)/1.35 "Source Sans 3",sans-serif;opacity:.95}
+.psteps{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pst{background:#FFFDFC;border:2px solid #E6D8D9;padding:clamp(12px,1.6vw,22px);font:600 clamp(16px,1.7vw,22px)/1.2 "Source Sans 3",sans-serif}
+.pst small{display:block;font-size:.72em;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#C8102E;margin-bottom:4px}
+.pst.hot{background:#C8102E;border-color:#C8102E;color:#FBF8F6}.pst.hot small{color:#FFE1E5}
+.pst.dash{grid-column:1/-1;border-style:dashed;border-color:#C8102E}
+.ptab{display:flex;flex-direction:column;font:clamp(14px,1.5vw,21px)/1.35 "Source Sans 3",sans-serif}
+.ptr{display:grid;grid-template-columns:minmax(80px,.5fr) 1fr 1fr;gap:16px;padding:clamp(8px,1.1vw,14px) 0;border-bottom:1px solid #E6D8D9}
+.ptr.th{font-weight:700;color:#5A4E4F;border-bottom:2px solid #C8102E;font-size:.85em}
+.ptr b{color:#C8102E}
+@media(max-width:600px){.ptr{grid-template-columns:1fr;gap:2px}.ptr.th{display:none}.ptr span:last-child{color:#7A6D6E}}
+.pbars{display:flex;flex-direction:column;gap:12px}
+.pbars small{font:700 clamp(12px,1.2vw,15px) "Source Sans 3",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#5A4E4F;margin-top:10px}
+.pbr{display:grid;grid-template-columns:minmax(110px,9em) 1fr 4.5em;gap:12px;align-items:center;font:clamp(14px,1.5vw,20px) "Source Sans 3",sans-serif}
+.pbr i{height:clamp(16px,2vw,30px);background:#F5EAEA;display:block}
+.pbr u{display:block;height:100%;background:#9C8F90;transform-origin:0 50%;animation:pgrow .8s .2s ease-out both}
+.pbr.on u{background:#C8102E}.pbr b{text-align:right;font-size:1.15em}
+@keyframes pgrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.ptags{display:flex;flex-wrap:wrap;gap:10px;margin-top:clamp(24px,4vw,56px)}
+.ptags span{font:600 clamp(14px,1.5vw,19px) "Source Sans 3",sans-serif;border:1px solid rgba(255,255,255,.35);padding:8px 14px;border-radius:999px}
+.pflow{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:clamp(16px,2.5vw,32px)}
+.pflow span{flex:1 1 auto;text-align:center;font:600 clamp(14px,1.5vw,20px) "Source Sans 3",sans-serif;padding:12px 14px;border:2px solid #E6D8D9;background:#FFFDFC}
+.pflow span.hot{background:#C8102E;border-color:#C8102E;color:#FBF8F6}
+.plab{display:inline-block;margin-top:clamp(16px,2.5vw,28px);font:700 clamp(15px,1.5vw,19px) "Source Sans 3",sans-serif;color:#C8102E;text-decoration:none;border-bottom:2px solid currentColor;align-self:flex-start}
+.ps.red .plab,.ps.dark .plab{color:inherit}
+.pnav{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px clamp(14px,4vw,40px) calc(10px + env(safe-area-inset-bottom,0px));background:#FBF8F6;border-top:1px solid #E6D8D9}
+.pnav span{font:600 15px "Source Sans 3",sans-serif;color:#5A4E4F;font-variant-numeric:tabular-nums}
+.pbtn{font:700 16px "Source Sans 3",sans-serif;min-height:48px;padding:0 20px;border-radius:999px;border:1.5px solid #C8102E;background:#FFFDFC;color:#C8102E;cursor:pointer}
+.pbtn.solid{background:#C8102E;color:#FBF8F6}
+.pbtn:disabled{opacity:.35;cursor:default}
+.ps.on .pa{animation:prise .55s ease-out both}
+.ps.on .d2{animation-delay:.12s}.ps.on .d3{animation-delay:.24s}.ps.on .d4{animation-delay:.36s}.ps.on .d5{animation-delay:.48s}
+@keyframes prise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.ps.on .pa,.pbr u{animation:none}}
+.cbtn.pres-go{border-color:#fff}
+.ps .plead,.ps .pcap,.ps .pli,.ps .pstat{color:#1A1415}
+.ps.red .plead,.ps.red .pcap,.ps.red .pli,.ps.red .pstat{color:#FBF8F6}
+.ps.dark .plead,.ps.dark .pcap,.ps.dark .pli,.ps.dark .pstat{color:#F3EAEA}
+.ps .pc .plead{color:inherit}
+@media(max-width:760px){.psplit{flex:none}}
+
 /* ---- module content ---- */
 .kicker{color:var(--red);font:700 14px "Source Sans 3",sans-serif;margin:0}
 .kw{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
@@ -407,6 +480,7 @@ input[type=range]{width:100%;height:40px;accent-color:var(--red)}
     <a href="#modulos" data-t="mod">Módulos</a>
     <a href="#practicar" data-t="practicar">Practicar</a>
     <a href="#repasar" data-t="repasar">Repasar</a>
+    <a href="#apresentar" data-t="apresentar">Apresentar</a>
   </nav>
   <span class="cbadge">2 de 4 cursos</span>
 </header>
@@ -420,6 +494,7 @@ input[type=range]{width:100%;height:40px;accent-color:var(--red)}
       <p class="csub"><span>Cursos 3 y 4</span>Análisis de fútbol aplicado y el futuro de los datos y la tecnología</p>
       <div class="ccta">
         <a class="cbtn solid" id="ctaGo" href="#m1">Empezar: Módulo 1</a>
+        <a class="cbtn pres-go" href="#apresentar">▶ Apresentar</a>
         <a class="cbtn" href="#practicar">Practicar</a>
       </div>
       <div class="nums">
@@ -1312,6 +1387,200 @@ input[type=range]{width:100%;height:40px;accent-color:var(--red)}
   </div>
 </div></footer>
 
+<div class="pres" id="pres" role="dialog" aria-modal="true" aria-label="Apresentação" hidden>
+<div class="pbar"><i id="pBar"></i></div>
+<button class="pclose" id="pClose" type="button" aria-label="Fechar apresentação">✕</button>
+<div class="pdeck" id="pDeck">
+
+<section class="ps red">
+  <p class="pe">Escuela Universitaria Real Madrid · Universidad Europea</p>
+  <h1 class="pa">Máximo rendimiento y tecnología en el deporte</h1>
+  <p class="plead pa d2">Como os dados entram na decisão do futebol: dois cursos, doze módulos, doze laboratórios.</p>
+  <div class="pfoot pa d3"><span>Curso 3 · Análisis de fútbol aplicado</span><span>Curso 4 · Futuro de los datos y la tecnología</span></div>
+</section>
+
+<section class="ps">
+  <p class="pe">A especialização</p>
+  <h2 class="pa">Quatro cursos, do histórico ao futuro</h2>
+  <div class="pcards">
+    <div class="pc off pa"><b>1</b><h3>¿Cómo hemos llegado hasta aquí?</h3><p>O desenvolvimento da analítica. A cursar.</p></div>
+    <div class="pc off pa d2"><b>2</b><h3>Conceptos imprescindibles</h3><p>Requisitos para a análise. A cursar.</p></div>
+    <div class="pc pa d3"><b>3</b><h3>Análisis de fútbol aplicado</h3><p>Fases, métricas, rigor e casos reais. Concluído.</p></div>
+    <div class="pc pa d4"><b>4</b><h3>Futuro de los datos y la tecnología</h3><p>Tracking, IA de linguagem e IA tática. Concluído.</p></div>
+  </div>
+</section>
+
+<section class="ps red">
+  <p class="pe">A ideia que atravessa os dois cursos</p>
+  <p class="pstat pa">Análise só vale se muda uma decisão, a tempo e na língua de quem decide.</p>
+  <p class="plead pa d3">Um bom relatório se lê em 15 a 20 minutos. O resto é arquivo.</p>
+</section>
+
+<section class="ps">
+  <p class="pe">Curso 3 · Ler o jogo</p>
+  <h2 class="pa">Estilo se lê fase por fase</h2>
+  <div class="psplit">
+    <div class="psteps">
+      <div class="pst hot pa"><small>Com bola</small>Ataque organizado</div>
+      <div class="pst pa d2"><small>Perdeu</small>Transição defensiva</div>
+      <div class="pst pa d3"><small>Recuperou</small>Transição ofensiva</div>
+      <div class="pst pa d4"><small>Sem bola</small>Defesa organizada</div>
+      <div class="pst dash pa d5"><small>Fora do ciclo</small>Bola parada ofensiva e defensiva</div>
+    </div>
+    <div><p class="pbig pa">1/3</p><p class="pcap">dos gols nascem em bola parada, a fase mais treinável do jogo.</p></div>
+  </div>
+  <p class="psrc">Curso 3, módulo 2 · Plakias et al., 2024</p>
+</section>
+
+<section class="ps">
+  <p class="pe">Curso 3 · Medir</p>
+  <h2 class="pa">Cada métrica mede um trecho e tem um ponto cego</h2>
+  <div class="ptab pa">
+    <div class="ptr th"><span>Métrica</span><span>O que mede</span><span>Ponto cego</span></div>
+    <div class="ptr"><b>xG</b><span>Chance de um chute virar gol</span><span>Não vê a qualidade de quem chuta</span></div>
+    <div class="ptr"><b>xA</b><span>O xG do chute que o passe gerou</span><span>Depende de alguém finalizar</span></div>
+    <div class="ptr"><b>xT</b><span>Ameaça ganha ao levar a bola adiante</span><span>Cego à orientação do corpo</span></div>
+    <div class="ptr"><b>xP</b><span>Pontos que o jogo merecia</span><span>Trata cada chute como isolado</span></div>
+    <div class="ptr"><b>Packing</b><span>Adversários superados por um passe</span><span>Não diz se a jogada rendeu</span></div>
+    <div class="ptr"><b>PPDA</b><span>Passes do rival por ação defensiva</span><span>Muda com placar e adversário</span></div>
+  </div>
+  <p class="psrc">O mesmo chute pode valer 0,43, 0,36 ou 0,49 de xG conforme o fornecedor</p>
+</section>
+
+<section class="ps">
+  <p class="pe">Curso 3 · Rigor</p>
+  <h2 class="pa">Separar sorte de desempenho</h2>
+  <div class="psplit">
+    <div><p class="pbig pa">10.000</p><p class="pcap">simulações do mesmo jogo, com os mesmos chutes, dizem quantos pontos o time mereceu.</p></div>
+    <div class="pcol">
+      <div class="pc pa"><h3>Regressão à média</h3><p>Quem finaliza muito acima do xG tende a voltar ao normal. Não pague pelo pico.</p></div>
+      <div class="pc pa d2"><h3>Amostra mínima</h3><p>Poucos jogos produzem números extremos por acaso.</p></div>
+      <div class="pc pa d3"><h3>Percentil contra pares</h3><p>Mesma posição e liga, limitado entre os percentis 5 e 95.</p></div>
+    </div>
+  </div>
+  <p class="psrc">Curso 3, módulo 5 · Monte Carlo (Raychaudhuri, 2008)</p>
+</section>
+
+<section class="ps dark">
+  <p class="pe">Curso 3 · Caso aplicado</p>
+  <h2 class="pa">O Inter de 2026 pelos números</h2>
+  <div class="psplit">
+    <div><p class="pbig pa">−15,3</p><p class="pcap">pontos abaixo do esperado pelo xP no Brasileirão, a maior diferença da liga.</p></div>
+    <div class="pcol">
+      <p class="plead">Antes de culpar o azar, quatro checagens:</p>
+      <p class="pli pa">Finalização: os atacantes estão abaixo do próprio histórico?</p>
+      <p class="pli pa d2">Goleiro: o gol sofrido está acima do xG contra?</p>
+      <p class="pli pa d3">Bola parada: quanto dos pontos perdidos nasce dela?</p>
+      <p class="pli pa d4">Amostra: a diferença resiste a mais jogos?</p>
+    </div>
+  </div>
+  <p class="psrc">@DataFutebol, “Brasileirão em dados”, 2026</p>
+</section>
+
+<section class="ps">
+  <p class="pe">Curso 3 · Confiar</p>
+  <h2 class="pa">Informado por dados, não guiado por eles</h2>
+  <div class="pcards">
+    <div class="pc pa"><b>58/107</b><h3>Confirmação</h3><p>Millikan publicou só as observações que confirmavam a hipótese.</p></div>
+    <div class="pc pa d2"><b>1º</b><h3>Ancoragem</h3><p>O primeiro número visto vira a régua dos outros.</p></div>
+    <div class="pc pa d3"><b>Eixo</b><h3>Gráfico enganoso</h3><p>Eixo fora do zero transforma diferença pequena em abismo.</p></div>
+  </div>
+  <p class="plead pa d4">Antes de recomendar: de onde vem o dado, qual a amostra, contra quem comparo, o que ficou de fora e o que me faria mudar de ideia.</p>
+</section>
+
+<section class="ps dark">
+  <p class="pe">Curso 4 · Futuro de los datos y la tecnología</p>
+  <p class="pstat pa">O que vem agora: ver o corpo, a defesa e a linguagem.</p>
+  <div class="ptags pa d3"><span>Orientação corporal</span><span>Tracking de esqueleto</span><span>Dado ao vivo</span><span>IA de linguagem</span><span>IA tática</span></div>
+</section>
+
+<section class="ps">
+  <p class="pe">Curso 4 · Orientação corporal</p>
+  <h2 class="pa">Mesmo lugar, valor diferente</h2>
+  <div class="psplit">
+    <div class="pbars pa">
+      <small>Acerto ao prever o passe exato</small>
+      <div class="pbr"><span>Sem orientação</span><i><u style="width:24.3%"></u></i><b>24,3%</b></div>
+      <div class="pbr on"><span>Com orientação</span><i><u style="width:33.7%"></u></i><b>33,7%</b></div>
+      <small>Entre as 3 opções mais prováveis</small>
+      <div class="pbr"><span>Sem orientação</span><i><u style="width:65%"></u></i><b>65,0%</b></div>
+      <div class="pbr on"><span>Com orientação</span><i><u style="width:70.2%"></u></i><b>70,2%</b></div>
+    </div>
+    <div class="pcol">
+      <p class="plead">O xT dá o mesmo valor a quem recebe de frente ou de costas. Somar a direção do corpo melhora a previsão, sobretudo dos meio-campistas.</p>
+      <a class="plab" href="#visao">Abrir o laboratório Cone de visão →</a>
+    </div>
+  </div>
+  <p class="psrc">Mais de 6.000 passes · estudo atribuído à Universitat Pompeu Fabra, original não citado</p>
+</section>
+
+<section class="ps">
+  <p class="pe">Curso 4 · Tracking</p>
+  <h2 class="pa">A defesa é invisível no dado de evento</h2>
+  <div class="pcards">
+    <div class="pc off pa"><b>Evento</b><h3>O que acontece com a bola</h3><p>Barato e com muitas ligas. Cego para quem está sem a bola.</p></div>
+    <div class="pc pa d2"><b>Tracking</b><h3>Os 22 o tempo todo</h3><p>Pitch control do Liverpool com a Universidade de Amsterdam: a defesa que fecha o passe antes dele.</p></div>
+    <div class="pc pa d3"><b>Esqueleto</b><h3>29 pontos do corpo</h3><p>8 a 16 câmeras. O ReSpo.Vision extrai da transmissão de TV.</p></div>
+  </div>
+  <p class="plead pa d4">O melhor defensor é o que menos toca na bola. Sem tracking, o relatório de zagueiro e volante pede vídeo.</p>
+</section>
+
+<section class="ps">
+  <p class="pe">Curso 4 · IA de linguagem no scout</p>
+  <h2 class="pa">A IA escreve; o método torna confiável</h2>
+  <div class="pflow pa"><span>Fontes</span><span>Coleta</span><span>Padronização</span><span class="hot">Texto pela IA</span><span>Revisão do scout</span></div>
+  <div class="pcards">
+    <div class="pc pa d2"><b>300 → 3</b><h3>Condensar</h3><p>Páginas de dado bruto viram três de resumo.</p></div>
+    <div class="pc pa d3"><b>4 vieses</b><h3>Da pergunta</h3><p>Tom, ordem, nacionalidade e definição.</p></div>
+    <div class="pc pa d4"><b>50–96%</b><h3>TacticalGPT</h3><p>O acerto varia com a pergunta: a variação importa.</p></div>
+  </div>
+  <a class="plab" href="#vies">Abrir o laboratório Três relatórios →</a>
+</section>
+
+<section class="ps red">
+  <p class="pe">Curso 4 · IA tática</p>
+  <h2 class="pa">A bola parada é o primeiro campo da IA tática</h2>
+  <div class="psplit">
+    <div><p class="pbig pa">90%</p><p class="pcap">das sugestões do TacticAI para escanteios foram avaliadas como iguais ou melhores que as humanas.</p></div>
+    <div class="pcol">
+      <p class="plead">DeepMind com o Liverpool: os jogadores viram uma rede de relações; o modelo prevê quem recebe e sugere ajustes.</p>
+      <p class="pli pa d2">Estrutura fixa, objetivo claro, muitas repetições.</p>
+      <p class="pli pa d3">A IA aconselha. O treinador marca os dados e decide.</p>
+    </div>
+  </div>
+  <p class="psrc">Wang et al., Nature Communications, 2024</p>
+</section>
+
+<section class="ps">
+  <p class="pe">Os limites</p>
+  <h2 class="pa">O que o dado ainda não resolve</h2>
+  <div class="pcards">
+    <div class="pc pa"><b>3–5 min</b><h3>Dado ao vivo</h3><p>Atraso do dado de evento. A decisão técnica com dado acontece antes e depois do jogo.</p></div>
+    <div class="pc pa d2"><b>Cobertura</b><h3>Ligas menores</h3><p>Fontes gratuitas cobrem a Série A e quase nada de base. Produto sério pede dado licenciado.</p></div>
+    <div class="pc pa d3"><b>Sem fonte</b><h3>Números do curso</h3><p>Vários percentuais dos slides não trazem estudo. Ficam como não verificados.</p></div>
+  </div>
+  <p class="plead pa d4">O atleta se compara com ele mesmo: carga, fadiga e sono contra a própria linha de base.</p>
+</section>
+
+<section class="ps red">
+  <p class="pe">O que levamos para o clube</p>
+  <h2 class="pa">Três aplicações imediatas</h2>
+  <div class="pcards">
+    <div class="pc pa"><b>1</b><h3>Scout com método comum</h3><p>Pergunta de negócio, perfil do modelo de jogo, percentis, checklist de vieses e relatório de 15 a 20 minutos.</p></div>
+    <div class="pc pa d2"><b>2</b><h3>Bola parada como prioridade</h3><p>A fase mais treinável e o primeiro campo da IA tática.</p></div>
+    <div class="pc pa d3"><b>3</b><h3>Base que mede o invisível</h3><p>Escaneamento, carga contra a linha de base e vídeo onde o dado é cego.</p></div>
+  </div>
+  <a class="plab pa d4" href="#inicio">Explorar o material completo →</a>
+</section>
+
+</div>
+<nav class="pnav">
+  <button class="pbtn" id="pPrev" type="button">← Anterior</button>
+  <span id="pCount">1 / 15</span>
+  <button class="pbtn solid" id="pNext" type="button">Próximo →</button>
+</nav>
+</div>
+
 <!-- lab drawer -->
 <div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drT" hidden>
   <div class="drh"><button class="back" id="drClose" type="button">← Voltar</button><b id="drT"></b></div>
@@ -2122,6 +2391,24 @@ document.querySelectorAll('.tog').forEach(b=>b.addEventListener('click',()=>{con
 /* CV mini calculator (module 5) */
 {const cm=$('cm'),cs=$('cs');if(cm&&cs){const f=()=>{const m=parseFloat(cm.value),s=parseFloat(cs.value);$('cv').textContent=(m>0&&s>=0)?Math.round(s/m*100)+'%':'–'};cm.addEventListener('input',f);cs.addEventListener('input',f);f()}}
 
+/* ================= APRESENTAÇÃO ================= */
+const PS=[...document.querySelectorAll('#pDeck .ps')];let pI=0;
+const pShow=i=>{pI=Math.max(0,Math.min(PS.length-1,i));PS.forEach((s,k)=>{s.classList.toggle('on',k===pI);if(k===pI)s.scrollTop=0});
+  $('pCount').textContent=`${pI+1} / ${PS.length}`;$('pBar').style.width=((pI+1)/PS.length*100)+'%';
+  $('pPrev').disabled=pI===0;$('pNext').textContent=pI===PS.length-1?'Concluir':'Próximo →';
+  try{localStorage.setItem('mrtd-pres',pI)}catch(e){}};
+const openPres=()=>{pauseLabs();$('pres').hidden=false;document.body.classList.add('noscroll');let s=0;try{s=+localStorage.getItem('mrtd-pres')||0}catch(e){}pShow(s>=PS.length-1?0:s)};
+const closePres=()=>{if($('pres').hidden)return;$('pres').hidden=true;document.body.classList.remove('noscroll')};
+$('pPrev').addEventListener('click',()=>pShow(pI-1));
+$('pNext').addEventListener('click',()=>{if(pI===PS.length-1){location.hash='inicio';return}pShow(pI+1)});
+$('pClose').addEventListener('click',()=>{location.hash=base==='apresentar'?'inicio':base});
+document.addEventListener('keydown',e=>{if($('pres').hidden)return;
+  if(e.key==='ArrowRight'||e.key==='PageDown'||(e.key===' '&&!e.target.closest('button'))){e.preventDefault();pShow(pI+1)}
+  if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();pShow(pI-1)}
+  if(e.key==='Escape')$('pClose').click()});
+{let x0=null,y0=0;const d=$('pDeck');d.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
+ d.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)pShow(pI+(dx<0?1:-1))},{passive:true})}
+
 /* router */
 const BASE=['inicio','practicar','repasar',...Object.keys(MODS)];
 let base='inicio',drawerFromNav=false,lastLabInDrawer=null;
@@ -2141,6 +2428,8 @@ const openDrawer=l=>{const d=$('drawer');pauseLabs();
 const closeDrawer=()=>{const d=$('drawer');if(d.hidden)return;pauseLabs();d.hidden=true;document.body.classList.remove('noscroll');
   if(lastLabInDrawer){store.appendChild($('lab-'+lastLabInDrawer));lastLabInDrawer=null}if(MODS[base])renderSide(base)};
 const route=()=>{let h=location.hash.slice(1);
+  if(h==='apresentar'){closeDrawer();if(!document.querySelector('.view.on'))showBase('inicio');openPres();return}
+  closePres();
   if(h==='modulos')h=ST.last&&MODS[ST.last]?ST.last:'m1';
   if(LABS[h]){if(!document.querySelector('.view.on'))showBase(base);openDrawer(h);return}
   closeDrawer();showBase(BASE.includes(h)?h:'inicio');window.scrollTo({top:0})};

@@ -5,6 +5,7 @@ Material de estudo pessoal da especialização da Escuela Universitaria Real Mad
 - **Inicio**: números, destaques e os 12 módulos (7 do Curso 3, 5 do Curso 4).
 - **Módulos**: o material de bolso; no computador, o laboratório do módulo fica fixo ao lado; no celular, abre em tela cheia.
 - **Practicar**: 12 laboratórios interativos (fases, PPDA, xG, packing/xT, radar, Monte Carlo, amostra, caso Inter, checklist, cone de visão, viés da pergunta, carga aguda × crônica).
+- **Apresentar**: 15 telas que contam a especialização, uma por vez, com botões, setas do teclado ou deslizar o dedo.
 - **Repasar**: 120 cartões com "Já sei / Repasar de novo"; o progresso fica salvo no aparelho.
 
 Instalável como app (PWA) e funciona offline depois da primeira visita, pelo GitHub Pages:
@@ -23,6 +24,7 @@ Material pessoal. Não é publicação da Universidad Europea nem da Escuela Uni
 
 ## Versões
 
+- **v4 · 07/12/2026** — Modo Apresentar: 15 telas sobre a especialização, dentro do mesmo app.
 - **v3 · 07/12/2026** — Curso 4: 5 módulos, 3 laboratórios (cone de visão, três relatórios, carga aguda × crônica), +50 cartões.
 - **v2 · 03/12/2026** — App unificado: hub da especialização, laboratório ao lado do material, Repasar com progresso, modo offline.
 - **v1** — Laboratório e material de bolso do Curso 3 juntos num único `index.html`.
