@@ -2,7 +2,7 @@
 
 Material de estudo pessoal da especialização da Escuela Universitaria Real Madrid · Universidad Europea (Coursera). Cobre o Curso 3, *Análisis de fútbol aplicado*, e o Curso 4, *Futuro de los datos y la tecnología*.
 
-- **Inicio**: números do curso, destaques e os 7 módulos.
+- **Inicio**: números, destaques e os 12 módulos (7 do Curso 3, 5 do Curso 4).
 - **Módulos**: o material de bolso; no computador, o laboratório do módulo fica fixo ao lado; no celular, abre em tela cheia.
 - **Practicar**: 12 laboratórios interativos (fases, PPDA, xG, packing/xT, radar, Monte Carlo, amostra, caso Inter, checklist, cone de visão, viés da pergunta, carga aguda × crônica).
 - **Repasar**: 120 cartões com "Já sei / Repasar de novo"; o progresso fica salvo no aparelho.
@@ -11,3 +11,18 @@ Instalável como app (PWA) e funciona offline depois da primeira visita, pelo Gi
 https://2zwrmjr67t-pixel.github.io/UniversidadEuropea/
 
 Material pessoal. Não é publicação da Universidad Europea nem da Escuela Universitaria Real Madrid.
+
+## Estrutura
+
+| Arquivo | Função |
+|---|---|
+| `index.html` | O app inteiro: material, laboratórios e cartões |
+| `manifest.webmanifest` | Instalação como app no celular |
+| `sw.js` | Modo offline (cache) |
+| `icon-*.png`, `favicon-*.png`, `apple-touch-icon.png` | Ícones |
+
+## Versões
+
+- **v3 · 07/12/2026** — Curso 4: 5 módulos, 3 laboratórios (cone de visão, três relatórios, carga aguda × crônica), +50 cartões.
+- **v2 · 03/12/2026** — App unificado: hub da especialização, laboratório ao lado do material, Repasar com progresso, modo offline.
+- **v1** — Laboratório e material de bolso do Curso 3 juntos num único `index.html`.
