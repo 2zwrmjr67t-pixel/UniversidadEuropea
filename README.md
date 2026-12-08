@@ -24,6 +24,7 @@ Material pessoal. Não é publicação da Universidad Europea nem da Escuela Uni
 
 ## Versões
 
+- **v5.1 · 08/12/2026** — Marcas de certeza corrigidas ("Verificado — curso" vira "Não verificado"), revisão com tempo reservado, nacionalidade fora da avaliação técnica, fontes datadas.
 - **v5 · 08/12/2026** — Inter 2026 e gol do Leverkusen marcados como aplicações nossas, fora do curso. Curso 4, módulo 4.6 (visão computacional, slides 482–490) e 12 cartões novos: 13 módulos, 132 cartões.
 - **v4 · 07/12/2026** — Modo Apresentar: 15 telas sobre a especialização, dentro do mesmo app.
 - **v3 · 07/12/2026** — Curso 4: 5 módulos, 3 laboratórios (cone de visão, três relatórios, carga aguda × crônica), +50 cartões.
