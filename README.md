@@ -2,11 +2,11 @@
 
 Material de estudo pessoal da especialização da Escuela Universitaria Real Madrid · Universidad Europea (Coursera). Cobre o Curso 3, *Análisis de fútbol aplicado*, e o Curso 4, *Futuro de los datos y la tecnología*.
 
-- **Inicio**: números, destaques e os 12 módulos (7 do Curso 3, 5 do Curso 4).
+- **Inicio**: números, destaques e os 13 módulos (7 do Curso 3, 6 do Curso 4).
 - **Módulos**: o material de bolso; no computador, o laboratório do módulo fica fixo ao lado; no celular, abre em tela cheia.
 - **Practicar**: 12 laboratórios interativos (fases, PPDA, xG, packing/xT, radar, Monte Carlo, amostra, caso Inter, checklist, cone de visão, viés da pergunta, carga aguda × crônica).
 - **Apresentar**: 15 telas que contam a especialização, uma por vez, com botões, setas do teclado ou deslizar o dedo.
-- **Repasar**: 120 cartões com "Já sei / Repasar de novo"; o progresso fica salvo no aparelho.
+- **Repasar**: 132 cartões com "Já sei / Repasar de novo"; o progresso fica salvo no aparelho.
 
 Duas páginas ligadas entre si: o **Curso** (`index.html`), para estudar na ordem das aulas, e o **Manual do scout** (`manual.html`), para usar no trabalho.
 
@@ -27,7 +27,7 @@ Material pessoal. Não é publicação da Universidad Europea nem da Escuela Uni
 
 ## Versões
 
-- **v6 · 24/12/2026** — Manual do scout em `manual.html`, ao lado do Curso: organizado por tarefa (Usar, Ler, Consultar, Treinar). Traz 8 roteiros, ficha de observação, 10 capítulos, dicionário com busca, 10 situações de decisão e revisão espaçada. Corrige o caso Inter (18º, rebaixado), TacticAI, AlphaZero, carga aguda/crônica, lateral e a fonte da orientação corporal. As correções valem só no Manual; o Curso mantém o texto da v5.1 e o modo Apresentar.
+- **v6 · 24/12/2026** — Manual do scout em `manual.html`, ao lado do Curso: organizado por tarefa (Usar, Ler, Consultar, Treinar). Traz 8 roteiros, ficha de observação, 10 capítulos, dicionário com busca, 10 situações de decisão e revisão espaçada. Corrige o caso Inter (18º, rebaixado), TacticAI, AlphaZero, carga aguda/crônica, lateral e a fonte da orientação corporal. As correções de conteúdo valem nas duas páginas; o modo Apresentar fica no Curso.
 - **v5.1 · 08/12/2026** — Marcas de certeza corrigidas ("Verificado — curso" vira "Não verificado"), revisão com tempo reservado, nacionalidade fora da avaliação técnica, fontes datadas.
 - **v5 · 08/12/2026** — Inter 2026 e gol do Leverkusen marcados como aplicações nossas, fora do curso. Curso 4, módulo 4.6 (visão computacional, slides 482–490) e 12 cartões novos: 13 módulos, 132 cartões.
 - **v4 · 07/12/2026** — Modo Apresentar: 15 telas sobre a especialização, dentro do mesmo app.
