@@ -51,6 +51,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
 .dnav a{font-weight:600;font-size:15px;color:var(--soft);text-decoration:none;padding:8px 14px;border-radius:999px}
 .dnav a.on{color:var(--red);background:var(--tint)}
 .cbadge{margin-left:auto;font-weight:700;font-size:12px;color:var(--red);border:1px solid color-mix(in srgb,var(--red) 40%,transparent);border-radius:999px;padding:4px 10px;white-space:nowrap}
+.tomanual{margin-left:auto;flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;background:var(--redbg);color:#fff;font-weight:700;font-size:14px;text-decoration:none;white-space:nowrap}
+@media(max-width:1023px){.cbadge{display:none}}@media(min-width:1024px){.tomanual{margin-left:0}}@media(max-width:400px){.topbar{gap:8px}.tomanual{padding:0 11px}}
 /* bottom tab bar (phone) */
 .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:color-mix(in srgb,var(--bg) 94%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid var(--rule);padding-bottom:env(safe-area-inset-bottom,0px)}
 .tabbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;height:var(--tabH);font-weight:600;font-size:12px;color:var(--soft);text-decoration:none}
@@ -483,6 +485,7 @@ input[type=range]{width:100%;height:40px;accent-color:var(--red)}
     <a href="#apresentar" data-t="apresentar">Apresentar</a>
   </nav>
   <span class="cbadge">2 de 4 cursos</span>
+  <a class="tomanual" href="manual.html">Manual do scout</a>
 </header>
 
 <!-- ================= INICIO ================= -->
