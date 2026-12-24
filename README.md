@@ -8,6 +8,8 @@ Material de estudo pessoal da especialização da Escuela Universitaria Real Mad
 - **Apresentar**: 15 telas que contam a especialização, uma por vez, com botões, setas do teclado ou deslizar o dedo.
 - **Repasar**: 120 cartões com "Já sei / Repasar de novo"; o progresso fica salvo no aparelho.
 
+> **Em validação:** `manual.html` é a proposta de nova versão (v6), o *Manual do scout*. A v5.1 (`index.html`) continua como página principal até a decisão.
+
 Instalável como app (PWA) e funciona offline depois da primeira visita, pelo GitHub Pages:
 https://2zwrmjr67t-pixel.github.io/UniversidadEuropea/
 
@@ -18,12 +20,14 @@ Material pessoal. Não é publicação da Universidad Europea nem da Escuela Uni
 | Arquivo | Função |
 |---|---|
 | `index.html` | O app inteiro: material, laboratórios e cartões |
+| `manual.html` | Nova versão em validação: roteiros, ficha, capítulos, dicionário, treino e os 12 laboratórios |
 | `manifest.webmanifest` | Instalação como app no celular |
 | `sw.js` | Modo offline (cache) |
 | `icon-*.png`, `favicon-*.png`, `apple-touch-icon.png` | Ícones |
 
 ## Versões
 
+- **v6 · 24/12/2026 · em validação** — `manual.html`: reorganizado por tarefa (Usar, Ler, Consultar, Treinar). Traz 8 roteiros, ficha de observação, 10 capítulos, dicionário com busca, 10 situações de decisão e revisão espaçada. Corrige o caso Inter (18º, rebaixado), TacticAI, AlphaZero, carga aguda/crônica, lateral e a fonte da orientação corporal. Não inclui o modo Apresentar.
 - **v5.1 · 08/12/2026** — Marcas de certeza corrigidas ("Verificado — curso" vira "Não verificado"), revisão com tempo reservado, nacionalidade fora da avaliação técnica, fontes datadas.
 - **v5 · 08/12/2026** — Inter 2026 e gol do Leverkusen marcados como aplicações nossas, fora do curso. Curso 4, módulo 4.6 (visão computacional, slides 482–490) e 12 cartões novos: 13 módulos, 132 cartões.
 - **v4 · 07/12/2026** — Modo Apresentar: 15 telas sobre a especialização, dentro do mesmo app.
